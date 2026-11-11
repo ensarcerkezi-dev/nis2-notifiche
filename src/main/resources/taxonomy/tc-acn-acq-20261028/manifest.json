@@ -1,0 +1,10 @@
+{
+  "scheme": "TC-ACN",
+  "versionLabel": "acq-2026-10-28",
+  "title": "La Tassonomia Cyber dell'ACN (TC-ACN) - documento TLP:CLEAR",
+  "sourceUrl": "https://www.acn.gov.it/portale/documents/20119/552690/ACN_Tassonomia_Cyber_CLEAR.pdf",
+  "sourceReference": "Agenzia per la Cybersicurezza Nazionale - Tassonomia Cyber; struttura dichiarata: 4 macrocategorie, 22 predicati, 144 valori",
+  "acquiredOn": "2026-10-28",
+  "active": true,
+  "expectedCounts": { "MACRO": 4, "PREDICATE": 22, "VALUE": 144 }
+}

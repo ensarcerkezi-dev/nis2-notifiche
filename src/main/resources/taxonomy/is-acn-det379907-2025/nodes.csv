@@ -1,0 +1,6 @@
+level;code;parent;label_en;label_it;selectable;multi_value;requires_note;sort_order
+MACRO;IS;;Baseline significant incidents;Incidenti significativi di base;true;true;false;1
+VALUE;IS-1;IS;Loss of confidentiality (external);Perdita di riservatezza, verso l'esterno, di dati digitali di proprietà o sotto il controllo del soggetto;true;true;false;2
+VALUE;IS-2;IS;Loss of integrity (external impact);Perdita di integrità, con impatto verso l'esterno, di dati digitali di proprietà o sotto il controllo del soggetto;true;true;false;3
+VALUE;IS-3;IS;Breach of expected service levels;Violazione dei livelli di servizio attesi definiti ai sensi della misura DE.CM-01;true;true;false;4
+VALUE;IS-4;IS;Unauthorized access or privilege abuse;Evidenza di accesso non autorizzato o con abuso dei privilegi concessi a dati digitali (solo soggetti essenziali);true;true;false;5

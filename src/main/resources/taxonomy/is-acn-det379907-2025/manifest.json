@@ -1,0 +1,10 @@
+{
+  "scheme": "IS-ACN",
+  "versionLabel": "det-379907-2025",
+  "title": "Incidenti significativi di base - Determinazione ACN n. 379907/2025 (allegati 3 e 4)",
+  "sourceUrl": "https://www.acn.gov.it/portale/nis",
+  "sourceReference": "Determinazione del Direttore Generale ACN n. 379907/2025, applicabile dal 15/01/2026, che sostituisce la n. 164179 del 14/04/2025",
+  "acquiredOn": "2026-10-28",
+  "active": true,
+  "expectedCounts": { "MACRO": 1, "PREDICATE": 0, "VALUE": 4 }
+}

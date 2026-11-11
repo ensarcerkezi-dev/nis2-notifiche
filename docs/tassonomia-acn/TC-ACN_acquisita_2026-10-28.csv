@@ -1,0 +1,171 @@
+level;code;parent;label_en;label_it;selectable;multi_value;requires_note;sort_order
+MACRO;BC;;Baseline Characterization;Caratterizzazione di base;true;true;false;1
+PREDICATE;BC:IM;BC;Impact;Impatto;true;true;false;2
+VALUE;BC:IM:AC;BC:IM;account compromise;compromissione di account;true;true;false;3
+VALUE;BC:IM:AP;BC:IM;application compromise;compromissione di applicazione;true;true;false;4
+VALUE;BC:IM:AV;BC:IM;availability;disponibilità;true;true;false;5
+VALUE;BC:IM:DX;BC:IM;data exfiltration;esfiltrazione di dati;true;true;false;6
+VALUE;BC:IM:DE;BC:IM;data exposure;esposizione di dati;true;true;false;7
+VALUE;BC:IM:DM;BC:IM;data manipulation;manipolazione di dati;true;true;false;8
+VALUE;BC:IM:NO;BC:IM;no impact;nessun impatto;false;true;false;9
+VALUE;BC:IM:SY;BC:IM;system compromise;compromissione di sistema;true;true;false;10
+VALUE;BC:IM:OT;BC:IM;other;altro;true;true;true;11
+PREDICATE;BC:RO;BC;Root cause;Causa originaria;true;true;false;12
+VALUE;BC:RO:HU;BC:RO;human errors;errore umano;true;true;false;13
+VALUE;BC:RO:MA;BC:RO;malicious actions;azione malevola;true;true;false;14
+VALUE;BC:RO:NA;BC:RO;natural phenomena;fenomeni naturali;true;true;false;15
+VALUE;BC:RO:SY;BC:RO;system failure;guasto di sistema;true;true;false;16
+VALUE;BC:RO:TH;BC:RO;third party failure;guasto di terze parti;true;true;false;17
+PREDICATE;BC:SE;BC;Severity;Gravità;true;false;false;18
+VALUE;BC:SE:HI;BC:SE;high;alta;true;true;false;19
+VALUE;BC:SE:ME;BC:SE;medium;media;true;true;false;20
+VALUE;BC:SE:LO;BC:SE;low;bassa;true;true;false;21
+VALUE;BC:SE:NO;BC:SE;none;nessuna;false;true;false;22
+PREDICATE;BC:VG;BC;Victim geography;Area geografica della vittima;true;true;false;23
+VALUE;BC:VG:IT;BC:VG;Italy;Italia;true;true;false;24
+VALUE;BC:VG:AF;BC:VG;Africa;Africa;true;true;false;25
+VALUE;BC:VG:AM;BC:VG;America;America;true;true;false;26
+VALUE;BC:VG:AN;BC:VG;Antarctica;Antartide;true;true;false;27
+VALUE;BC:VG:AS;BC:VG;Asia;Asia;true;true;false;28
+VALUE;BC:VG:EU;BC:VG;Europe;Europa;true;true;false;29
+VALUE;BC:VG:GL;BC:VG;global;globale;true;true;false;30
+VALUE;BC:VG:OC;BC:VG;Oceania;Oceania;true;true;false;31
+MACRO;TT;;Threat Type;Tipo di minaccia;true;true;false;32
+PREDICATE;TT:AC;TT;Active scanning;Scansione attiva;true;true;false;33
+VALUE;TT:AC:CR;TT:AC;credential scanning;scansione di credenziali;true;true;false;34
+VALUE;TT:AC:NE;TT:AC;network scanning;scansione di rete;true;true;false;35
+VALUE;TT:AC:VU;TT:AC;vulnerability scanning;scansione di vulnerabilità;true;true;false;36
+VALUE;TT:AC:OT;TT:AC;other;altro;true;true;true;37
+PREDICATE;TT:AV;TT;Availability;Disponibilità;true;true;false;38
+VALUE;TT:AV:DA;TT:AV;data encryption;cifratura di dati;true;true;false;39
+VALUE;TT:AV:DO;TT:AV;DoS;DoS;true;true;false;40
+VALUE;TT:AV:DD;TT:AV;DDoS;DDoS;true;true;false;41
+VALUE;TT:AV:MI;TT:AV;misconfiguration;errata configurazione;true;true;false;42
+VALUE;TT:AV:OU;TT:AV;outage;interruzione;true;true;false;43
+VALUE;TT:AV:OT;TT:AV;other;altro;true;true;true;44
+PREDICATE;TT:FR;TT;Fraud;Frode;true;true;false;45
+VALUE;TT:FR:BR;TT:FR;brand abuse;abuso del marchio;true;true;false;46
+VALUE;TT:FR:EX;TT:FR;extortion;estorsione;true;true;false;47
+VALUE;TT:FR:MA;TT:FR;masquerade;mascheramento;true;true;false;48
+VALUE;TT:FR:RE;TT:FR;resource misuse;uso improprio di risorse;true;true;false;49
+VALUE;TT:FR:SP;TT:FR;spam;spam;true;true;false;50
+VALUE;TT:FR:OT;TT:FR;other;altro;true;true;true;51
+PREDICATE;TT:BA;TT;Brand abuse;Abuso del marchio;true;true;false;52
+VALUE;TT:BA:AI;TT:BA;account impersonation;impersonificazione di account;true;true;false;53
+VALUE;TT:BA:CS;TT:BA;cybersquatting;cybersquatting;true;true;false;54
+VALUE;TT:BA:NI;TT:BA;name-logo impersonation;impersonificazione di nome/logo;true;true;false;55
+VALUE;TT:BA:TS;TT:BA;typosquatting;typosquatting;true;true;false;56
+VALUE;TT:BA:OT;TT:BA;other;altro;true;true;true;57
+PREDICATE;TT:DE;TT;Data exposure;Esposizione di dati;true;true;false;58
+VALUE;TT:DE:AU;TT:DE;authentication data;dati di autenticazione;true;true;false;59
+VALUE;TT:DE:BU;TT:DE;business data;dati aziendali;true;true;false;60
+VALUE;TT:DE:FI;TT:DE;financial data;dati finanziari;true;true;false;61
+VALUE;TT:DE:PD;TT:DE;personal data;dati personali;true;true;false;62
+VALUE;TT:DE:OT;TT:DE;other;altro;true;true;true;63
+PREDICATE;TT:IG;TT;Information gathering;Raccolta di informazioni;true;true;false;64
+VALUE;TT:IG:AC;TT:IG;active scanning;scansione attiva;true;true;false;65
+VALUE;TT:IG:SN;TT:IG;sniffing;sniffing;true;true;false;66
+VALUE;TT:IG:SO;TT:IG;social engineering;ingegneria sociale;true;true;false;67
+VALUE;TT:IG:OT;TT:IG;other;altro;true;true;true;68
+PREDICATE;TT:MA;TT;Malicious code;Codice malevolo;true;true;false;69
+VALUE;TT:MA:BA;TT:MA;backdoor;backdoor;true;true;false;70
+VALUE;TT:MA:BK;TT:MA;banker;banker;true;true;false;71
+VALUE;TT:MA:BO;TT:MA;bot;bot;true;true;false;72
+VALUE;TT:MA:CO;TT:MA;coin miner;coin miner;true;true;false;73
+VALUE;TT:MA:EX;TT:MA;exploit kit;exploit kit;true;true;false;74
+VALUE;TT:MA:HA;TT:MA;hacking tool;strumento di hacking;true;true;false;75
+VALUE;TT:MA:IN;TT:MA;information stealer;information stealer;true;true;false;76
+VALUE;TT:MA:LO;TT:MA;loader;loader;true;true;false;77
+VALUE;TT:MA:PO;TT:MA;potentially unwanted program;programma potenzialmente indesiderato;true;true;false;78
+VALUE;TT:MA:RA;TT:MA;ransomware;ransomware;true;true;false;79
+VALUE;TT:MA:RE;TT:MA;remote access tool;strumento di accesso remoto;true;true;false;80
+VALUE;TT:MA:RO;TT:MA;rootkit;rootkit;true;true;false;81
+VALUE;TT:MA:TR;TT:MA;trojan;trojan;true;true;false;82
+VALUE;TT:MA:UN;TT:MA;unknown;sconosciuto;true;true;false;83
+VALUE;TT:MA:VI;TT:MA;virus;virus;true;true;false;84
+VALUE;TT:MA:WE;TT:MA;webshell;webshell;true;true;false;85
+VALUE;TT:MA:WI;TT:MA;wiper;wiper;true;true;false;86
+VALUE;TT:MA:WO;TT:MA;worm;worm;true;true;false;87
+PREDICATE;TT:SO;TT;Social engineering;Ingegneria sociale;true;true;false;88
+VALUE;TT:SO:BA;TT:SO;baiting;baiting;true;true;false;89
+VALUE;TT:SO:PH;TT:SO;phishing;phishing;true;true;false;90
+VALUE;TT:SO:SM;TT:SO;smishing;smishing;true;true;false;91
+VALUE;TT:SO:SP;TT:SO;spear-phishing;spear-phishing;true;true;false;92
+VALUE;TT:SO:VI;TT:SO;vishing;vishing;true;true;false;93
+VALUE;TT:SO:WA;TT:SO;watering-hole;watering hole;true;true;false;94
+VALUE;TT:SO:OT;TT:SO;other;altro;true;true;true;95
+PREDICATE;TT:VU;TT;Vulnerability;Vulnerabilità;true;true;false;96
+VALUE;TT:VU:0-;TT:VU;zero-day;zero-day;true;true;false;97
+VALUE;TT:VU:N-;TT:VU;n-day;n-day;true;true;false;98
+VALUE;TT:VU:PC;TT:VU;proof of concept;proof of concept;true;true;false;99
+VALUE;TT:VU:SE;TT:VU;security misconfiguration;errata configurazione di sicurezza;true;true;false;100
+VALUE;TT:VU:UN;TT:VU;unwanted exposed services;servizi esposti indesiderati;true;true;false;101
+VALUE;TT:VU:WE;TT:VU;weak cryptography;crittografia debole;true;true;false;102
+VALUE;TT:VU:OT;TT:VU;other;altro;true;true;true;103
+MACRO;TA;;Threat Actor;Attore della minaccia;true;true;false;104
+PREDICATE;TA:AM;TA;Adversary motivation;Motivazione dell'avversario;true;true;false;105
+VALUE;TA:AM:DE;TA:AM;destruction;distruzione;true;true;false;106
+VALUE;TA:AM:ES;TA:AM;espionage;spionaggio;true;true;false;107
+VALUE;TA:AM:ID;TA:AM;ideology;ideologia;true;true;false;108
+VALUE;TA:AM:IN;TA:AM;influence and disinformation;influenza e disinformazione;true;true;false;109
+VALUE;TA:AM:PR;TA:AM;profit;profitto;true;true;false;110
+VALUE;TA:AM:OT;TA:AM;other;altro;true;true;true;111
+PREDICATE;TA:AD;TA;Adversary type;Tipo di avversario;true;true;false;112
+VALUE;TA:AD:CR;TA:AD;criminal;criminale;true;true;false;113
+VALUE;TA:AD:HA;TA:AD;hacktivist;hacktivista;true;true;false;114
+VALUE;TA:AD:IN;TA:AD;insider;insider;true;true;false;115
+VALUE;TA:AD:NA;TA:AD;nation state;stato nazionale;true;true;false;116
+MACRO;AC;;Additional Context;Contesto aggiuntivo;true;true;false;117
+PREDICATE;AC:AB;AC;Abusive content;Contenuti abusivi;true;true;false;118
+VALUE;AC:AB:DI;AC:AB;disturbing content;contenuti inquietanti;true;true;false;119
+VALUE;AC:AB:HA;AC:AB;harmful speech;discorsi dannosi;true;true;false;120
+VALUE;AC:AB:OT;AC:AB;other;altro;true;true;true;121
+PREDICATE;AC:AS;AC;Asset source geography;Area geografica dell'asset sorgente;true;true;false;122
+VALUE;AC:AS:IT;AC:AS;Italy;Italia;true;true;false;123
+VALUE;AC:AS:OT;AC:AS;other country;altro paese;true;true;true;124
+PREDICATE;AC:IN;AC;Involved asset;Asset coinvolto;true;true;false;125
+VALUE;AC:IN:BU;AC:IN;business e-mail;e-mail aziendale;true;true;false;126
+VALUE;AC:IN:HY;AC:IN;hypervisor;hypervisor;true;true;false;127
+VALUE;AC:IN:IN;AC:IN;industrial control systems;sistemi di controllo industriale;true;true;false;128
+VALUE;AC:IN:IO;AC:IN;IoT device;dispositivo IoT;true;true;false;129
+VALUE;AC:IN:MO;AC:IN;mobile device;dispositivo mobile;true;true;false;130
+VALUE;AC:IN:NE;AC:IN;network device;dispositivo di rete;true;true;false;131
+VALUE;AC:IN:PE;AC:IN;personal e-mail;e-mail personale;true;true;false;132
+VALUE;AC:IN:PR;AC:IN;privileged account;account privilegiato;true;true;false;133
+VALUE;AC:IN:UN;AC:IN;unprivileged account;account non privilegiato;true;true;false;134
+VALUE;AC:IN:SR;AC:IN;server;server;true;true;false;135
+VALUE;AC:IN:SE;AC:IN;service or application;servizio o applicazione;true;true;false;136
+VALUE;AC:IN:SO;AC:IN;social media;social media;true;true;false;137
+VALUE;AC:IN:SA;AC:IN;security appliance;apparato di sicurezza;true;true;false;138
+VALUE;AC:IN:VP;AC:IN;VPN account;account VPN;true;true;false;139
+VALUE;AC:IN:WA;AC:IN;web application;applicazione web;true;true;false;140
+VALUE;AC:IN:WO;AC:IN;workstation;postazione di lavoro;true;true;false;141
+VALUE;AC:IN:OT;AC:IN;other;altro;true;true;true;142
+PREDICATE;AC:OS;AC;Operating system;Sistema operativo;true;true;false;143
+VALUE;AC:OS:AN;AC:OS;Android;Android;true;true;false;144
+VALUE;AC:OS:GN;AC:OS;GNU/Linux;GNU/Linux;true;true;false;145
+VALUE;AC:OS:IO;AC:OS;iOS;iOS;true;true;false;146
+VALUE;AC:OS:MA;AC:OS;macOS;macOS;true;true;false;147
+VALUE;AC:OS:MI;AC:OS;Microsoft Windows;Microsoft Windows;true;true;false;148
+VALUE;AC:OS:OT;AC:OS;other;altro;true;true;true;149
+PREDICATE;AC:OU;AC;Outlook;Prospettiva;true;false;false;150
+VALUE;AC:OU:IM;AC:OU;improving;in miglioramento;true;true;false;151
+VALUE;AC:OU:ST;AC:OU;stable;stabile;true;true;false;152
+VALUE;AC:OU:WO;AC:OU;worsening;in peggioramento;true;true;false;153
+PREDICATE;AC:PH;AC;Physical security;Sicurezza fisica;true;true;false;154
+VALUE;AC:PH:SA;AC:PH;sabotage;sabotaggio;true;true;false;155
+VALUE;AC:PH:TH;AC:PH;theft and burglary;furto e scasso;true;true;false;156
+VALUE;AC:PH:UN;AC:PH;unauthorized access;accesso non autorizzato;true;true;false;157
+VALUE;AC:PH:OT;AC:PH;other;altro;true;true;true;158
+PREDICATE;AC:VE;AC;Vector;Vettore;true;true;false;159
+VALUE;AC:VE:AB;AC:VE;abuse of functionality;abuso di funzionalità;true;true;false;160
+VALUE;AC:VE:CO;AC:VE;compromised domain;dominio compromesso;true;true;false;161
+VALUE;AC:VE:DR;AC:VE;drive-by compromise;drive-by compromise;true;true;false;162
+VALUE;AC:VE:E-;AC:VE;e-mail;e-mail;true;true;false;163
+VALUE;AC:VE:EV;AC:VE;exploiting vulnerabilities;sfruttamento di vulnerabilità;true;true;false;164
+VALUE;AC:VE:EX;AC:VE;external remote services;servizi remoti esterni;true;true;false;165
+VALUE;AC:VE:HA;AC:VE;hardware additions;aggiunte hardware;true;true;false;166
+VALUE;AC:VE:SO;AC:VE;social media;social media;true;true;false;167
+VALUE;AC:VE:SU;AC:VE;supply chain;catena di fornitura;true;true;false;168
+VALUE;AC:VE:VA;AC:VE;valid accounts;account validi;true;true;false;169
+VALUE;AC:VE:OT;AC:VE;other;altro;true;true;true;170
