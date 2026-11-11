@@ -1,0 +1,72 @@
+erDiagram
+    audit_event {
+        bigint id PK
+        bigint incident_id FK
+    }
+    classification_value {
+        bigint id PK
+        bigint classification_id FK
+        bigint node_id FK
+    }
+    critical_service {
+        bigint id PK
+    }
+    incident {
+        bigint id PK
+        bigint service_id FK
+    }
+    incident_classification {
+        bigint id PK
+        bigint incident_id FK
+        bigint taxonomy_version_id FK
+    }
+    notification_document {
+        bigint id PK
+        bigint incident_id FK
+        bigint classification_id FK
+        bigint superseded_by_id FK
+    }
+    rule_condition {
+        bigint id PK
+        bigint rule_id FK
+    }
+    rule_set {
+        bigint id PK
+    }
+    significance_assessment {
+        bigint id PK
+        bigint incident_id FK
+        bigint rule_set_id FK
+    }
+    significance_rule {
+        bigint id PK
+        bigint rule_set_id FK
+    }
+    taxonomy_discrepancy {
+        bigint id PK
+        bigint version_id FK
+    }
+    taxonomy_node {
+        bigint id PK
+        bigint version_id FK
+        bigint parent_id FK
+    }
+    taxonomy_version {
+        bigint id PK
+    }
+    incident ||--o{ audit_event : "incident_id"
+    incident_classification ||--o{ classification_value : "classification_id"
+    taxonomy_node ||--o{ classification_value : "node_id"
+    critical_service ||--o{ incident : "service_id"
+    incident ||--o{ incident_classification : "incident_id"
+    taxonomy_version ||--o{ incident_classification : "taxonomy_version_id"
+    incident_classification ||--o{ notification_document : "classification_id"
+    incident ||--o{ notification_document : "incident_id"
+    notification_document ||--o{ notification_document : "superseded_by_id"
+    significance_rule ||--o{ rule_condition : "rule_id"
+    incident ||--o{ significance_assessment : "incident_id"
+    rule_set ||--o{ significance_assessment : "rule_set_id"
+    rule_set ||--o{ significance_rule : "rule_set_id"
+    taxonomy_version ||--o{ taxonomy_discrepancy : "version_id"
+    taxonomy_node ||--o{ taxonomy_node : "parent_id"
+    taxonomy_version ||--o{ taxonomy_node : "version_id"
