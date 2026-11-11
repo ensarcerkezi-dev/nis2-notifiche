@@ -12,7 +12,7 @@
     <label for="password">Password</label><input type="password" id="password" name="password" style="width:100%;padding:7px 9px;border:1px solid #b9c4ce;border-radius:5px"/>
     <div class="actions"><button class="btn" type="submit">Accedi</button></div>
   </form>
-  <p class="hint">Utenti dimostrativi: <b>operatore</b>/operatore (compila) e <b>referente</b>/referente (classifica e trasmette).</p>
+  <p class="hint" th:if="${demoUsers}">Utenti dimostrativi: <b>operatore</b>/operatore (compila) e <b>referente</b>/referente (classifica e trasmette).</p>
 </main>
 </body>
 </html>

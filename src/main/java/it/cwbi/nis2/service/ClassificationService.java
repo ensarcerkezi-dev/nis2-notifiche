@@ -4,6 +4,7 @@ import it.cwbi.nis2.domain.DocumentStatus;
 import it.cwbi.nis2.domain.DocumentType;
 import it.cwbi.nis2.domain.Incident;
 import it.cwbi.nis2.domain.IncidentClassification;
+import it.cwbi.nis2.domain.IncidentStatus;
 import it.cwbi.nis2.domain.NotificationDocument;
 import it.cwbi.nis2.domain.TaxonomyLevel;
 import it.cwbi.nis2.domain.TaxonomyNode;
@@ -76,6 +77,13 @@ public class ClassificationService {
     public IncidentClassification classify(Long incidentId, ClassificationCommand cmd, String actor) {
         Incident incident = incidents.findById(incidentId)
                 .orElseThrow(() -> new NotFoundException("Incidente " + incidentId + " inesistente"));
+        if (incident.getStatus() == IncidentStatus.CHIUSO) {
+            // dopo la relazione finale non esiste piu' un documento che possa esporre il cambiamento:
+            // accettarlo creerebbe una revisione mai comunicata al CSIRT Italia
+            throw new BusinessRuleException("L'incidente " + incident.getCode() + " e' chiuso: la relazione finale e' gia' "
+                    + "stata trasmessa e la classificazione non puo' piu' cambiare (una rettifica richiede una "
+                    + "relazione integrativa, non gestita dall'applicazione)");
+        }
         List<Violation> violations = new ArrayList<>();
 
         // fattispecie IS-ACN

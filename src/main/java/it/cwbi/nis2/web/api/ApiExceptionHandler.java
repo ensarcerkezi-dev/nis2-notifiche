@@ -4,9 +4,13 @@ import it.cwbi.nis2.domain.ImmutableDocumentException;
 import it.cwbi.nis2.service.BusinessRuleException;
 import it.cwbi.nis2.service.DocumentIncompleteException;
 import it.cwbi.nis2.service.NotFoundException;
+import it.cwbi.nis2.service.Violation;
 import java.net.URI;
+import org.springframework.dao.OptimisticLockingFailureException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ProblemDetail;
+import org.springframework.http.converter.HttpMessageNotReadableException;
+import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -35,6 +39,27 @@ public class ApiExceptionHandler {
         pd.setProperty("documento", e.getDocumentUid());
         pd.setProperty("violazioni", e.getViolations());
         return pd;
+    }
+
+    /** Controllo di concorrenza ottimistico (@Version): due utenti hanno modificato lo stesso dato. */
+    @ExceptionHandler(OptimisticLockingFailureException.class)
+    public ProblemDetail concurrentModification(OptimisticLockingFailureException e) {
+        return problem(HttpStatus.CONFLICT, "modifica-concorrente",
+                "Il dato e' stato modificato nel frattempo da un altro utente: rileggerlo e ripetere l'operazione");
+    }
+
+    /** Corpo della richiesta non valido (Bean Validation su @RequestBody): stesso formato delle violazioni di documento. */
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ProblemDetail invalidBody(MethodArgumentNotValidException e) {
+        ProblemDetail pd = problem(HttpStatus.BAD_REQUEST, "richiesta-non-valida", "La richiesta contiene campi non validi");
+        pd.setProperty("violazioni", e.getBindingResult().getFieldErrors().stream()
+                .map(f -> new Violation(f.getField(), f.getField(), f.getDefaultMessage())).toList());
+        return pd;
+    }
+
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    public ProblemDetail unreadableBody(HttpMessageNotReadableException e) {
+        return problem(HttpStatus.BAD_REQUEST, "richiesta-non-valida", "Il corpo della richiesta non e' un JSON valido per questa operazione");
     }
 
     private static ProblemDetail problem(HttpStatus status, String type, String detail) {

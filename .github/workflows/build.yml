@@ -1,0 +1,49 @@
+# Integrazione continua: a ogni push e a ogni pull request la build viene ripetuta da zero su una
+# macchina pulita. Dimostra che il progetto si compila e supera i test senza dipendere dal computer
+# dello sviluppatore (build riproducibile) e conserva le evidenze generate dai test.
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Compilazione e test (JDK 21, PostgreSQL incorporato)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Scarica il codice
+        uses: actions/checkout@v7
+
+      - name: Installa JDK 21
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Compila ed esegue tutti i test
+        # chmod: se il repository e' stato creato da Windows, mvnw puo' non avere il permesso di esecuzione
+        run: chmod +x mvnw && ./mvnw -B -ntp clean verify
+
+      - name: Rapporto della build
+        if: always()
+        run: java scripts/RapportoBuild.java >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Conserva le evidenze (artefatti generati, esito dei test, copertura)
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: evidenze-build
+          path: |
+            docs/generated/
+            docs/rapporto-build.md
+            target/surefire-reports/
+            target/site/jacoco/
+          retention-days: 30

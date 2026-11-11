@@ -35,6 +35,10 @@ public class DocumentService {
         public boolean intact() { return jsonIntact && pdfIntact; }
     }
 
+    /** Predicato TC-ACN "Victim geography" e suo valore "Italy" (suggerimento dell'impatto transfrontaliero). */
+    static final String VICTIM_GEOGRAPHY = "BC:VG";
+    static final String VICTIM_GEOGRAPHY_ITALY = "BC:VG:IT";
+
     private final NotificationDocumentRepository documents;
     private final IncidentRepository incidents;
     private final IncidentClassificationRepository classifications;
@@ -110,13 +114,44 @@ public class DocumentService {
         }
         NotificationPayload payload = prefill(incident, type, all);
         IncidentClassification current = classifications.findByIncidentIdAndValidToIsNull(incidentId).orElse(null);
+        boolean suggested = suggestCrossBorder(payload, current);
         Instant now = clock.instant();
         NotificationDocument draft = documents.save(new NotificationDocument(incident, type,
                 documents.maxVersion(incidentId, type) + 1, current, payloads.write(payload),
                 deadlines.deadline(incident, type, all), now));
         audit.log(incident, actor, "BOZZA_CREATA", draft.getDocumentUid() + " precompilata"
                 + (type.previous() == null ? " dai dati dell'evento" : " da " + type.previous().label()));
+        if (suggested) {
+            logCrossBorderSuggestion(incident, draft, current);
+        }
         return draft;
+    }
+
+    /**
+     * Discrepanza BC:VG della tabella: la tassonomia descrive l'area geografica della vittima, la norma chiede
+     * se l'incidente puo' avere impatto transfrontaliero (art. 25, c. 5, lett. a). Se la classificazione contiene
+     * un valore BC:VG diverso da IT e il campo non e' ancora stato valorizzato, viene <b>proposto</b> SI:
+     * e' un suggerimento, mai una sovrascrittura di una scelta dell'operatore.
+     *
+     * @return true se il campo e' stato valorizzato dal suggerimento
+     */
+    static boolean suggestCrossBorder(NotificationPayload payload, IncidentClassification classification) {
+        if (payload.getPossibileImpattoTransfrontaliero() != null || classification == null) {
+            return false;
+        }
+        boolean outsideItaly = classification.valueCodes().stream()
+                .anyMatch(c -> c.startsWith(VICTIM_GEOGRAPHY + ":") && !c.equals(VICTIM_GEOGRAPHY_ITALY));
+        if (outsideItaly) {
+            payload.setPossibileImpattoTransfrontaliero(Valutazione.SI);
+        }
+        return outsideItaly;
+    }
+
+    private void logCrossBorderSuggestion(Incident incident, NotificationDocument draft, IncidentClassification c) {
+        audit.log(incident, "sistema", "SUGGERIMENTO", draft.getDocumentUid()
+                + ": possibile impatto transfrontaliero proposto a SI (area geografica della vittima "
+                + String.join(", ", c.valueCodes().stream().filter(v -> v.startsWith(VICTIM_GEOGRAPHY + ":")).toList())
+                + "); il valore resta modificabile");
     }
 
     /**
@@ -294,19 +329,31 @@ public class DocumentService {
         List<NotificationDocument> all = documents.findByIncidentIdOrderByIdAsc(incident.getId());
         for (NotificationDocument draft : documents.findByIncidentIdAndStatus(incident.getId(), DocumentStatus.BOZZA)) {
             Instant now = clock.instant();
+            NotificationPayload payload = payloads.read(draft.getPayload());
+            boolean suggested = suggestCrossBorder(payload, newClassification);
             NotificationDocument replacement = documents.save(new NotificationDocument(incident, draft.getType(),
-                    documents.maxVersion(incident.getId(), draft.getType()) + 1, newClassification, draft.getPayload(),
+                    documents.maxVersion(incident.getId(), draft.getType()) + 1, newClassification,
+                    suggested ? payloads.write(payload) : draft.getPayload(),
                     deadlines.deadline(incident, draft.getType(), all), now));
             draft.supersede(replacement, now);
             documents.saveAndFlush(draft);
             audit.log(incident, actor, "BOZZA_SOSTITUITA", draft.getDocumentUid() + " -> " + replacement.getDocumentUid()
                     + " (classificazione rev. " + newClassification.getRevision() + ")");
+            if (suggested) {
+                logCrossBorderSuggestion(incident, replacement, newClassification);
+            }
         }
     }
 
+    /** Prima di qualsiasi invio le bozze aperte seguono la classificazione corrente (nessuna nuova versione). */
     public void repointOpenDrafts(Incident incident, IncidentClassification newClassification) {
         for (NotificationDocument draft : documents.findByIncidentIdAndStatus(incident.getId(), DocumentStatus.BOZZA)) {
-            draft.updateDraft(draft.getPayload(), newClassification, clock.instant());
+            NotificationPayload payload = payloads.read(draft.getPayload());
+            boolean suggested = suggestCrossBorder(payload, newClassification);
+            draft.updateDraft(suggested ? payloads.write(payload) : draft.getPayload(), newClassification, clock.instant());
+            if (suggested) {
+                logCrossBorderSuggestion(incident, draft, newClassification);
+            }
         }
     }
 

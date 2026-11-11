@@ -50,9 +50,13 @@ class WebLayerIT {
             mvc.perform(get(url).with(referente)).andExpect(status().isOk())
                     .andExpect(content().string(Matchers.containsString("NIS2 Notifiche")));
         }
-        mvc.perform(get("/api/v1/documents/{id}/pdf", pn.getId()).with(referente))
+        mvc.perform(get("/documenti/{id}/pdf", pn.getId()).with(referente))
                 .andExpect(status().isOk()).andExpect(content().contentType("application/pdf"));
-        mvc.perform(get("/api/v1/field-matrix.md").with(referente)).andExpect(status().isOk());
+        mvc.perform(get("/documenti/{id}/json", pn.getId()).with(referente))
+                .andExpect(status().isOk()).andExpect(content().contentTypeCompatibleWith("application/json"));
+        mvc.perform(get("/api/v1/documents/{id}/pdf", pn.getId()).with(httpBasic("operatore", "operatore")))
+                .andExpect(status().isOk()).andExpect(content().contentType("application/pdf"));
+        mvc.perform(get("/api/v1/field-matrix.md").with(httpBasic("operatore", "operatore"))).andExpect(status().isOk());
         mvc.perform(get("/login")).andExpect(status().isOk());
     }
 }

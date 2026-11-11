@@ -47,8 +47,8 @@
         <td style="white-space:nowrap">
           <a th:if="${d.status.name() == 'BOZZA'}" class="btn" th:href="@{/documenti/{id}(id=${d.id})}">Compila</a>
           <a th:unless="${d.status.name() == 'BOZZA'}" class="btn secondary" th:href="@{/documenti/{id}(id=${d.id})}">Apri</a>
-          <a class="btn secondary" th:href="@{/api/v1/documents/{id}/pdf(id=${d.id})}">PDF</a>
-          <a class="btn secondary" th:href="@{/api/v1/documents/{id}/json(id=${d.id})}">JSON</a>
+          <a class="btn secondary" th:href="@{/documenti/{id}/pdf(id=${d.id})}">PDF</a>
+          <a class="btn secondary" th:href="@{/documenti/{id}/json(id=${d.id})}">JSON</a>
         </td>
       </tr>
     </table>
@@ -64,8 +64,9 @@
           <span class="hint" th:text="'(' + ${classification.taxonomyVersion.displayName()} + ')'"></span></p>
         <p><span class="chip mono" th:each="v : ${classification.sortedValues()}" th:text="${v.node.code}" th:title="${v.node.labelIt}" style="margin:2px"></span></p>
       </div>
-      <a class="btn" sec:authorize="hasRole('REFERENTE')" th:href="@{/incidenti/{id}/classificazione(id=${incident.id})}"
+      <a class="btn" th:unless="${closed}" sec:authorize="hasRole('REFERENTE')" th:href="@{/incidenti/{id}/classificazione(id=${incident.id})}"
          th:text="${classification == null} ? 'Classifica' : 'Riclassifica'">Classifica</a>
+      <p class="hint" th:if="${closed}">Incidente chiuso: la relazione finale &egrave; stata trasmessa e la classificazione non pu&ograve; pi&ugrave; cambiare.</p>
       <h3 style="font-size:14px" th:if="${history.size() > 1}">Storia delle revisioni</h3>
       <table th:if="${history.size() > 1}">
         <tr><th>Rev.</th><th>Validit&agrave;</th><th>Classificazione</th><th>Motivazione</th></tr>
@@ -76,7 +77,8 @@
     </div>
     <div class="card">
       <h2 style="margin-top:0">Grandezze e significativit&agrave;</h2>
-      <form th:action="@{/incidenti/{id}/grandezze(id=${incident.id})}" th:object="${metricsForm}" method="post">
+      <p class="hint" th:if="${closed}">Incidente chiuso: le grandezze di impatto non sono pi&ugrave; modificabili.</p>
+      <form th:unless="${closed}" th:action="@{/incidenti/{id}/grandezze(id=${incident.id})}" th:object="${metricsForm}" method="post">
         <div class="grid">
           <div><label>Durata (min)</label><input type="number" th:field="*{durationMinutes}"/></div>
           <div><label>Utenti impattati</label><input type="number" th:field="*{affectedUsers}"/>

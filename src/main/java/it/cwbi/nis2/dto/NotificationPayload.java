@@ -71,7 +71,7 @@ public class NotificationPayload {
 
     @Campo(etichetta = "Referente CSIRT - nome", sezione = SEZ_SOGGETTO, ordine = 5,
             previstoIn = {PRE_NOTIFICA, NOTIFICA, RELAZIONE_FINALE},
-            fonte = "Punto di contatto (art. 7, c. 4 D.Lgs. 138/2024)")
+            fonte = "Referente CSIRT designato dal punto di contatto (Det. ACN n. 127437/2026)")
     @NotBlank(groups = {PreNotifica.class, Notifica.class, RelazioneFinale.class})
     private String referenteNome;
 

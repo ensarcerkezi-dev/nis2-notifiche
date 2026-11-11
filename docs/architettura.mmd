@@ -3,12 +3,12 @@ flowchart LR
     UI["Interfaccia web<br/>Thymeleaf"]
     API_C["Client REST<br/>(HTTP Basic)"]
   end
-  subgraph App["Applicazione Spring Boot 3.5 (Java 21)"]
+  subgraph App["Applicazione Spring Boot 4.1 (Java 21)"]
     direction TB
     subgraph Web["Livello web"]
       UIC["Controller UI<br/>IncidentUi / DocumentUi / ReferenceUi"]
       RC["Controller REST /api/v1<br/>Problem Details RFC 9457"]
-      SEC["Spring Security<br/>OPERATORE / REFERENTE"]
+      SEC["Spring Security: due catene di filtri<br/>UI: sessione + CSRF + CSP<br/>API: senza stato, HTTP Basic"]
     end
     subgraph Service["Livello servizi"]
       IS["IncidentService"]
@@ -22,10 +22,10 @@ flowchart LR
       TI["TaxonomyImporter<br/>(CSV versionati)"]
     end
     subgraph Repo["Livello persistenza"]
-      JPA["Spring Data JPA<br/>Hibernate 6"]
+      JPA["Spring Data JPA<br/>Hibernate 7"]
     end
   end
-  DB[("PostgreSQL 16<br/>Flyway V1-V3<br/>trigger di immutabilita'")]
+  DB[("PostgreSQL 16<br/>Flyway V1-V5<br/>trigger di immutabilita'")]
   TAX[/"taxonomy/*<br/>manifest + CSV"/]
   UI --> SEC --> UIC
   API_C --> SEC --> RC

@@ -1,8 +1,5 @@
 package it.cwbi.nis2.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
 import it.cwbi.nis2.config.OrganizationProperties;
 import it.cwbi.nis2.domain.ClassificationValue;
 import it.cwbi.nis2.domain.IncidentClassification;
@@ -16,6 +13,11 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.stereotype.Component;
+import tools.jackson.core.util.DefaultIndenter;
+import tools.jackson.core.util.DefaultPrettyPrinter;
+import tools.jackson.core.util.Separators;
+import tools.jackson.databind.SerializationFeature;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Formato strutturato (JSON) dei documenti. Lo schema e' documentato in docs/schema-notifica.json;
@@ -30,14 +32,21 @@ public class JsonExporter {
                                 IncidentClassification classification, List<ReclassificationView> reclassifications,
                                 Instant transmittedAt, String transmittedBy, boolean late, String previousDocumentUid) { }
 
-    private final ObjectMapper mapper;
+    private final JsonMapper mapper;
     private final FieldCatalog catalog;
     private final ZoneId zone;
 
-    public JsonExporter(ObjectMapper objectMapper, FieldCatalog catalog, OrganizationProperties organization) {
-        this.mapper = objectMapper.copy()
+    public JsonExporter(JsonMapper jsonMapper, FieldCatalog catalog, OrganizationProperties organization) {
+        // Formato fissato esplicitamente (indentazione di due spazi, fine riga LF, " : " fra chiave e valore):
+        // il JSON prodotto e la sua impronta SHA-256 non dipendono dal sistema operativo ne' dalla versione di Jackson.
+        DefaultIndenter indenter = new DefaultIndenter("  ", "\n");
+        DefaultPrettyPrinter printer = new DefaultPrettyPrinter(Separators.createDefaultInstance()
+                .withObjectNameValueSpacing(Separators.Spacing.BOTH))
+                .withObjectIndenter(indenter);
+        this.mapper = jsonMapper.rebuild()
                 .enable(SerializationFeature.INDENT_OUTPUT)
-                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS);
+                .defaultPrettyPrinter(printer)
+                .build();
         this.catalog = catalog;
         this.zone = organization.zone();
     }
@@ -97,11 +106,7 @@ public class JsonExporter {
             }
         }
         root.put("contenuto", contenuto);
-        try {
-            return mapper.writeValueAsString(root);
-        } catch (JsonProcessingException e) {
-            throw new IllegalStateException(e);
-        }
+        return mapper.writeValueAsString(root);
     }
 
     private Map<String, Object> classification(IncidentClassification c) {

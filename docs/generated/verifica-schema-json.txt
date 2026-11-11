@@ -1,0 +1,7 @@
+Validazione dei JSON esportati rispetto a docs/schema-notifica.json (JsonSchemaValidationIT)
+INC-2026-0014/PN/v1      BOZZA      valido
+INC-2026-0014/PN/v1      TRASMESSO  valido
+INC-2026-0014/NT/v1      TRASMESSO  valido
+INC-2026-0014/RF/v2      BOZZA      valido
+INC-2026-0014/RF/v2      TRASMESSO  valido
+Controprova (tipo documento alterato): rifiutato dallo schema

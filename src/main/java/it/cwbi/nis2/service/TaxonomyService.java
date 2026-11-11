@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -66,6 +67,48 @@ public class TaxonomyService {
 
     public List<TaxonomyDiscrepancy> discrepancies(String scheme) {
         return discrepancies.findByVersionIdOrderById(activeVersion(scheme).getId());
+    }
+
+    /**
+     * Valori che hanno la stessa denominazione di un predicato della <b>stessa macrocategoria</b>
+     * (es. TT:FR:BR "brand abuse" e il predicato TT:BA "Brand abuse"): codice del valore -> predicato omonimo.
+     * E' ricavato dai dati, non cablato: l'interfaccia lo usa per rimandare al predicato di dettaglio e
+     * un test verifica che coincida con le voci DUPLICAZIONE della tabella delle discrepanze.
+     */
+    public Map<String, TaxonomyNode> homonymPredicates(String scheme) {
+        return homonyms(scheme, true);
+    }
+
+    /** Come {@link #homonymPredicates(String)} ma fra macrocategorie diverse (voci OMONIMIA della tabella). */
+    public Map<String, TaxonomyNode> crossMacroHomonyms(String scheme) {
+        return homonyms(scheme, false);
+    }
+
+    private Map<String, TaxonomyNode> homonyms(String scheme, boolean sameMacro) {
+        List<TaxonomyNode> all = activeNodes(scheme);
+        Map<String, List<TaxonomyNode>> predicatesByLabel = new LinkedHashMap<>();
+        for (TaxonomyNode n : all) {
+            if (n.getLevel() == TaxonomyLevel.PREDICATE) {
+                predicatesByLabel.computeIfAbsent(n.getLabelEn().toLowerCase(Locale.ROOT), k -> new ArrayList<>()).add(n);
+            }
+        }
+        Map<String, TaxonomyNode> result = new LinkedHashMap<>();
+        for (TaxonomyNode v : all) {
+            if (v.getLevel() != TaxonomyLevel.VALUE || v.getParent() == null) {
+                continue;
+            }
+            String macro = macroCode(v.getParent());
+            for (TaxonomyNode p : predicatesByLabel.getOrDefault(v.getLabelEn().toLowerCase(Locale.ROOT), List.of())) {
+                if (macro.equals(macroCode(p)) == sameMacro && !p.getCode().equals(v.getParent().getCode())) {
+                    result.put(v.getCode(), p);
+                }
+            }
+        }
+        return result;
+    }
+
+    private static String macroCode(TaxonomyNode predicate) {
+        return predicate.getCode().substring(0, predicate.getCode().indexOf(':'));
     }
 
     /** Albero macrocategoria -> predicato -> valori della versione attiva. */

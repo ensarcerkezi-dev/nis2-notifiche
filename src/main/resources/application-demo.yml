@@ -1,0 +1,4 @@
+# Profilo "demo": PostgreSQL incorporato e utenti dimostrativi. Solo per prove e valutazione.
+app:
+  security:
+    demo-users: true

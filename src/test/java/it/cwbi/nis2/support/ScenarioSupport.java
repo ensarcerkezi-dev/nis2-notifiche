@@ -63,7 +63,11 @@ public class ScenarioSupport {
     }
 
     public void classify(Long incidentId, List<String> is, List<String> values, String reason) {
-        classifications.classify(incidentId, new ClassificationCommand(is, values, Map.of(), reason), "referente");
+        classify(incidentId, is, values, reason, Map.of());
+    }
+
+    public void classify(Long incidentId, List<String> is, List<String> values, String reason, Map<String, String> notes) {
+        classifications.classify(incidentId, new ClassificationCommand(is, values, notes, reason), "referente");
     }
 
     public NotificationDocument openDraft(Long incidentId, DocumentType type) {
@@ -103,6 +107,18 @@ public class ScenarioSupport {
 
     public NotificationDocument transmit(NotificationDocument draft) {
         return documents.transmit(draft.getId(), "referente");
+    }
+
+    /** Percorre i tre adempimenti (l'incidente deve essere significativo e classificato) e lo porta in stato CHIUSO. */
+    public NotificationDocument transmitAllUpToFinalReport(Long incidentId) {
+        NotificationDocument last = null;
+        for (DocumentType type : DocumentType.values()) {
+            NotificationDocument draft = openDraft(incidentId, type);
+            save(draft, complete(draft));
+            last = transmit(draft);
+            clock.advance(java.time.Duration.ofHours(6));
+        }
+        return last;
     }
 
     public MutableClock clock() { return clock; }

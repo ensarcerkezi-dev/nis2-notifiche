@@ -3,8 +3,6 @@ package it.cwbi.nis2;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import it.cwbi.nis2.domain.AuditEvent;
 import it.cwbi.nis2.domain.DocumentStatus;
 import it.cwbi.nis2.domain.DocumentType;
@@ -26,12 +24,15 @@ import java.time.format.DateTimeFormatter;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
 import java.util.function.Supplier;
 
 /**
@@ -45,6 +46,7 @@ import java.util.function.Supplier;
  * Nessun sistema o dato reale e' coinvolto.
  */
 @IntegrationTest
+@Order(1) // primo test a registrare incidenti: codice INC-2026-0001 e artefatti riproducibili
 class ReclassificationScenarioIT {
 
     private static final DateTimeFormatter FMT = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
@@ -54,7 +56,7 @@ class ReclassificationScenarioIT {
     @Autowired IncidentService incidents;
     @Autowired AuditEventRepository audit;
     @Autowired JdbcTemplate jdbc;
-    @Autowired ObjectMapper objectMapper;
+    @Autowired JsonMapper objectMapper;
     @Autowired PlatformTransactionManager transactionManager;
 
     /** Le letture che attraversano associazioni lazy avvengono in una transazione di sola lettura. */
@@ -168,9 +170,9 @@ class ReclassificationScenarioIT {
 
         JsonNode rfJson = objectMapper.readTree(rfV2.getJsonContent());
         JsonNode r = rfJson.path("riclassificazioni").get(0);
-        assertThat(r.path("classificazionePrecedente").asText()).startsWith("IS-3 |");
-        assertThat(r.path("classificazioneNuova").asText()).startsWith("IS-1,IS-3,IS-4 |");
-        assertThat(r.path("motivazione").asText()).contains("Analisi forense");
+        assertThat(r.path("classificazionePrecedente").asString()).startsWith("IS-3 |");
+        assertThat(r.path("classificazioneNuova").asString()).startsWith("IS-1,IS-3,IS-4 |");
+        assertThat(r.path("motivazione").asString()).contains("Analisi forense");
         assertThat(r.path("successivaAllaNotifica72h").asBoolean()).isTrue();
         assertThat(r.path("documentiGiaTrasmessiImmutati").toString()).contains(pn.getDocumentUid(), nt.getDocumentUid());
         assertThat(transmittedHashes(id)).containsAllEntriesOf(hashesBefore);

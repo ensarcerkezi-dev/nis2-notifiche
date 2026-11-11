@@ -101,7 +101,7 @@ Documento di adempimento (pre-notifica, notifica, relazione finale) versionato
 | created_at | timestamptz | no |  | Istante di creazione |
 | updated_at | timestamptz | no |  | Istante di ultima modifica della bozza |
 | transmitted_at | timestamptz | si |  | Istante di trasmissione al CSIRT Italia |
-| transmitted_by | varchar(100) | si |  | Punto di contatto che ha trasmesso |
+| transmitted_by | varchar(100) | si |  | Utente con ruolo di referente CSIRT che ha trasmesso il documento |
 | json_content | text | si |  | Formato strutturato congelato alla trasmissione |
 | json_sha256 | varchar(64) | si |  | Impronta SHA-256 del JSON trasmesso |
 | pdf_content | bytea | si |  | Formato stampabile (PDF) congelato alla trasmissione |

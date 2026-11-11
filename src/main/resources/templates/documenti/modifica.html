@@ -46,12 +46,12 @@
       <button class="btn secondary" type="submit" name="action" value="salva">Salva bozza</button>
       <button class="btn secondary" type="submit" name="action" value="valida">Verifica completezza</button>
       <button class="btn" type="submit" name="action" value="trasmetti" sec:authorize="hasRole('REFERENTE')">Trasmetti al CSIRT Italia</button>
-      <a class="btn secondary" th:href="@{/api/v1/documents/{id}/pdf(id=${doc.id})}">Anteprima PDF</a>
+      <a class="btn secondary" th:href="@{/documenti/{id}/pdf(id=${doc.id})}">Anteprima PDF</a>
     </div>
     <div class="actions" th:unless="${doc.status.name() == 'BOZZA'}">
-      <a class="btn" th:href="@{/api/v1/documents/{id}/pdf(id=${doc.id})}">PDF trasmesso</a>
-      <a class="btn secondary" th:href="@{/api/v1/documents/{id}/json(id=${doc.id})}">JSON trasmesso</a>
-      <a class="btn secondary" th:href="@{/api/v1/documents/{id}/integrity(id=${doc.id})}" th:if="${doc.status.name() == 'TRASMESSO'}">Verifica integrit&agrave;</a>
+      <a class="btn" th:href="@{/documenti/{id}/pdf(id=${doc.id})}">PDF</a>
+      <a class="btn secondary" th:href="@{/documenti/{id}/json(id=${doc.id})}">JSON</a>
+      <a class="btn secondary" th:href="@{/documenti/{id}/integrita(id=${doc.id})}" th:if="${doc.status.name() == 'TRASMESSO'}">Verifica integrit&agrave;</a>
     </div>
   </form>
 </main>

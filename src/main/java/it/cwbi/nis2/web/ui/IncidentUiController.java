@@ -3,6 +3,7 @@ package it.cwbi.nis2.web.ui;
 import it.cwbi.nis2.domain.DocumentType;
 import it.cwbi.nis2.domain.Incident;
 import it.cwbi.nis2.domain.IncidentClassification;
+import it.cwbi.nis2.domain.IncidentStatus;
 import it.cwbi.nis2.domain.NotificationDocument;
 import it.cwbi.nis2.dto.ClassificationCommand;
 import it.cwbi.nis2.dto.IncidentForm;
@@ -108,6 +109,7 @@ public class IncidentUiController {
         model.addAttribute("history", classifications.history(id));
         model.addAttribute("audit", auditEvents.findByIncidentIdOrderByOccurredAtAscIdAsc(id));
         model.addAttribute("types", DocumentType.values());
+        model.addAttribute("closed", incident.getStatus() == IncidentStatus.CHIUSO);
         MetricsForm mf = new MetricsForm();
         mf.setDurationMinutes(incident.getDurationMinutes());
         mf.setTotalOutage(incident.isTotalOutage());
@@ -129,8 +131,12 @@ public class IncidentUiController {
             redirect.addFlashAttribute("error", "Grandezze non valide: " + binding.getFieldErrors().stream()
                     .map(e -> e.getField() + " " + e.getDefaultMessage()).toList());
         } else {
-            Incident i = incidents.updateMetrics(id, form, user.getName());
-            redirect.addFlashAttribute("message", "Grandezze aggiornate. Esito: " + (i.isSignificant() ? "significativo" : "non significativo"));
+            try {
+                Incident i = incidents.updateMetrics(id, form, user.getName());
+                redirect.addFlashAttribute("message", "Grandezze aggiornate. Esito: " + (i.isSignificant() ? "significativo" : "non significativo"));
+            } catch (BusinessRuleException e) {
+                redirect.addFlashAttribute("error", e.getMessage());
+            }
         }
         return "redirect:/incidenti/" + id;
     }
@@ -181,6 +187,9 @@ public class IncidentUiController {
             model.addAttribute("violations", e.getViolations());
             prepareClassificationModel(model, incidents.get(id), classifications.current(id), cmd);
             return "incidenti/classificazione";
+        } catch (BusinessRuleException e) {
+            redirect.addFlashAttribute("error", e.getMessage());
+            return "redirect:/incidenti/" + id;
         }
     }
 
@@ -192,6 +201,7 @@ public class IncidentUiController {
         model.addAttribute("isValues", taxonomy.tree(TaxonomyService.IS_ACN));
         model.addAttribute("tree", taxonomy.tree(TaxonomyService.TC_ACN));
         model.addAttribute("tcVersion", taxonomy.activeVersion(TaxonomyService.TC_ACN));
+        model.addAttribute("homonyms", taxonomy.homonymPredicates(TaxonomyService.TC_ACN));
         model.addAttribute("afterTransmission", classifications.hasTransmittedDocuments(incident.getId()));
     }
 }

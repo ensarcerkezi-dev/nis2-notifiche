@@ -1,7 +1,5 @@
 package it.cwbi.nis2.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import it.cwbi.nis2.config.OrganizationProperties;
 import it.cwbi.nis2.domain.IncidentMetrics;
 import it.cwbi.nis2.domain.Incident;
@@ -17,6 +15,7 @@ import java.time.Clock;
 import java.util.Comparator;
 import java.util.List;
 import org.springframework.stereotype.Service;
+import tools.jackson.databind.json.JsonMapper;
 import org.springframework.transaction.annotation.Transactional;
 
 /** Applica l'insieme di regole attivo (caricato dal DB) e storicizza l'esito. */
@@ -25,12 +24,12 @@ public class SignificanceService {
 
     private final RuleSetRepository ruleSets;
     private final SignificanceAssessmentRepository assessments;
-    private final ObjectMapper objectMapper;
+    private final JsonMapper objectMapper;
     private final Clock clock;
     private final OrganizationProperties organization;
 
     public SignificanceService(RuleSetRepository ruleSets, SignificanceAssessmentRepository assessments,
-                               ObjectMapper objectMapper, Clock clock, OrganizationProperties organization) {
+                               JsonMapper objectMapper, Clock clock, OrganizationProperties organization) {
         this.ruleSets = ruleSets;
         this.assessments = assessments;
         this.objectMapper = objectMapper;
@@ -68,12 +67,7 @@ public class SignificanceService {
         RuleSet ruleSet = activeRuleSet();
         IncidentMetrics metrics = incident.toMetrics(organization.turnover());
         Evaluation evaluation = SignificanceEngine.evaluate(toDefinitions(ruleSet), metrics);
-        String snapshot;
-        try {
-            snapshot = objectMapper.writeValueAsString(metrics);
-        } catch (JsonProcessingException e) {
-            throw new IllegalStateException(e);
-        }
+        String snapshot = objectMapper.writeValueAsString(metrics);
         assessments.save(new SignificanceAssessment(incident, ruleSet, clock.instant(), evaluation.significant(),
                 String.join(",", evaluation.matchedRuleCodes()),
                 String.join(",", evaluation.suggestedIsCategories()),

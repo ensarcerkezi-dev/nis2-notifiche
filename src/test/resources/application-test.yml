@@ -6,3 +6,6 @@ spring:
 logging:
   level:
     org.hibernate.SQL: warn
+app:
+  security:
+    demo-users: true

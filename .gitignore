@@ -1,5 +1,21 @@
+# Build
 target/
 *.log
+
+# IDE
 .idea/
 *.iml
 .vscode/
+.classpath
+.project
+.settings/
+.factorypath
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Segreti e configurazioni locali: mai nel repository
+.env
+*.env
+application-local.yml

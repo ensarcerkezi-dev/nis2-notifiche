@@ -15,9 +15,6 @@ spring:
           time_zone: UTC
   flyway:
     enabled: true
-  jackson:
-    serialization:
-      write-dates-as-timestamps: false
   thymeleaf:
     cache: false
   web:
@@ -27,7 +24,14 @@ spring:
 server:
   port: ${PORT:8080}
   error:
-    include-message: always
+    include-message: never      # i dettagli degli errori non vengono esposti nelle pagine
+  servlet:
+    session:
+      timeout: 20m
+      cookie:
+        http-only: true
+        same-site: strict       # il cookie di sessione non accompagna richieste originate da altri siti
+        secure: ${NIS2_COOKIE_SECURE:false}   # true in esercizio (HTTPS)
 
 management:
   endpoints:
@@ -56,6 +60,8 @@ app:
     # Cartella esterna con nuove versioni della tassonomia (manifest.json + nodes.csv + discrepancies.csv)
     external-dir: ${NIS2_TAXONOMY_DIR:}
   security:
-    # Password demo "operatore" e "referente" (hash BCrypt). Sovrascrivibili via variabili d'ambiente.
-    operatore-password: ${NIS2_OPERATORE_PASSWORD:{bcrypt}$2a$10$tSm0WaR7YWsprU8oGTSi3eGomV6CSJzP.CU9pyDfPIEkd07EzcRsu}
-    referente-password: ${NIS2_REFERENTE_PASSWORD:{bcrypt}$2a$10$gyW3tPvbnACcb1Wl8C8MGuaPJL4H2OQvXhGUQ/kLA1M5H43VgqrVy}
+    # Nessuna password predefinita: senza NIS2_OPERATORE_PASSWORD e NIS2_REFERENTE_PASSWORD l'applicazione
+    # non parte. Le password dimostrative (uguali al nome utente) sono abilitate solo dai profili demo e seed.
+    demo-users: ${NIS2_DEMO_USERS:false}
+    operatore-password: ${NIS2_OPERATORE_PASSWORD:}
+    referente-password: ${NIS2_REFERENTE_PASSWORD:}

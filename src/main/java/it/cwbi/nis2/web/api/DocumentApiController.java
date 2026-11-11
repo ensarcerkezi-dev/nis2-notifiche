@@ -3,10 +3,10 @@ package it.cwbi.nis2.web.api;
 import it.cwbi.nis2.dto.NotificationPayload;
 import it.cwbi.nis2.service.DocumentService;
 import it.cwbi.nis2.service.Violation;
+import it.cwbi.nis2.web.DocumentDownloads;
 import it.cwbi.nis2.web.api.ApiViews.DocumentView;
 import java.security.Principal;
 import java.util.List;
-import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
@@ -51,18 +51,12 @@ public class DocumentApiController {
 
     @GetMapping(value = "/{id}/json", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<String> json(@PathVariable Long id) {
-        String uid = documents.get(id).getDocumentUid().replace('/', '_');
-        return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + uid + ".json\"")
-                .body(documents.json(id));
+        return DocumentDownloads.json(documents, id);
     }
 
     @GetMapping(value = "/{id}/pdf", produces = MediaType.APPLICATION_PDF_VALUE)
     public ResponseEntity<byte[]> pdf(@PathVariable Long id) {
-        String uid = documents.get(id).getDocumentUid().replace('/', '_');
-        return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"" + uid + ".pdf\"")
-                .body(documents.previewPdf(id));
+        return DocumentDownloads.pdf(documents, id);
     }
 
     @GetMapping("/{id}/integrity")

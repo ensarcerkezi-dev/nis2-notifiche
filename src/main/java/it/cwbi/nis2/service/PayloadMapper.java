@@ -1,37 +1,26 @@
 package it.cwbi.nis2.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
 import it.cwbi.nis2.dto.NotificationPayload;
 import org.springframework.stereotype.Component;
+import tools.jackson.databind.SerializationFeature;
+import tools.jackson.databind.json.JsonMapper;
 
-/** Serializzazione del contenuto compilato (colonna payload). */
+/** Serializzazione del contenuto compilato (colonna payload). Date e ore in formato ISO-8601. */
 @Component
 public class PayloadMapper {
 
-    private final ObjectMapper mapper;
+    private final JsonMapper mapper;
 
-    public PayloadMapper(ObjectMapper objectMapper) {
-        this.mapper = objectMapper.copy()
-                .disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)
-                .disable(SerializationFeature.INDENT_OUTPUT);
+    public PayloadMapper(JsonMapper jsonMapper) {
+        this.mapper = jsonMapper.rebuild().disable(SerializationFeature.INDENT_OUTPUT).build();
     }
 
     public String write(NotificationPayload payload) {
-        try {
-            return mapper.writeValueAsString(payload);
-        } catch (JsonProcessingException e) {
-            throw new IllegalStateException(e);
-        }
+        return mapper.writeValueAsString(payload);
     }
 
     public NotificationPayload read(String json) {
-        try {
-            return mapper.readValue(json, NotificationPayload.class);
-        } catch (JsonProcessingException e) {
-            throw new IllegalStateException(e);
-        }
+        return mapper.readValue(json, NotificationPayload.class);
     }
 
     public NotificationPayload copy(NotificationPayload payload) {

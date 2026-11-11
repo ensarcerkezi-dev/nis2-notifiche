@@ -1,6 +1,5 @@
 package it.cwbi.nis2.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import it.cwbi.nis2.domain.TaxonomyDiscrepancy;
 import it.cwbi.nis2.domain.TaxonomyLevel;
 import it.cwbi.nis2.domain.TaxonomyNode;
@@ -31,6 +30,7 @@ import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.support.TransactionTemplate;
+import tools.jackson.databind.json.JsonMapper;
 
 /**
  * Carica le tassonomie <b>a dati</b>: ogni versione e' una cartella con {@code manifest.json},
@@ -55,13 +55,13 @@ public class TaxonomyImporter implements ApplicationRunner {
     private final TaxonomyVersionRepository versions;
     private final TaxonomyNodeRepository nodes;
     private final TaxonomyDiscrepancyRepository discrepancies;
-    private final ObjectMapper objectMapper;
+    private final JsonMapper objectMapper;
     private final Clock clock;
     private final String externalDir;
     private final TransactionTemplate tx;
 
     public TaxonomyImporter(TaxonomyVersionRepository versions, TaxonomyNodeRepository nodes,
-                            TaxonomyDiscrepancyRepository discrepancies, ObjectMapper objectMapper, Clock clock,
+                            TaxonomyDiscrepancyRepository discrepancies, JsonMapper objectMapper, Clock clock,
                             @Value("${app.taxonomy.external-dir:}") String externalDir,
                             PlatformTransactionManager transactionManager) {
         this.versions = versions;

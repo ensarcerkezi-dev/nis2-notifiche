@@ -8,8 +8,11 @@ import it.cwbi.nis2.service.DocumentIncompleteException;
 import it.cwbi.nis2.service.DocumentService;
 import it.cwbi.nis2.service.FieldCatalog;
 import it.cwbi.nis2.service.Violation;
+import it.cwbi.nis2.web.DocumentDownloads;
 import java.security.Principal;
 import java.util.List;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -59,7 +62,7 @@ public class DocumentUiController {
                 boolean referente = auth.getAuthorities().stream().anyMatch(a -> a.getAuthority().equals("ROLE_REFERENTE"));
                 if (!referente) {
                     fill(model, doc, payload, null);
-                    model.addAttribute("error", "Bozza salvata. La trasmissione e' riservata al referente CSIRT (punto di contatto).");
+                    model.addAttribute("error", "Bozza salvata. La trasmissione e' riservata al referente CSIRT.");
                     return "documenti/modifica";
                 }
                 try {
@@ -82,6 +85,30 @@ public class DocumentUiController {
                 return "redirect:/documenti/" + id;
             }
         }
+    }
+
+    @GetMapping(value = "/{id}/pdf", produces = MediaType.APPLICATION_PDF_VALUE)
+    public ResponseEntity<byte[]> pdf(@PathVariable Long id) {
+        return DocumentDownloads.pdf(documents, id);
+    }
+
+    @GetMapping(value = "/{id}/json", produces = MediaType.APPLICATION_JSON_VALUE)
+    public ResponseEntity<String> json(@PathVariable Long id) {
+        return DocumentDownloads.json(documents, id);
+    }
+
+    /** Ricalcola le impronte SHA-256 dei due formati congelati e le confronta con quelle registrate all'invio. */
+    @GetMapping("/{id}/integrita")
+    public String integrity(@PathVariable Long id, RedirectAttributes redirect) {
+        try {
+            DocumentService.IntegrityReport report = documents.verifyIntegrity(id);
+            redirect.addFlashAttribute(report.intact() ? "message" : "error", report.intact()
+                    ? "Integrita' verificata: le impronte SHA-256 ricalcolate di JSON e PDF coincidono con quelle registrate alla trasmissione."
+                    : "ATTENZIONE: il contenuto di " + report.documentUid() + " non corrisponde alle impronte registrate alla trasmissione.");
+        } catch (BusinessRuleException e) {
+            redirect.addFlashAttribute("error", e.getMessage());
+        }
+        return "redirect:/documenti/" + id;
     }
 
     private void fill(Model model, NotificationDocument doc, NotificationPayload payload, List<Violation> violations) {

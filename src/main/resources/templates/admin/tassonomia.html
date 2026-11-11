@@ -21,7 +21,7 @@
     </table>
   </div>
   <div class="card">
-    <h2 style="margin-top:0">Tabella delle discrepanze (TC-ACN)</h2>
+    <h2 style="margin-top:0">Tabella delle discrepanze (TC-ACN) <span class="hint" th:text="'(' + ${discrepancies.size()} + ' voci)'"></span></h2>
     <table>
       <tr><th>Voce ufficiale</th><th>Tipo</th><th>Adattamento</th><th>Motivazione</th></tr>
       <tr th:each="d : ${discrepancies}"><td><b class="mono" th:text="${d.officialCode}"></b><div th:text="${d.officialLabel}"></div></td>

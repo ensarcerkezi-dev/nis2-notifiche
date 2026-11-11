@@ -2,7 +2,10 @@ package it.cwbi.nis2;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
+import it.cwbi.nis2.domain.TaxonomyDiscrepancy;
+import it.cwbi.nis2.domain.TaxonomyNode;
 import it.cwbi.nis2.repository.TaxonomyNodeRepository;
+import it.cwbi.nis2.service.TaxonomyService;
 import it.cwbi.nis2.support.GeneratedDocs;
 import it.cwbi.nis2.support.IntegrationTest;
 import java.util.List;
@@ -20,6 +23,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 class TaxonomyCountIT {
 
     @Autowired JdbcTemplate jdbc;
+    @Autowired TaxonomyService taxonomy;
 
     @Test
     void loadedTaxonomyMatchesTheOfficialDocument() throws Exception {
@@ -38,7 +42,7 @@ class TaxonomyCountIT {
         assertThat(count(rows, "TC-ACN", "VALUE")).isEqualTo(144);
         assertThat(count(rows, "IS-ACN", "VALUE")).isEqualTo(4);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM taxonomy_discrepancy d JOIN taxonomy_version v ON v.id = d.version_id "
-                + "WHERE v.scheme = 'TC-ACN' AND v.active", Integer.class)).isEqualTo(12);
+                + "WHERE v.scheme = 'TC-ACN' AND v.active", Integer.class)).isEqualTo(14);
     }
 
     /**
@@ -92,6 +96,51 @@ class TaxonomyCountIT {
                 + "Valori con nota obbligatoria = valori *:OT: OK\n"
                 + "Valori non selezionabili: " + notSelectable + " (come da tabella delle discrepanze)\n"
                 + "Predicati a valore singolo: " + singleValue + " (come da tabella delle discrepanze)\n");
+    }
+
+    /**
+     * La tabella delle discrepanze non e' solo testo: le voci di tipo DUPLICAZIONE e OMONIMIA devono coincidere
+     * con le sovrapposizioni di denominazione fra valori e predicati <b>rilevate automaticamente sui dati</b>.
+     * E' il controllo che ha fatto emergere la terza duplicazione (TT:IG:SO / TT:SO), assente nella prima stesura.
+     */
+    @Test
+    void discrepancyTableIsWellFormedAndConsistentWithTheLoadedData() throws Exception {
+        List<TaxonomyDiscrepancy> rows = taxonomy.discrepancies(TaxonomyService.TC_ACN);
+        assertThat(rows).hasSize(14);
+        for (TaxonomyDiscrepancy d : rows) {
+            assertThat(d.getOfficialCode()).isNotBlank();
+            assertThat(d.getOfficialLabel()).isNotBlank();
+            assertThat(d.getKind()).matches("[A-Z]+");
+            // adattamento e motivazione sono frasi compiute: un separatore fuori posto nel CSV le spezzerebbe
+            for (String text : List.of(d.getAdaptation(), d.getMotivation())) {
+                assertThat(text).as(d.getOfficialCode()).matches("^[A-ZÈ].*\\.$").doesNotContain(".;").doesNotContain("|");
+            }
+        }
+        java.util.Set<String> duplicated = taxonomy.homonymPredicates(TaxonomyService.TC_ACN).keySet();
+        java.util.Set<String> homonymous = taxonomy.crossMacroHomonyms(TaxonomyService.TC_ACN).keySet();
+        assertThat(codesOfKind(rows, "DUPLICAZIONE")).containsExactlyInAnyOrderElementsOf(duplicated);
+        assertThat(codesOfKind(rows, "OMONIMIA")).containsExactlyInAnyOrderElementsOf(homonymous);
+        GeneratedDocs.write("verifica-discrepanze.txt", "Verifica della tabella delle discrepanze TC-ACN (TaxonomyCountIT)\n"
+                + "Voci: " + rows.size() + "\n"
+                + "Valori con la stessa denominazione di un predicato della stessa macrocategoria (rilevati sui dati): "
+                + new java.util.TreeMap<>(describe(taxonomy.homonymPredicates(TaxonomyService.TC_ACN))) + "\n"
+                + "  = voci DUPLICAZIONE della tabella: OK\n"
+                + "Valori con la stessa denominazione di un predicato di un'altra macrocategoria (rilevati sui dati): "
+                + new java.util.TreeMap<>(describe(taxonomy.crossMacroHomonyms(TaxonomyService.TC_ACN))) + "\n"
+                + "  = voci OMONIMIA della tabella: OK\n");
+    }
+
+    private static java.util.Set<String> codesOfKind(List<TaxonomyDiscrepancy> rows, String kind) {
+        java.util.Set<String> codes = new java.util.TreeSet<>();
+        rows.stream().filter(d -> d.getKind().equals(kind))
+                .forEach(d -> codes.addAll(List.of(d.getOfficialCode().split(" / "))));
+        return codes;
+    }
+
+    private static Map<String, String> describe(Map<String, TaxonomyNode> homonyms) {
+        Map<String, String> result = new java.util.LinkedHashMap<>();
+        homonyms.forEach((value, predicate) -> result.put(value, predicate.getCode()));
+        return result;
     }
 
     private static long count(List<Map<String, Object>> rows, String scheme, String level) {

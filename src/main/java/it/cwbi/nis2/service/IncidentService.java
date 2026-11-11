@@ -74,6 +74,9 @@ public class IncidentService {
             throw new BusinessRuleException("Il rilevamento non puo' essere successivo alla conoscenza dell'evento");
         }
         String prefix = "INC-" + LocalDateTime.ofInstant(aware, zone).getYear() + "-";
+        // due registrazioni contemporanee leggerebbero lo stesso conteggio e genererebbero lo stesso codice:
+        // il lock consultivo di PostgreSQL (rilasciato al commit) serializza l'assegnazione per anno
+        incidents.lockCodeSequence(prefix);
         String code = prefix + String.format("%04d", incidents.countByCodePrefix(prefix) + 1);
         Incident incident = new Incident(code, form.getTitle(), form.getDescription(), service, detected, aware, now, actor);
         apply(incident, form.getMetrics(), now);
@@ -85,6 +88,10 @@ public class IncidentService {
 
     public Incident updateMetrics(Long id, MetricsForm form, String actor) {
         Incident incident = get(id);
+        if (incident.getStatus() == IncidentStatus.CHIUSO) {
+            throw new BusinessRuleException("L'incidente " + incident.getCode()
+                    + " e' chiuso: le grandezze di impatto non sono piu' modificabili");
+        }
         apply(incident, form, clock.instant());
         audit.log(incident, actor, "AGGIORNAMENTO_GRANDEZZE", "Grandezze di impatto aggiornate");
         evaluate(incident, actor, false);

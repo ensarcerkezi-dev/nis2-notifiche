@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Errore')}"></head>
+<body>
+<main class="login card">
+  <h1 th:text="${status == 404} ? 'Pagina non trovata' : (${status == 403} ? 'Operazione non consentita' : 'Si &egrave; verificato un errore')">Errore</h1>
+  <p class="hint">Codice <span class="mono" th:text="${status}">500</span></p>
+  <div class="msg err" th:if="${status == 403}">L'operazione richiede il ruolo di referente CSIRT oppure la sessione &egrave; scaduta.</div>
+  <div class="msg err" th:if="${status == 409}">Il dato &egrave; stato modificato nel frattempo da un altro utente: ricaricare la pagina e ripetere l'operazione.</div>
+  <div class="actions"><a class="btn" th:href="@{/}">Torna all'elenco degli incidenti</a></div>
+</main>
+</body>
+</html>

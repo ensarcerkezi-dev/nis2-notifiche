@@ -19,7 +19,7 @@
     </div>
     <div class="card tree">
       <h2 style="margin-top:0">Tassonomia Cyber ACN <span class="hint" th:text="'(' + ${tcVersion.displayName()} + ', acquisita il ' + ${tcVersion.acquiredOn} + ')'"></span></h2>
-      <p class="hint">BC:IM e BC:SE obbligatori in notifica; BC:RO e almeno un TT in relazione finale. I valori "other" richiedono una nota. I valori barrati non sono ammessi per un incidente significativo.</p>
+      <p class="hint">BC:IM e BC:SE obbligatori in notifica; BC:RO e almeno un TT in relazione finale. I valori "other" richiedono una nota. I valori barrati non sono ammessi per un incidente significativo. Se <span class="mono">BC:VG</span> contiene un'area diversa da IT, nelle bozze aperte viene proposto il possibile impatto transfrontaliero.</p>
       <div th:each="m : ${tree}">
         <h3 th:text="${m.macro().code} + ' - ' + ${m.macro().labelEn} + ' (' + ${m.macro().labelIt} + ')'"></h3>
         <div class="pred" th:each="p : ${m.predicates()}">
@@ -33,6 +33,8 @@
               <span th:text="${v.labelEn}" th:title="${v.labelIt}"></span>
               <input th:if="${v.requiresNote}" type="text" th:name="|notes['${v.code}']|" th:value="${cmd.notes.get(v.code)}"
                      placeholder="nota obbligatoria se selezionato" style="width:220px;padding:2px 6px"/>
+              <span class="hint" th:if="${homonyms.containsKey(v.code)}"
+                    th:text="'&#8594; dettaglio nel predicato ' + ${homonyms.get(v.code).code} + ' (' + ${homonyms.get(v.code).labelEn} + ')'"></span>
             </label>
           </div>
         </div>

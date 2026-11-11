@@ -21,7 +21,11 @@ services:
       NIS2_DB_URL: jdbc:postgresql://db:5432/nis2
       NIS2_DB_USER: nis2
       NIS2_DB_PASSWORD: nis2
-      SPRING_PROFILES_ACTIVE: seed        # rimuovere per partire con un database vuoto
+      # Profilo "seed": tre scenari dimostrativi e utenti dimostrativi (operatore/operatore, referente/referente).
+      # Per un database vuoto e credenziali proprie: rimuovere la riga e valorizzare le due password.
+      SPRING_PROFILES_ACTIVE: seed
+      # NIS2_OPERATORE_PASSWORD: "..."
+      # NIS2_REFERENTE_PASSWORD: "..."
       NIS2_TAXONOMY_DIR: /taxonomy        # nuove versioni della tassonomia senza ricompilare
     volumes:
       - ./taxonomy-updates:/taxonomy:ro

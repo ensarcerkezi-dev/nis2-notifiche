@@ -1,0 +1,16 @@
+# Fine riga normalizzato a LF nel repository, qualunque sia il sistema operativo di chi lavora:
+# gli script (mvnw, Dockerfile) e i file di dati (CSV della tassonomia, di cui si calcola l'impronta
+# SHA-256) restano identici byte per byte su Windows, macOS e Linux.
+* text=auto eol=lf
+
+# Script per Windows
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# File binari: nessuna conversione
+*.png  binary
+*.jpg  binary
+*.pdf  binary
+*.ttf  binary
+*.jar  binary
+*.docx binary
