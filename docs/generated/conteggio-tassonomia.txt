@@ -1,0 +1,18 @@
+Query di conteggio (eseguita su PostgreSQL):
+
+SELECT v.scheme, v.version_label, n.level, COUNT(*) AS total
+FROM taxonomy_node n
+JOIN taxonomy_version v ON v.id = n.version_id
+WHERE v.active
+GROUP BY v.scheme, v.version_label, n.level
+ORDER BY v.scheme, CASE n.level WHEN 'MACRO' THEN 1 WHEN 'PREDICATE' THEN 2 ELSE 3 END
+
+Risultato:
+
+scheme   | version_label      | level     | total
+----------------------------------------------------
+IS-ACN   | det-379907-2025    | MACRO     | 1
+IS-ACN   | det-379907-2025    | VALUE     | 4
+TC-ACN   | acq-2026-10-28     | MACRO     | 4
+TC-ACN   | acq-2026-10-28     | PREDICATE | 22
+TC-ACN   | acq-2026-10-28     | VALUE     | 144

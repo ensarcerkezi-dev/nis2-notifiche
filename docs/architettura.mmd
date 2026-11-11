@@ -1,0 +1,39 @@
+flowchart LR
+  subgraph Client["Browser"]
+    UI["Interfaccia web<br/>Thymeleaf"]
+    API_C["Client REST<br/>(HTTP Basic)"]
+  end
+  subgraph App["Applicazione Spring Boot 3.5 (Java 21)"]
+    direction TB
+    subgraph Web["Livello web"]
+      UIC["Controller UI<br/>IncidentUi / DocumentUi / ReferenceUi"]
+      RC["Controller REST /api/v1<br/>Problem Details RFC 9457"]
+      SEC["Spring Security<br/>OPERATORE / REFERENTE"]
+    end
+    subgraph Service["Livello servizi"]
+      IS["IncidentService"]
+      SS["SignificanceService<br/>+ SignificanceEngine (puro)"]
+      CS["ClassificationService<br/>(riclassificazione)"]
+      DS["DocumentService"]
+      DV["DocumentValidator<br/>Bean Validation per gruppi"]
+      FC["FieldCatalog<br/>matrice campi"]
+      DL["DeadlineService<br/>24h / 72h / 1 mese"]
+      EXP["JsonExporter + PdfRenderer<br/>(OpenHTMLtoPDF)"]
+      TI["TaxonomyImporter<br/>(CSV versionati)"]
+    end
+    subgraph Repo["Livello persistenza"]
+      JPA["Spring Data JPA<br/>Hibernate 6"]
+    end
+  end
+  DB[("PostgreSQL 16<br/>Flyway V1-V3<br/>trigger di immutabilita'")]
+  TAX[/"taxonomy/*<br/>manifest + CSV"/]
+  UI --> SEC --> UIC
+  API_C --> SEC --> RC
+  UIC --> IS & CS & DS
+  RC --> IS & CS & DS
+  IS --> SS & DS
+  CS --> DS
+  DS --> DV & DL & EXP
+  DV --> FC
+  IS & SS & CS & DS & TI --> JPA --> DB
+  TAX --> TI

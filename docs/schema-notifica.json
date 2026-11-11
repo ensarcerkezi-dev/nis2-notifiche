@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:cwbi:nis2:documento-notifica:1.0",
+  "title": "Documento di adempimento NIS2 (pre-notifica, notifica, relazione finale)",
+  "description": "Formato strutturato prodotto dall'applicazione. Non esiste un formato ufficiale ACN pubblico: lo schema e' una scelta progettuale (vedi registro delle decisioni).",
+  "type": "object",
+  "required": ["$schema", "documento", "incidente", "classificazione", "contenuto"],
+  "properties": {
+    "$schema": { "const": "urn:cwbi:nis2:documento-notifica:1.0" },
+    "documento": {
+      "type": "object",
+      "required": ["id", "tipo", "versione", "stato", "termine"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^INC-\\d{4}-\\d{4}/(PN|NT|RF)/v\\d+$" },
+        "tipo": { "enum": ["PRE_NOTIFICA", "NOTIFICA", "RELAZIONE_FINALE"] },
+        "descrizione": { "type": "string" },
+        "riferimentoNormativo": { "type": "string" },
+        "versione": { "type": "integer", "minimum": 1 },
+        "stato": { "enum": ["BOZZA", "TRASMESSO"] },
+        "termine": { "type": "string", "format": "date-time" },
+        "trasmessoIl": { "type": ["string", "null"], "format": "date-time" },
+        "trasmessoDa": { "type": ["string", "null"] },
+        "trasmissioneOltreTermine": { "type": "boolean" },
+        "documentoPrecedente": { "type": ["string", "null"] }
+      }
+    },
+    "incidente": {
+      "type": "object",
+      "required": ["codice", "servizio"],
+      "properties": {
+        "codice": { "type": "string" },
+        "servizio": { "type": "object", "properties": { "codice": { "type": "string" }, "denominazione": { "type": "string" } } }
+      }
+    },
+    "classificazione": {
+      "type": "object",
+      "properties": {
+        "revisione": { "type": "integer", "minimum": 1 },
+        "tassonomia": { "type": "object", "properties": { "schema": { "type": "string" }, "versione": { "type": "string" }, "acquisitaIl": { "type": "string", "format": "date" } } },
+        "fattispecie": { "type": "array", "items": { "enum": ["IS-1", "IS-2", "IS-3", "IS-4"] }, "minItems": 1 },
+        "valori": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["codice", "etichetta"],
+            "properties": {
+              "codice": { "type": "string", "pattern": "^(BC|TT|TA|AC):[A-Z]{2}:[A-Z0-9-]{2}$" },
+              "etichetta": { "type": "string" },
+              "etichettaIt": { "type": "string" },
+              "nota": { "type": "string", "maxLength": 300 }
+            }
+          }
+        },
+        "validaDal": { "type": "string", "format": "date-time" },
+        "motivazione": { "type": "string" }
+      }
+    },
+    "riclassificazioni": {
+      "type": "array",
+      "description": "Presente solo nella relazione finale quando la classificazione e' cambiata dopo un invio.",
+      "items": {
+        "type": "object",
+        "required": ["classificazionePrecedente", "classificazioneNuova", "momento", "motivazione"],
+        "properties": {
+          "daRevisione": { "type": "integer" },
+          "classificazionePrecedente": { "type": "string" },
+          "aRevisione": { "type": "integer" },
+          "classificazioneNuova": { "type": "string" },
+          "momento": { "type": "string", "format": "date-time" },
+          "motivazione": { "type": "string" },
+          "autore": { "type": "string" },
+          "successivaAllaNotifica72h": { "type": "boolean" },
+          "documentiGiaTrasmessiImmutati": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "contenuto": {
+      "type": "object",
+      "description": "Campi del modulo previsti per l'adempimento (vedi matrice campi). Date nel formato yyyy-MM-ddTHH:mm, fuso Europe/Rome."
+    }
+  }
+}

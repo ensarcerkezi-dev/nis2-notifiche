@@ -1,0 +1,88 @@
+{
+  "$schema" : "urn:cwbi:nis2:documento-notifica:1.0",
+  "documento" : {
+    "id" : "INC-2026-0001/NT/v1",
+    "tipo" : "NOTIFICA",
+    "descrizione" : "Notifica di incidente",
+    "riferimentoNormativo" : "D.Lgs. 138/2024, art. 25, c. 5, lett. b) - entro 72 ore",
+    "versione" : 1,
+    "stato" : "TRASMESSO",
+    "termine" : "2026-11-13T08:40+01:00",
+    "trasmessoIl" : "2026-11-12T11:00+01:00",
+    "trasmessoDa" : "referente",
+    "trasmissioneOltreTermine" : false,
+    "documentoPrecedente" : "INC-2026-0001/PN/v1"
+  },
+  "incidente" : {
+    "codice" : "INC-2026-0001",
+    "servizio" : {
+      "codice" : "VOP",
+      "denominazione" : "Verification of Payee (verifica del beneficiario)"
+    }
+  },
+  "classificazione" : {
+    "revisione" : 1,
+    "tassonomia" : {
+      "versione" : "acq-2026-10-28",
+      "acquisitaIl" : "2026-10-28",
+      "schema" : "TC-ACN"
+    },
+    "fattispecie" : [ "IS-3" ],
+    "valori" : [ {
+      "codice" : "BC:IM:AV",
+      "etichetta" : "availability",
+      "etichettaIt" : "disponibilità"
+    }, {
+      "codice" : "BC:RO:MA",
+      "etichetta" : "malicious actions",
+      "etichettaIt" : "azione malevola"
+    }, {
+      "codice" : "BC:SE:ME",
+      "etichetta" : "medium",
+      "etichettaIt" : "media"
+    }, {
+      "codice" : "BC:VG:IT",
+      "etichetta" : "Italy",
+      "etichettaIt" : "Italia"
+    }, {
+      "codice" : "TT:AV:DD",
+      "etichetta" : "DDoS",
+      "etichettaIt" : "DDoS"
+    }, {
+      "codice" : "AC:IN:WA",
+      "etichetta" : "web application",
+      "etichettaIt" : "applicazione web"
+    }, {
+      "codice" : "AC:OU:IM",
+      "etichetta" : "improving",
+      "etichettaIt" : "in miglioramento"
+    } ],
+    "validaDal" : "2026-11-10T09:00+01:00",
+    "motivazione" : "Triage SOC: attacco DDoS volumetrico sul front-end del servizio VOP"
+  },
+  "contenuto" : {
+    "denominazioneSoggetto" : "CSE - Consorzio Servizi Bancari (caso di studio)",
+    "codiceFiscaleSoggetto" : "01234567890",
+    "tipologiaSoggetto" : "ESSENZIALE",
+    "settore" : "Gestione dei servizi TIC (B2B) - fornitore di servizi gestiti (Allegato I D.Lgs. 138/2024)",
+    "referenteNome" : "Referente CSIRT (simulato)",
+    "referenteEmail" : "csirt.referente@example.org",
+    "referenteTelefono" : "+39 051 0000000",
+    "dataOraConoscenza" : "2026-11-10T08:40",
+    "dataOraRilevamento" : "2026-11-10T08:20",
+    "dataOraInizioStimata" : null,
+    "servizioImpattato" : "Verification of Payee (verifica del beneficiario)",
+    "descrizioneSintetica" : "Scenario simulato: Degrado del servizio Verification of Payee",
+    "sospettoAttoMalevolo" : "SI",
+    "possibileImpattoTransfrontaliero" : "NO",
+    "noteAggiuntive" : null,
+    "valutazioneImpatto" : "Degrado del servizio VOP per tutte le banche consorziate; impatto su verifiche pre-pagamento.",
+    "utentiImpattati" : 480000,
+    "durataInterruzioneMinuti" : 47,
+    "statoIncidente" : "CONTENUTO",
+    "dataOraRisoluzione" : null,
+    "indicatoriCompromissione" : "IP sorgenti 203.0.113.0/24 (documentazione RFC 5737)",
+    "misureContenimento" : "Attivazione scrubbing DDoS del provider, rate limiting per ABI, failover sul sito secondario.",
+    "datiPersonaliCoinvolti" : "NON_NOTO"
+  }
+}

@@ -1,0 +1,165 @@
+erDiagram
+    audit_event {
+        bigint id PK
+        bigint incident_id FK
+        timestamptz occurred_at
+        varchar_100 actor
+        varchar_40 event_type
+        text details
+    }
+    classification_value {
+        bigint id PK
+        bigint classification_id FK
+        bigint node_id FK
+        varchar_300 note
+    }
+    critical_service {
+        bigint id PK
+        varchar_20 code
+        varchar_150 name
+        varchar_1000 description
+        integer user_base
+    }
+    incident {
+        bigint id PK
+        varchar_20 code
+        varchar_200 title
+        varchar_4000 description
+        bigint service_id FK
+        timestamptz detected_at
+        timestamptz aware_at
+        timestamptz significant_since
+        timestamptz resolved_at
+        varchar_30 status
+        boolean significant
+        integer duration_minutes
+        boolean total_outage
+        integer affected_users
+        numeric_5_2 failed_requests_pct
+        boolean confidentiality_loss
+        boolean integrity_loss
+        boolean suspected_malicious
+        boolean unauthorized_access
+        numeric_14_2 financial_loss_eur
+        timestamptz created_at
+        timestamptz updated_at
+        varchar_100 created_by
+        integer lock_version
+    }
+    incident_classification {
+        bigint id PK
+        bigint incident_id FK
+        integer revision
+        bigint taxonomy_version_id FK
+        varchar_20 is_category
+        timestamptz valid_from
+        timestamptz valid_to
+        varchar_2000 reason
+        varchar_100 changed_by
+    }
+    notification_document {
+        bigint id PK
+        bigint incident_id FK
+        varchar_20 doc_type
+        integer version_no
+        varchar_60 document_uid
+        varchar_20 status
+        bigint classification_id FK
+        text payload
+        timestamptz deadline_at
+        timestamptz created_at
+        timestamptz updated_at
+        timestamptz transmitted_at
+        varchar_100 transmitted_by
+        text json_content
+        varchar_64 json_sha256
+        bytea pdf_content
+        varchar_64 pdf_sha256
+        bigint superseded_by_id FK
+        integer lock_version
+    }
+    rule_condition {
+        bigint id PK
+        bigint rule_id FK
+        varchar_40 metric
+        varchar_4 operator
+        numeric_18_4 threshold
+    }
+    rule_set {
+        bigint id PK
+        varchar_30 version_label
+        varchar_500 description
+        date valid_from
+        boolean active
+    }
+    significance_assessment {
+        bigint id PK
+        bigint incident_id FK
+        bigint rule_set_id FK
+        timestamptz evaluated_at
+        boolean significant
+        varchar_500 matched_rules
+        varchar_50 is_categories
+        text explanation
+        text metrics_snapshot
+    }
+    significance_rule {
+        bigint id PK
+        bigint rule_set_id FK
+        varchar_30 code
+        varchar_500 description
+        varchar_300 legal_basis
+        varchar_10 is_category
+        varchar_20 service_code
+        integer priority
+    }
+    taxonomy_discrepancy {
+        bigint id PK
+        bigint version_id FK
+        varchar_60 official_code
+        varchar_200 official_label
+        varchar_30 kind
+        varchar_500 adaptation
+        varchar_1000 motivation
+    }
+    taxonomy_node {
+        bigint id PK
+        bigint version_id FK
+        varchar_12 level
+        varchar_20 code
+        bigint parent_id FK
+        varchar_150 label_en
+        varchar_150 label_it
+        boolean selectable
+        boolean multi_value
+        boolean requires_note
+        integer sort_order
+    }
+    taxonomy_version {
+        bigint id PK
+        varchar_30 scheme
+        varchar_50 version_label
+        varchar_200 title
+        varchar_500 source_url
+        varchar_300 source_reference
+        date acquired_on
+        timestamptz imported_at
+        varchar_64 content_sha256
+        boolean active
+    }
+    incident ||--o{ audit_event : "incident_id"
+    incident_classification ||--o{ classification_value : "classification_id"
+    taxonomy_node ||--o{ classification_value : "node_id"
+    critical_service ||--o{ incident : "service_id"
+    incident ||--o{ incident_classification : "incident_id"
+    taxonomy_version ||--o{ incident_classification : "taxonomy_version_id"
+    incident_classification ||--o{ notification_document : "classification_id"
+    incident ||--o{ notification_document : "incident_id"
+    notification_document ||--o{ notification_document : "superseded_by_id"
+    significance_rule ||--o{ rule_condition : "rule_id"
+    incident ||--o{ significance_assessment : "incident_id"
+    rule_set ||--o{ significance_assessment : "rule_set_id"
+    rule_set ||--o{ significance_rule : "rule_set_id"
+    taxonomy_version ||--o{ taxonomy_discrepancy : "version_id"
+    taxonomy_node ||--o{ taxonomy_node : "parent_id"
+    taxonomy_version ||--o{ taxonomy_node : "version_id"

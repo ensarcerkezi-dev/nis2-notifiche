@@ -1,0 +1,11 @@
+INC-2026-0004
+R01_INDISP_TOTALE: non soddisfatta [INDISPONIBILITA_TOTALE = 0 = 1 -> falso; DURATA_MINUTI = 16 > 30 -> falso]
+R02_DISP_LIMITATA_PCT: non soddisfatta [PERC_UTENTI_IMPATTATI = 0 > 5 -> falso; DURATA_MINUTI = 16 > 60 -> falso]
+R03_DISP_LIMITATA_ABS: non soddisfatta [UTENTI_IMPATTATI = 0 > 1000000 -> falso; DURATA_MINUTI = 16 > 60 -> falso]
+R04_RISERVATEZZA: non soddisfatta [PERDITA_RISERVATEZZA = 0 = 1 -> falso]
+R05_INTEGRITA: non soddisfatta [PERDITA_INTEGRITA = 0 = 1 -> falso]
+R06_ACCESSO_NON_AUTORIZZATO: non soddisfatta [ACCESSO_NON_AUTORIZZATO = 0 = 1 -> falso]
+R07_PERDITA_ECONOMICA: non soddisfatta [PERDITA_ECONOMICA_EUR = 0 > 500000 -> falso]
+R08_VOP_DEGRADO: SODDISFATTA [PERC_RICHIESTE_FALLITE = 11 > 10 -> VERO; DURATA_MINUTI = 16 > 15 -> VERO]
+R09_SCTINST_DEGRADO: non applicabile (ambito servizio SCT_INST)
+ESITO: INCIDENTE SIGNIFICATIVO - flusso di notifica attivato
