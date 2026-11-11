@@ -1,0 +1,8 @@
+spring:
+  flyway:
+    clean-disabled: false
+  thymeleaf:
+    cache: true
+logging:
+  level:
+    org.hibernate.SQL: warn
