@@ -1,0 +1,31 @@
+# Avvio completo: PostgreSQL 16 + applicazione.   docker compose up --build
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: nis2
+      POSTGRES_USER: nis2
+      POSTGRES_PASSWORD: nis2
+    volumes:
+      - nis2-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nis2 -d nis2"]
+      interval: 5s
+      retries: 10
+  app:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NIS2_DB_URL: jdbc:postgresql://db:5432/nis2
+      NIS2_DB_USER: nis2
+      NIS2_DB_PASSWORD: nis2
+      SPRING_PROFILES_ACTIVE: seed        # rimuovere per partire con un database vuoto
+      NIS2_TAXONOMY_DIR: /taxonomy        # nuove versioni della tassonomia senza ricompilare
+    volumes:
+      - ./taxonomy-updates:/taxonomy:ro
+    ports:
+      - "8080:8080"
+volumes:
+  nis2-data:
