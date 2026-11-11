@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:fragment="head(title)">
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title th:text="${title} + ' - NIS2 Notifiche'">NIS2 Notifiche</title>
+  <link rel="stylesheet" th:href="@{/css/app.css}"/>
+</head>
+<body>
+<header th:fragment="header">
+  <span class="brand">NIS2 Notifiche &middot; CSIRT Italia</span>
+  <nav>
+    <a th:href="@{/}">Incidenti</a>
+    <a th:href="@{/incidenti/nuovo}">Registra evento</a>
+    <a th:href="@{/regole}">Criteri di significativit&agrave;</a>
+    <a th:href="@{/tassonomia}">Tassonomia ACN</a>
+    <a th:href="@{/matrice}">Matrice campi</a>
+    <a th:href="@{/swagger-ui.html}">API</a>
+  </nav>
+  <span class="user" sec:authorize="isAuthenticated()">
+    <span sec:authentication="name">utente</span>
+    (<span sec:authorize="hasRole('REFERENTE')">referente CSIRT</span><span sec:authorize="!hasRole('REFERENTE')">operatore</span>)
+    <form th:action="@{/logout}" method="post"><button type="submit">Esci</button></form>
+  </span>
+</header>
+<div th:fragment="messages">
+  <div class="msg ok" th:if="${message}" th:text="${message}">ok</div>
+  <div class="msg err" th:if="${error}" th:text="${error}">errore</div>
+</div>
+</body>
+</html>

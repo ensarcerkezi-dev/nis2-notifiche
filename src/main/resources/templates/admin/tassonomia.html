@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Tassonomia ACN')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <h1>Tassonomie caricate</h1>
+  <div class="card">
+    <table>
+      <tr><th>Schema</th><th>Versione</th><th>Titolo</th><th>Acquisita il</th><th>Importata</th><th>SHA-256 sorgenti</th><th>Attiva</th></tr>
+      <tr th:each="v : ${versions}"><td th:text="${v.scheme}"></td><td class="mono" th:text="${v.versionLabel}"></td>
+        <td><span th:text="${v.title}"></span><div class="hint" th:text="${v.sourceReference}"></div></td>
+        <td th:text="${v.acquiredOn}"></td><td th:text="${@fmt.dt(v.importedAt)}"></td>
+        <td class="mono" th:text="${@fmt.shortHash(v.contentSha256)}"></td><td th:text="${v.active} ? 'si' : 'no'"></td></tr>
+    </table>
+    <h2>Query di conteggio (versioni attive)</h2>
+    <table style="width:auto">
+      <tr><th>Schema</th><th>Versione</th><th>Livello</th><th>Totale</th></tr>
+      <tr th:each="c : ${counts}"><td th:text="${c.scheme()}"></td><td class="mono" th:text="${c.versionLabel()}"></td>
+        <td th:text="${c.level()}"></td><td th:text="${c.total()}"></td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h2 style="margin-top:0">Tabella delle discrepanze (TC-ACN)</h2>
+    <table>
+      <tr><th>Voce ufficiale</th><th>Tipo</th><th>Adattamento</th><th>Motivazione</th></tr>
+      <tr th:each="d : ${discrepancies}"><td><b class="mono" th:text="${d.officialCode}"></b><div th:text="${d.officialLabel}"></div></td>
+        <td th:text="${d.kind}"></td><td th:text="${d.adaptation}"></td><td class="hint" th:text="${d.motivation}"></td></tr>
+    </table>
+  </div>
+  <div class="card tree">
+    <h2 style="margin-top:0">Tassonomia Cyber ACN (versione attiva)</h2>
+    <div th:each="m : ${tree}">
+      <h3 th:text="${m.macro().code} + ' - ' + ${m.macro().labelEn}"></h3>
+      <div class="pred" th:each="p : ${m.predicates()}">
+        <b class="mono" th:text="${p.predicate().code}"></b> <span th:text="${p.predicate().labelEn} + ' (' + ${p.values().size()} + ' valori)'"></span>
+        <div class="vals"><span th:each="v : ${p.values()}" class="mono" th:text="${v.code.substring(v.code.lastIndexOf(':') + 1)} + ' ' + ${v.labelEn}"></span></div>
+      </div>
+    </div>
+  </div>
+</main>
+</body>
+</html>

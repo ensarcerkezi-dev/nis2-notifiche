@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Registra evento')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <div th:replace="~{fragments/layout :: messages}"></div>
+  <h1>Registrazione di un evento</h1>
+  <p class="hint">Le grandezze di impatto sono valutate dalle regole di significativit&agrave; vigenti: solo se almeno una regola &egrave; soddisfatta si attiva il flusso di notifica (pre-notifica 24h, notifica 72h, relazione finale).</p>
+  <form th:action="@{/incidenti/nuovo}" th:object="${form}" method="post">
+    <div class="card">
+      <h2>Evento</h2>
+      <div class="grid">
+        <div><label class="req" for="title">Titolo</label><input type="text" th:field="*{title}"/>
+          <div class="hint" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div></div>
+        <div><label class="req" for="serviceCode">Servizio critico impattato</label>
+          <select th:field="*{serviceCode}"><option value="">--</option>
+            <option th:each="s : ${services}" th:value="${s.code}" th:text="${s.code} + ' - ' + ${s.name}"></option></select></div>
+        <div><label class="req" for="detectedAt">Rilevamento</label><input type="datetime-local" th:field="*{detectedAt}"/></div>
+        <div><label class="req" for="awareAt">Conoscenza dell'evento</label><input type="datetime-local" th:field="*{awareAt}"/>
+          <div class="hint">Decorrenza dei termini se l'evento risulta significativo.</div></div>
+      </div>
+      <label class="req" for="description">Descrizione</label><textarea th:field="*{description}"></textarea>
+    </div>
+    <div class="card">
+      <h2>Grandezze di impatto</h2>
+      <div class="grid">
+        <div><label for="metrics.durationMinutes">Durata interruzione/degrado (minuti)</label><input type="number" min="0" th:field="*{metrics.durationMinutes}"/></div>
+        <div><label for="metrics.affectedUsers">Utenti impattati</label><input type="number" min="0" th:field="*{metrics.affectedUsers}"/></div>
+        <div><label for="metrics.failedRequestsPct">Richieste fallite (%)</label><input type="number" step="0.01" min="0" max="100" th:field="*{metrics.failedRequestsPct}"/></div>
+        <div><label for="metrics.financialLossEur">Perdita economica diretta (euro)</label><input type="number" step="0.01" min="0" th:field="*{metrics.financialLossEur}"/></div>
+      </div>
+      <div class="grid" style="margin-top:10px">
+        <label><input type="checkbox" th:field="*{metrics.totalOutage}"/> Indisponibilit&agrave; completa del servizio</label>
+        <label><input type="checkbox" th:field="*{metrics.confidentialityLoss}"/> Perdita di riservatezza verso l'esterno (IS-1)</label>
+        <label><input type="checkbox" th:field="*{metrics.integrityLoss}"/> Perdita di integrit&agrave; con impatto esterno (IS-2)</label>
+        <label><input type="checkbox" th:field="*{metrics.unauthorizedAccess}"/> Evidenza di accesso non autorizzato (IS-4)</label>
+        <label><input type="checkbox" th:field="*{metrics.suspectedMalicious}"/> Sospetta azione malevola</label>
+      </div>
+    </div>
+    <div class="actions"><button class="btn" type="submit">Registra e valuta</button></div>
+  </form>
+</main>
+</body>
+</html>

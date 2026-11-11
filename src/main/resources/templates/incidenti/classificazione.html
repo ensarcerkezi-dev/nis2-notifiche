@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Classificazione')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <h1>Classificazione di <span class="mono" th:text="${incident.code}"></span></h1>
+  <div class="msg err" th:if="${afterTransmission}">Esistono documenti gi&agrave; trasmessi: resteranno <b>immutati</b>. La nuova revisione sar&agrave; esposta nella relazione finale (classificazione precedente, nuova, momento e motivazione); le bozze aperte saranno sostituite da nuove versioni.</div>
+  <div class="msg err" th:if="${violations}"><b>Classificazione non valida:</b>
+    <ul><li th:each="v : ${violations}" th:text="${v.label()} + ': ' + ${v.message()}"></li></ul></div>
+  <form th:action="@{/incidenti/{id}/classificazione(id=${incident.id})}" method="post">
+    <div class="card">
+      <h2 style="margin-top:0">Fattispecie di incidente significativo di base (Det. ACN 379907/2025)</h2>
+      <div th:each="m : ${isValues}">
+        <label th:each="v : ${m.directValues()}" style="font-weight:400">
+          <input type="checkbox" name="isCategories" th:value="${v.code}" th:checked="${cmd.isCategories.contains(v.code)}"/>
+          <b th:text="${v.code}"></b> &ndash; <span th:text="${v.labelIt}"></span></label>
+      </div>
+    </div>
+    <div class="card tree">
+      <h2 style="margin-top:0">Tassonomia Cyber ACN <span class="hint" th:text="'(' + ${tcVersion.displayName()} + ', acquisita il ' + ${tcVersion.acquiredOn} + ')'"></span></h2>
+      <p class="hint">BC:IM e BC:SE obbligatori in notifica; BC:RO e almeno un TT in relazione finale. I valori "other" richiedono una nota. I valori barrati non sono ammessi per un incidente significativo.</p>
+      <div th:each="m : ${tree}">
+        <h3 th:text="${m.macro().code} + ' - ' + ${m.macro().labelEn} + ' (' + ${m.macro().labelIt} + ')'"></h3>
+        <div class="pred" th:each="p : ${m.predicates()}">
+          <div><b class="mono" th:text="${p.predicate().code}"></b> <span th:text="${p.predicate().labelIt}"></span>
+            <span class="hint" th:unless="${p.predicate().multiValue}">(valore singolo)</span></div>
+          <div class="vals">
+            <label th:each="v : ${p.values()}" th:style="${v.selectable} ? '' : 'text-decoration:line-through;color:#999'">
+              <input th:type="${p.predicate().multiValue} ? 'checkbox' : 'radio'" name="valueCodes" th:value="${v.code}"
+                     th:checked="${cmd.valueCodes.contains(v.code)}" th:disabled="${!v.selectable}"/>
+              <span class="mono" th:text="${v.code.substring(v.code.lastIndexOf(':') + 1)}"></span>
+              <span th:text="${v.labelEn}" th:title="${v.labelIt}"></span>
+              <input th:if="${v.requiresNote}" type="text" th:name="|notes['${v.code}']|" th:value="${cmd.notes.get(v.code)}"
+                     placeholder="nota obbligatoria se selezionato" style="width:220px;padding:2px 6px"/>
+            </label>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <label class="req" for="reason">Motivazione</label>
+      <textarea id="reason" name="reason" th:text="${cmd.reason}" placeholder="Es.: l'analisi forense ha evidenziato ..."></textarea>
+      <div class="hint">Dopo un invio la motivazione deve avere almeno 20 caratteri.</div>
+      <div class="actions"><button class="btn" type="submit">Salva revisione</button>
+        <a class="btn secondary" th:href="@{/incidenti/{id}(id=${incident.id})}">Annulla</a></div>
+    </div>
+  </form>
+</main>
+</body>
+</html>

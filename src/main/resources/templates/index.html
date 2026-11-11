@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Incidenti')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <div th:replace="~{fragments/layout :: messages}"></div>
+  <div style="display:flex;align-items:center;justify-content:space-between">
+    <h1>Eventi e incidenti</h1>
+    <a class="btn" th:href="@{/incidenti/nuovo}">+ Registra evento</a>
+  </div>
+  <div class="card" th:if="${rows.isEmpty()}">Nessun evento registrato.</div>
+  <table th:unless="${rows.isEmpty()}">
+    <tr><th>Codice</th><th>Titolo</th><th>Servizio</th><th>Stato</th><th>Pre-notifica (24h)</th><th>Notifica (72h)</th><th>Relazione finale</th></tr>
+    <tr th:each="r : ${rows}">
+      <td><a class="mono" th:href="@{/incidenti/{id}(id=${r.incident().id})}" th:text="${r.incident().code}">INC</a></td>
+      <td th:text="${r.incident().title}">titolo</td>
+      <td th:text="${r.incident().service.code}">VOP</td>
+      <td><span class="chip" th:classappend="'s-' + ${r.incident().status}" th:text="${r.incident().status}">stato</span>
+          <div class="hint" th:if="${r.progressDue()}">relazione mensile sui progressi dovuta</div></td>
+      <td th:if="${r.deadlines().isEmpty()}" colspan="3" class="hint">flusso di notifica non attivato (sotto soglia)</td>
+      <td th:each="d : ${r.deadlines()}">
+        <span class="chip" th:classappend="'d-' + ${d.state()}" th:text="${d.state()}">stato</span>
+        <div class="hint" th:text="${@fmt.dt(d.deadline())}">termine</div>
+        <div class="hint" th:if="${d.state().name() == 'IN_TERMINE' or d.state().name() == 'IN_SCADENZA' or d.state().name() == 'SCADUTO'}" th:text="${@fmt.remaining(d.remaining())}"></div>
+      </td>
+    </tr>
+  </table>
+</main>
+</body>
+</html>

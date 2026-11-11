@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title th:text="${doc.documentUid}">documento</title>
+  <style>
+    @page { size: A4; margin: 18mm 16mm 20mm 16mm;
+      @bottom-center { content: "Pagina " counter(page) " di " counter(pages); font-family: 'DejaVu Sans'; font-size: 8pt; color: #555; } }
+    body { font-family: 'DejaVu Sans'; font-size: 9.5pt; color: #1b1b1b; }
+    h1 { font-size: 15pt; margin: 0 0 2mm 0; color: #0b3d63; }
+    h2 { font-size: 11pt; margin: 6mm 0 2mm 0; color: #0b3d63; border-bottom: 1px solid #0b3d63; padding-bottom: 1mm; }
+    table { width: 100%; border-collapse: collapse; }
+    tr { page-break-inside: avoid; }
+    td, th { border: 1px solid #c9d3dc; padding: 1.6mm 2mm; vertical-align: top; text-align: left; }
+    th { background: #eef3f7; font-weight: bold; }
+    td.label { width: 38%; background: #f7f9fb; }
+    .meta td { border: none; padding: 0.6mm 0; }
+    .req { color: #a11; }
+    .draft { color: #a11; font-weight: bold; font-size: 12pt; border: 2px solid #a11; padding: 2mm; text-align: center; }
+    .small { font-size: 7.5pt; color: #555; }
+    .box { border: 1px solid #c9d3dc; background: #fbfbf4; padding: 2mm; }
+  </style>
+</head>
+<body>
+  <div class="draft" th:if="${draft}">BOZZA - DOCUMENTO NON TRASMESSO</div>
+  <h1 th:text="${type.label()} + ' al CSIRT Italia'">Pre-notifica</h1>
+  <table class="meta">
+    <tr><td><b>Identificativo:</b> <span th:text="${doc.documentUid}">uid</span> (versione <span th:text="${doc.versionNo}">1</span>)</td>
+        <td><b>Riferimento:</b> D.Lgs. 138/2024, <span th:text="${type.legalReference()}">art</span></td></tr>
+    <tr><td><b>Incidente:</b> <span th:text="${doc.incident.code}">INC</span> - <span th:text="${doc.incident.title}">titolo</span></td>
+        <td><b>Termine:</b> <span th:text="${deadline}">-</span></td></tr>
+    <tr th:unless="${draft}"><td><b>Trasmesso il:</b> <span th:text="${transmittedAt}">-</span></td>
+        <td><b>Trasmesso da:</b> <span th:text="${transmittedBy}">-</span></td></tr>
+  </table>
+
+  <div th:each="s : ${sections}">
+    <h2 th:text="${s.title()}">Sezione</h2>
+    <table>
+      <tr th:each="r : ${s.rows()}">
+        <td class="label"><span th:text="${r.label()}">label</span><span class="req" th:if="${r.required()}"> *</span></td>
+        <td th:text="${r.value()}">valore</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2>E. Classificazione (tassonomia ACN)</h2>
+  <div th:if="${classification == null}">Incidente non ancora classificato.</div>
+  <div th:if="${classification != null}">
+    <table>
+      <tr><td class="label">Revisione di classificazione</td><td th:text="${classification.revision} + ' (valida dal ' + ${classificationFrom} + ')'">1</td></tr>
+      <tr><td class="label">Tassonomia</td><td th:text="${classification.taxonomyVersion.title} + ' - versione ' + ${classification.taxonomyVersion.versionLabel}">TC-ACN</td></tr>
+      <tr><td class="label">Fattispecie di incidente significativo di base</td><td th:text="${classification.isCategory}">IS-3</td></tr>
+    </table>
+    <table style="margin-top: 2mm">
+      <tr><th style="width: 22%">Codice</th><th>Valore</th><th style="width: 30%">Nota</th></tr>
+      <tr th:each="v : ${classification.sortedValues()}">
+        <td th:text="${v.node.code}">BC:IM:AV</td>
+        <td th:text="${v.node.labelEn} + ' (' + ${v.node.labelIt} + ')'">availability</td>
+        <td th:text="${v.note}">nota</td>
+      </tr>
+    </table>
+  </div>
+
+  <div th:if="${!reclassifications.isEmpty()}">
+    <h2>F. Riclassificazione dell'incidente</h2>
+    <p class="small">I documenti gia' trasmessi restano immutati; la presente relazione espone la classificazione precedente, quella nuova, il momento e la motivazione del cambiamento.</p>
+    <table th:each="r : ${reclassifications}" style="margin-bottom: 3mm">
+      <tr><td class="label">Classificazione precedente (rev. <span th:text="${r.from}">1</span>)</td><td th:text="${r.previous}">-</td></tr>
+      <tr><td class="label">Nuova classificazione (rev. <span th:text="${r.to}">2</span>)</td><td th:text="${r.current}">-</td></tr>
+      <tr><td class="label">Momento del cambiamento</td><td th:text="${r.moment}">-</td></tr>
+      <tr><td class="label">Motivazione</td><td th:text="${r.reason}">-</td></tr>
+      <tr><td class="label">Disposta da</td><td th:text="${r.by}">-</td></tr>
+      <tr><td class="label">Documenti gia' trasmessi (immutati)</td><td th:text="${r.docs}">-</td></tr>
+    </table>
+  </div>
+
+  <p class="small" style="margin-top: 6mm">I campi contrassegnati con * sono obbligatori per questo adempimento.
+    Soggetto: <span th:text="${org.denominazione()}">org</span>.
+    <span th:if="${jsonSha256 != null}">Impronta SHA-256 del formato strutturato (JSON): <span th:text="${jsonSha256}">hash</span>.</span></p>
+</body>
+</html>

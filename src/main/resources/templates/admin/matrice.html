@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Matrice campi')}"></head>
+<body>
+<header th:replace="~{fragments/layout :: header}"></header>
+<main>
+  <h1>Matrice campo / adempimento</h1>
+  <p class="hint">Generata a runtime dai vincoli Bean Validation (gruppi PreNotifica, Notifica, RelazioneFinale), dai vincoli condizionali @RichiestoSe e dai requisiti di classificazione. Disponibile anche in <a th:href="@{/api/v1/field-matrix.md}">Markdown</a>.</p>
+  <p>Campi obbligatori: <span th:each="e : ${required}" class="chip" style="margin-right:6px" th:text="${e.key.abbreviation()} + ' = ' + ${e.value}"></span></p>
+  <table>
+    <tr><th>Sezione</th><th>Campo</th><th>Etichetta</th><th>PN 24h</th><th>NT 72h</th><th>RF 1 mese</th><th>Note</th></tr>
+    <tr th:each="r : ${rows}">
+      <td th:text="${r.section()}"></td><td class="mono" th:text="${r.key()}"></td><td th:text="${r.label()}"></td>
+      <td th:each="t : ${T(it.cwbi.nis2.domain.DocumentType).values()}" th:with="c=${r.cells().get(t)}"
+          th:classappend="'cell-' + ${c}" th:text="${c.symbol()}"></td>
+      <td class="hint" th:text="${r.note()}"></td>
+    </tr>
+  </table>
+</main>
+</body>
+</html>

@@ -1,0 +1,40 @@
+:root { --ink:#16202a; --muted:#5b6875; --line:#d9e0e6; --bg:#f4f6f8; --card:#fff; --brand:#0b3d63; --brand2:#1f6aa5;
+        --ok:#1e7a46; --warn:#b26a00; --bad:#b3261e; --chip:#eef3f7; }
+* { box-sizing: border-box; }
+body { margin:0; font: 14px/1.45 "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif; color:var(--ink); background:var(--bg); }
+header { background:var(--brand); color:#fff; padding:10px 24px; display:flex; align-items:center; gap:24px; }
+header .brand { font-weight:700; letter-spacing:.2px; }
+header nav a { color:#dbe8f3; text-decoration:none; margin-right:16px; }
+header nav a:hover { color:#fff; }
+header .user { margin-left:auto; font-size:13px; color:#cfe0ee; }
+header form { display:inline; } header button { background:none; border:1px solid #9fc0dc; color:#fff; border-radius:4px; padding:2px 8px; cursor:pointer; }
+main { max-width:1200px; margin:20px auto; padding:0 16px; }
+h1 { font-size:22px; margin:0 0 12px; } h2 { font-size:17px; margin:22px 0 8px; color:var(--brand); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:16px; }
+table { width:100%; border-collapse:collapse; background:#fff; }
+th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th { background:var(--chip); font-weight:600; font-size:13px; }
+.chip { display:inline-block; padding:1px 8px; border-radius:10px; background:var(--chip); font-size:12px; white-space:nowrap; }
+.s-NON_SIGNIFICATIVO { background:#e9ecef; color:#495057; } .s-FLUSSO_ATTIVO { background:#fde8c8; color:#7a4a00; }
+.s-PRENOTIFICATO, .s-NOTIFICATO { background:#dbeafe; color:#1e40af; } .s-CHIUSO { background:#d9f2e3; color:#14532d; }
+.d-IN_TERMINE { background:#e3f1e8; color:var(--ok);} .d-IN_SCADENZA { background:#fff1d6; color:var(--warn);} .d-SCADUTO { background:#fde2e0; color:var(--bad);}
+.d-TRASMESSO_IN_TERMINE { background:#d9f2e3; color:#14532d;} .d-TRASMESSO_TARDIVO { background:#fde2e0; color:var(--bad);}
+.doc-BOZZA { background:#fff1d6; color:var(--warn);} .doc-TRASMESSO { background:#d9f2e3; color:#14532d;} .doc-SOSTITUITO { background:#e9ecef; color:#6c757d; text-decoration:line-through; }
+.msg { padding:10px 14px; border-radius:6px; margin-bottom:14px; } .msg.ok { background:#e3f1e8; border:1px solid #b7dfc5; } .msg.err { background:#fde2e0; border:1px solid #f3b7b1; }
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:12px; }
+label { display:block; font-weight:600; font-size:13px; margin:10px 0 4px; }
+input[type=text], input[type=number], input[type=datetime-local], input[type=email], select, textarea { width:100%; padding:7px 9px; border:1px solid #b9c4ce; border-radius:5px; font:inherit; background:#fff; }
+textarea { min-height:70px; } input[readonly] { background:#eef1f4; color:#4a5560; }
+.req::after { content:" *"; color:var(--bad); } .cond::after { content:" (C)"; color:var(--warn); font-weight:400; }
+.err-field input, .err-field select, .err-field textarea { border-color:var(--bad); background:#fff7f6; }
+.hint { color:var(--muted); font-size:12px; }
+.btn { display:inline-block; border:1px solid var(--brand2); background:var(--brand2); color:#fff; padding:7px 14px; border-radius:5px; cursor:pointer; text-decoration:none; font:inherit; }
+.btn.secondary { background:#fff; color:var(--brand2); } .btn.danger { background:var(--bad); border-color:var(--bad); }
+.actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; }
+.kv td:first-child { width:38%; color:var(--muted); }
+pre { white-space:pre-wrap; background:#f7f9fb; border:1px solid var(--line); padding:10px; border-radius:6px; font-size:12px; }
+.tree h3 { font-size:14px; margin:14px 0 4px; } .tree .pred { margin:4px 0 8px 10px; } .tree .vals { display:flex; flex-wrap:wrap; gap:4px 14px; margin-left:12px; }
+.tree .vals label { font-weight:400; display:inline-flex; gap:4px; margin:0; align-items:center; }
+.mono { font-family: ui-monospace, Consolas, monospace; font-size:12.5px; }
+.cell-O { color:var(--bad); font-weight:700; text-align:center;} .cell-C { color:var(--warn); font-weight:700; text-align:center;} .cell-F { color:var(--ok); text-align:center;} .cell-N { color:#aab; text-align:center;}
+.login { max-width:380px; margin:80px auto; }

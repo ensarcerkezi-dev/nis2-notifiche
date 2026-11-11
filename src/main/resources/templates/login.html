@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Accesso')}"></head>
+<body>
+<main class="login card">
+  <h1>NIS2 Notifiche</h1>
+  <p class="hint">Gestione delle notifiche di incidente significativo al CSIRT Italia (D.Lgs. 138/2024).</p>
+  <div class="msg err" th:if="${param.error}">Credenziali non valide.</div>
+  <div class="msg ok" th:if="${param.logout}">Disconnessione effettuata.</div>
+  <form th:action="@{/login}" method="post">
+    <label for="username">Utente</label><input type="text" id="username" name="username" autofocus="autofocus"/>
+    <label for="password">Password</label><input type="password" id="password" name="password" style="width:100%;padding:7px 9px;border:1px solid #b9c4ce;border-radius:5px"/>
+    <div class="actions"><button class="btn" type="submit">Accedi</button></div>
+  </form>
+  <p class="hint">Utenti dimostrativi: <b>operatore</b>/operatore (compila) e <b>referente</b>/referente (classifica e trasmette).</p>
+</main>
+</body>
+</html>

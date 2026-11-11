@@ -1,0 +1,59 @@
+spring:
+  application:
+    name: nis2-notifiche
+  datasource:
+    url: ${NIS2_DB_URL:jdbc:postgresql://localhost:5432/nis2}
+    username: ${NIS2_DB_USER:nis2}
+    password: ${NIS2_DB_PASSWORD:nis2}
+  jpa:
+    open-in-view: true          # viste Thymeleaf server-side in sola lettura (vedi registro decisioni)
+    hibernate:
+      ddl-auto: validate        # lo schema e' governato da Flyway: Hibernate verifica la corrispondenza entita'/DDL
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+  thymeleaf:
+    cache: false
+  web:
+    locale: it
+    locale-resolver: fixed
+
+server:
+  port: ${PORT:8080}
+  error:
+    include-message: always
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html
+
+app:
+  organization:
+    # Caso di studio: dati identificativi FITTIZI (codice fiscale non reale)
+    denominazione: "CSE - Consorzio Servizi Bancari (caso di studio)"
+    codice-fiscale: "01234567890"
+    tipologia: ESSENZIALE
+    settore: "Gestione dei servizi TIC (B2B) - fornitore di servizi gestiti (Allegato I D.Lgs. 138/2024)"
+    referente-nome: "Referente CSIRT (simulato)"
+    referente-email: "csirt.referente@example.org"
+    referente-telefono: "+39 051 0000000"
+    zone-id: Europe/Rome
+  taxonomy:
+    # Cartella esterna con nuove versioni della tassonomia (manifest.json + nodes.csv + discrepancies.csv)
+    external-dir: ${NIS2_TAXONOMY_DIR:}
+  security:
+    # Password demo "operatore" e "referente" (hash BCrypt). Sovrascrivibili via variabili d'ambiente.
+    operatore-password: ${NIS2_OPERATORE_PASSWORD:{bcrypt}$2a$10$tSm0WaR7YWsprU8oGTSi3eGomV6CSJzP.CU9pyDfPIEkd07EzcRsu}
+    referente-password: ${NIS2_REFERENTE_PASSWORD:{bcrypt}$2a$10$gyW3tPvbnACcb1Wl8C8MGuaPJL4H2OQvXhGUQ/kLA1M5H43VgqrVy}
