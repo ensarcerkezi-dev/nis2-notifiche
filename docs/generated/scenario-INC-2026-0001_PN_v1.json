@@ -23,9 +23,9 @@
   "classificazione" : {
     "revisione" : 1,
     "tassonomia" : {
+      "schema" : "TC-ACN",
       "versione" : "acq-2026-10-28",
-      "acquisitaIl" : "2026-10-28",
-      "schema" : "TC-ACN"
+      "acquisitaIl" : "2026-10-28"
     },
     "fattispecie" : [ "IS-3" ],
     "valori" : [ {

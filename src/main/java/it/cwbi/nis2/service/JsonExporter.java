@@ -63,8 +63,10 @@ public class JsonExporter {
 
         Map<String, Object> incidente = new LinkedHashMap<>();
         incidente.put("codice", doc.getIncident().getCode());
-        incidente.put("servizio", Map.of("codice", doc.getIncident().getService().getCode(),
-                "denominazione", doc.getIncident().getService().getName()));
+        Map<String, Object> servizio = new LinkedHashMap<>();
+        servizio.put("codice", doc.getIncident().getService().getCode());
+        servizio.put("denominazione", doc.getIncident().getService().getName());
+        incidente.put("servizio", servizio);
         root.put("incidente", incidente);
 
         root.put("classificazione", classification(ctx.classification()));
@@ -108,9 +110,11 @@ public class JsonExporter {
             return m;
         }
         m.put("revisione", c.getRevision());
-        m.put("tassonomia", Map.of("schema", c.getTaxonomyVersion().getScheme(),
-                "versione", c.getTaxonomyVersion().getVersionLabel(),
-                "acquisitaIl", c.getTaxonomyVersion().getAcquiredOn().toString()));
+        Map<String, Object> tax = new LinkedHashMap<>();
+        tax.put("schema", c.getTaxonomyVersion().getScheme());
+        tax.put("versione", c.getTaxonomyVersion().getVersionLabel());
+        tax.put("acquisitaIl", c.getTaxonomyVersion().getAcquiredOn().toString());
+        m.put("tassonomia", tax);
         m.put("fattispecie", List.of(c.getIsCategory().split(",")));
         List<Map<String, Object>> values = new ArrayList<>();
         for (ClassificationValue v : c.sortedValues()) {
