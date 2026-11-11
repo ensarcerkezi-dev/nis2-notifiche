@@ -2,6 +2,8 @@ package it.cwbi.nis2.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import it.cwbi.nis2.config.OrganizationProperties;
+import it.cwbi.nis2.domain.IncidentMetrics;
 import it.cwbi.nis2.domain.Incident;
 import it.cwbi.nis2.domain.RuleSet;
 import it.cwbi.nis2.domain.SignificanceAssessment;
@@ -25,18 +27,29 @@ public class SignificanceService {
     private final SignificanceAssessmentRepository assessments;
     private final ObjectMapper objectMapper;
     private final Clock clock;
+    private final OrganizationProperties organization;
 
     public SignificanceService(RuleSetRepository ruleSets, SignificanceAssessmentRepository assessments,
-                               ObjectMapper objectMapper, Clock clock) {
+                               ObjectMapper objectMapper, Clock clock, OrganizationProperties organization) {
         this.ruleSets = ruleSets;
         this.assessments = assessments;
         this.objectMapper = objectMapper;
         this.clock = clock;
+        this.organization = organization;
     }
 
     @Transactional(readOnly = true)
     public RuleSet activeRuleSet() {
         return ruleSets.findByActiveTrue().orElseThrow(() -> new NotFoundException("Nessun insieme di regole attivo"));
+    }
+
+    /** Insieme di regole attivo, gia' convertito in definizioni immutabili (utilizzabile fuori transazione). */
+    public record ActiveRules(String versionLabel, List<RuleDef> rules) { }
+
+    @Transactional(readOnly = true)
+    public ActiveRules activeRules() {
+        RuleSet rs = activeRuleSet();
+        return new ActiveRules(rs.getVersionLabel(), toDefinitions(rs));
     }
 
     public static List<RuleDef> toDefinitions(RuleSet ruleSet) {
@@ -53,10 +66,11 @@ public class SignificanceService {
     @Transactional
     public Evaluation assess(Incident incident) {
         RuleSet ruleSet = activeRuleSet();
-        Evaluation evaluation = SignificanceEngine.evaluate(toDefinitions(ruleSet), incident.toMetrics());
+        IncidentMetrics metrics = incident.toMetrics(organization.turnover());
+        Evaluation evaluation = SignificanceEngine.evaluate(toDefinitions(ruleSet), metrics);
         String snapshot;
         try {
-            snapshot = objectMapper.writeValueAsString(incident.toMetrics());
+            snapshot = objectMapper.writeValueAsString(metrics);
         } catch (JsonProcessingException e) {
             throw new IllegalStateException(e);
         }

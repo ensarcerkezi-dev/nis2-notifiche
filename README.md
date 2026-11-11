@@ -10,7 +10,7 @@ Caso di studio: CSE - Consorzio Servizi Bancari (soggetto essenziale NIS2, MSP),
 realizzato da CWBI. **Tutti i dati sono simulati.**
 
 ## Funzionalita'
-- Registrazione eventi e **valutazione di significativita'** con regole a dati (soglie da Reg. es. (UE) 2024/2690 e Det. ACN 379907/2025 + soglie contestuali per VOP e SCT Inst): solo gli incidenti sopra soglia attivano il flusso.
+- Registrazione eventi e **valutazione di significativita'** con regole a dati versionate (insieme CSE-2026.2, 10 regole; soglie da Reg. es. (UE) 2024/2690 e Det. ACN 379907/2025 + soglie contestuali per VOP e SCT Inst): solo gli incidenti sopra soglia attivano il flusso.
 - Compilazione guidata dei tre adempimenti (pre-notifica 24h, notifica 72h, relazione finale 1 mese), con **salvataggio in bozza**, **riuso dei dati** fra adempimenti e campi bloccati dopo l'invio.
 - **Validazione lato server differenziata** per adempimento (Bean Validation per gruppi) e **matrice campi generata dal codice**.
 - Documenti in formato **stampabile (PDF)** e **strutturato (JSON**, schema in `docs/schema-notifica.json`), congelati alla trasmissione con impronta SHA-256.
@@ -45,7 +45,8 @@ Flyway crea lo schema all'avvio; la tassonomia viene importata dai file in `src/
 
 ## Build e test
 ```bash
-mvn clean verify                     # 24 test su PostgreSQL incorporato
+mvn clean verify                     # 38 test su PostgreSQL incorporato
+python3 scripts/rapporto_build.py    # rapporto della build in docs/rapporto-build.md
 NIS2_TEST_JDBC_URL=jdbc:postgresql://localhost:5432/nis2test mvn clean verify   # PostgreSQL esterno
 ```
 I test generano in `docs/generated/` gli artefatti allegati alla relazione:
@@ -57,6 +58,8 @@ I test generano in `docs/generated/` gli artefatti allegati alla relazione:
 | `traccia-riclassificazione.md` | traccia dello scenario con stati e identificativi di versione prima/dopo |
 | `scenario-*.pdf`, `scenario-*.json` | documenti trasmessi nello scenario |
 | `soglia-sopra.txt`, `soglia-sotto.txt` | spiegazione delle due valutazioni di soglia |
+| `verifica-regole.md` | ogni regola attiva verificata appena sopra e appena sotto soglia |
+| `verifica-tassonomia.txt` | controlli strutturali della tassonomia caricata |
 | `er-diagram.mmd`, `dizionario-dati.md` | ER diagram e data dictionary estratti dal catalogo PostgreSQL |
 
 ## Struttura

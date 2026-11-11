@@ -80,7 +80,7 @@
         <div class="grid">
           <div><label>Durata (min)</label><input type="number" th:field="*{durationMinutes}"/></div>
           <div><label>Utenti impattati</label><input type="number" th:field="*{affectedUsers}"/>
-            <div class="hint" th:text="${metrics.affectedUsersPct()} + '% della base utenti'"></div></div>
+            <div class="hint" th:text="${incident.affectedUsersPct()} + '% della base utenti'"></div></div>
           <div><label>Richieste fallite (%)</label><input type="number" step="0.01" th:field="*{failedRequestsPct}"/></div>
           <div><label>Perdita (euro)</label><input type="number" step="0.01" th:field="*{financialLossEur}"/></div>
           <div><label>Risolto il</label><input type="datetime-local" th:field="*{resolvedAt}"/></div>

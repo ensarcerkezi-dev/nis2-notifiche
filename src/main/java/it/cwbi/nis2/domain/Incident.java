@@ -100,11 +100,19 @@ public class Incident {
         this.createdBy = createdBy;
     }
 
-    /** Proietta lo stato corrente dell'entita' nel record immutabile valutato dal motore di regole. */
-    public IncidentMetrics toMetrics() {
+    /**
+     * Proietta lo stato corrente dell'entita' nel record immutabile valutato dal motore di regole.
+     * Il fatturato annuo e' un dato del soggetto (non dell'incidente) e viene fornito dal servizio.
+     */
+    public IncidentMetrics toMetrics(BigDecimal annualTurnoverEur) {
         return new IncidentMetrics(service.getCode(), service.getUserBase(), durationMinutes, totalOutage,
                 affectedUsers, failedRequestsPct, confidentialityLoss, integrityLoss, suspectedMalicious,
-                unauthorizedAccess, financialLossEur);
+                unauthorizedAccess, financialLossEur, annualTurnoverEur);
+    }
+
+    /** Percentuale di utenti impattati sulla base utenti del servizio (per la presentazione). */
+    public BigDecimal affectedUsersPct() {
+        return toMetrics(BigDecimal.ZERO).affectedUsersPct();
     }
 
     public void applyMetrics(int durationMinutes, boolean totalOutage, int affectedUsers, BigDecimal failedRequestsPct,

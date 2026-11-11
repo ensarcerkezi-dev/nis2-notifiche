@@ -17,7 +17,8 @@ public enum Metric {
     PERDITA_INTEGRITA("Perdita di integrita' con impatto esterno", "0/1", m -> flag(m.integrityLoss())),
     SOSPETTA_DOLOSA("Sospetta azione malevola", "0/1", m -> flag(m.suspectedMalicious())),
     ACCESSO_NON_AUTORIZZATO("Evidenza di accesso non autorizzato/abuso di privilegi", "0/1", m -> flag(m.unauthorizedAccess())),
-    PERDITA_ECONOMICA_EUR("Perdita economica diretta", "euro", IncidentMetrics::financialLossEur);
+    PERDITA_ECONOMICA_EUR("Perdita economica diretta", "euro", IncidentMetrics::financialLossEur),
+    PERDITA_ECONOMICA_PERC_FATTURATO("Perdita economica in % del fatturato annuo", "%", IncidentMetrics::financialLossPctOfTurnover);
 
     private final String label;
     private final String unit;

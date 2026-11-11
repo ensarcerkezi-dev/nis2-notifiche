@@ -50,6 +50,8 @@ app:
     referente-email: "csirt.referente@example.org"
     referente-telefono: "+39 051 0000000"
     zone-id: Europe/Rome
+    # Fatturato annuo dell'esercizio precedente (valore SIMULATO): soglia economica R07B = 5% (Reg. es. UE 2024/2690, art. 3)
+    fatturato-annuo-eur: 150000000
   taxonomy:
     # Cartella esterna con nuove versioni della tassonomia (manifest.json + nodes.csv + discrepancies.csv)
     external-dir: ${NIS2_TAXONOMY_DIR:}

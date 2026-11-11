@@ -33,7 +33,7 @@ class SignificanceEngineTest {
 
     private static IncidentMetrics m(String service, int minutes, boolean total, int users, String failed) {
         return new IncidentMetrics(service, 2_000_000, minutes, total, users, new BigDecimal(failed),
-                false, false, false, false, BigDecimal.ZERO);
+                false, false, false, false, BigDecimal.ZERO, BigDecimal.valueOf(150_000_000));
     }
 
     @ParameterizedTest(name = "{0}: durata={2} totale={3} utenti={4} fallite={5}% -> {6}")
@@ -54,6 +54,30 @@ class SignificanceEngineTest {
     })
     void thresholds(String name, String service, int minutes, boolean total, int users, String failed, boolean expected) {
         var evaluation = SignificanceEngine.evaluate(RULES, m(service, minutes, total, users, failed));
+        assertThat(evaluation.significant()).as(evaluation.explain()).isEqualTo(expected);
+    }
+
+    /** R07 + R07B: perdita superiore al MINORE fra 500.000 euro e il 5% del fatturato (Reg. 2024/2690 art. 3). */
+    private static final List<RuleDef> ECONOMIC = List.of(
+            new RuleDef("R07_PERDITA_ECONOMICA", "", null, null, List.of(c(Metric.PERDITA_ECONOMICA_EUR, Operator.GT, 500_000))),
+            new RuleDef("R07B_PERDITA_FATTURATO", "", null, null, List.of(c(Metric.PERDITA_ECONOMICA_PERC_FATTURATO, Operator.GT, 5))));
+
+    @ParameterizedTest(name = "fatturato {0}, perdita {1} -> {2}")
+    @CsvSource({
+            // fatturato alto (150 M): 5% = 7,5 M > 500k, vale la soglia di 500.000
+            "150000000, 500001, true",
+            "150000000, 500000, false",
+            // fatturato basso (4 M): 5% = 200.000 < 500k, vale la soglia del 5%
+            "4000000,   200001, true",
+            "4000000,   200000, false",
+            // fatturato non configurato: resta la sola soglia assoluta
+            "0,         500000, false",
+            "0,         500001, true"
+    })
+    void economicThresholdIsTheLowerOfTheTwo(long turnover, long loss, boolean expected) {
+        IncidentMetrics metrics = new IncidentMetrics("HB", 1_500_000, 0, false, 0, BigDecimal.ZERO,
+                false, false, false, false, BigDecimal.valueOf(loss), BigDecimal.valueOf(turnover));
+        var evaluation = SignificanceEngine.evaluate(ECONOMIC, metrics);
         assertThat(evaluation.significant()).as(evaluation.explain()).isEqualTo(expected);
     }
 

@@ -21,7 +21,7 @@ public final class ApiViews {
         public static IncidentView of(Incident i) {
             return new IncidentView(i.getId(), i.getCode(), i.getTitle(), i.getService().getCode(), i.getStatus().name(),
                     i.isSignificant(), i.getAwareAt(), i.getSignificantSince(), i.getResolvedAt(), i.getDurationMinutes(),
-                    i.isTotalOutage(), i.getAffectedUsers(), i.toMetrics().affectedUsersPct(), i.getFailedRequestsPct(),
+                    i.isTotalOutage(), i.getAffectedUsers(), i.affectedUsersPct(), i.getFailedRequestsPct(),
                     i.isConfidentialityLoss(), i.isIntegrityLoss(), i.isSuspectedMalicious(), i.isUnauthorizedAccess(),
                     i.getFinancialLossEur());
         }

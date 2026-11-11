@@ -100,7 +100,6 @@ public class IncidentUiController {
         Incident incident = incidents.get(id);
         List<NotificationDocument> docs = documents.ofIncident(id);
         model.addAttribute("incident", incident);
-        model.addAttribute("metrics", incident.toMetrics());
         model.addAttribute("documents", docs);
         model.addAttribute("deadlines", deadlines.overview(incident, docs));
         model.addAttribute("progressDue", deadlines.progressReportDue(incident, docs));

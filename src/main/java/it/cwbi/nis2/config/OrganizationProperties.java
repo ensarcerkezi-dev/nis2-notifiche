@@ -13,7 +13,13 @@ public record OrganizationProperties(
         String referenteNome,
         String referenteEmail,
         String referenteTelefono,
-        String zoneId) {
+        String zoneId,
+        java.math.BigDecimal fatturatoAnnuoEur) {
+
+    /** Fatturato annuo dell'esercizio precedente (0 se non configurato). */
+    public java.math.BigDecimal turnover() {
+        return fatturatoAnnuoEur == null ? java.math.BigDecimal.ZERO : fatturatoAnnuoEur;
+    }
 
     public java.time.ZoneId zone() {
         return java.time.ZoneId.of(zoneId == null || zoneId.isBlank() ? "Europe/Rome" : zoneId);
