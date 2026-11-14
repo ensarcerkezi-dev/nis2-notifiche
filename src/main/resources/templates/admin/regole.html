@@ -2,21 +2,27 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Criteri di significativita')}"></head>
 <body>
-<header th:replace="~{fragments/layout :: header}"></header>
-<main>
-  <h1>Criteri di significativit&agrave; <span class="chip" th:text="${ruleSet.versionLabel}"></span></h1>
-  <p class="hint" th:text="${ruleSet.description}"></p>
-  <p class="hint">Semantica: condizioni della stessa regola in AND; regole in OR. Le soglie sono dati (tabelle <span class="mono">significance_rule</span>, <span class="mono">rule_condition</span>) modificabili con una migrazione, senza intervenire sul codice.</p>
-  <table>
-    <tr><th>Regola</th><th>Ambito</th><th>Condizioni</th><th>Fattispecie</th><th>Fonte / motivazione</th></tr>
-    <tr th:each="r : ${ruleSet.rules}">
-      <td><b class="mono" th:text="${r.code}"></b><div th:text="${r.description}"></div></td>
-      <td th:text="${r.serviceCode != null} ? ${r.serviceCode} : 'tutti i servizi'"></td>
-      <td class="mono"><div th:each="c : ${r.conditions}" th:text="${c.metric} + ' ' + ${c.operator.symbol()} + ' ' + ${c.threshold.stripTrailingZeros().toPlainString()}"></div></td>
-      <td th:text="${r.isCategory}"></td>
-      <td class="hint" th:text="${r.legalBasis}"></td>
-    </tr>
-  </table>
+<header th:replace="~{fragments/layout :: header('regole')}"></header>
+<main class="container-xxl pb-5">
+  <h1>Criteri di significativit&agrave; <span class="badge chip fs-6 align-middle" th:text="${ruleSet.versionLabel}"></span></h1>
+  <p class="text-secondary small" th:text="${ruleSet.description}"></p>
+  <p class="text-secondary small">Semantica: condizioni della stessa regola in AND; regole in OR. Le soglie sono dati (tabelle <span class="mono">significance_rule</span>, <span class="mono">rule_condition</span>) modificabili con una migrazione, senza intervenire sul codice.</p>
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead><tr><th>Regola</th><th>Ambito</th><th>Condizioni</th><th>Fattispecie</th><th>Fonte / motivazione</th></tr></thead>
+        <tbody>
+          <tr th:each="r : ${ruleSet.rules}">
+            <td><b class="mono" th:text="${r.code}"></b><div th:text="${r.description}"></div></td>
+            <td th:text="${r.serviceCode != null} ? ${r.serviceCode} : 'tutti i servizi'"></td>
+            <td class="mono text-nowrap"><div th:each="c : ${r.conditions}" th:text="${c.metric} + ' ' + ${c.operator.symbol()} + ' ' + ${c.threshold.stripTrailingZeros().toPlainString()}"></div></td>
+            <td th:text="${r.isCategory}"></td>
+            <td class="text-secondary small" th:text="${r.legalBasis}"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </main>
 </body>
 </html>

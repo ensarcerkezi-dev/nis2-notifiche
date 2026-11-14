@@ -27,7 +27,21 @@ import org.springframework.stereotype.Service;
 @Service
 public class DeadlineService {
 
-    public enum DeadlineState { IN_TERMINE, IN_SCADENZA, SCADUTO, TRASMESSO_IN_TERMINE, TRASMESSO_TARDIVO }
+    public enum DeadlineState {
+        IN_TERMINE("In termine"), IN_SCADENZA("In scadenza"), SCADUTO("Scaduto"),
+        TRASMESSO_IN_TERMINE("Trasmesso in termine"), TRASMESSO_TARDIVO("Trasmesso in ritardo");
+
+        private final String label;
+
+        DeadlineState(String label) {
+            this.label = label;
+        }
+
+        /** Etichetta per l'interfaccia; nelle API resta il nome della costante. */
+        public String label() {
+            return label;
+        }
+    }
 
     public record DeadlineView(DocumentType type, Instant deadline, DeadlineState state, Duration remaining) { }
 

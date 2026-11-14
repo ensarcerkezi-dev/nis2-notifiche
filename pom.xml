@@ -24,6 +24,7 @@
         <pdfbox.version>2.0.37</pdfbox.version>
         <springdoc.version>3.2.0</springdoc.version>
         <json-schema-validator.version>3.0.9</json-schema-validator.version>
+        <bootstrap.version>5.3.8</bootstrap.version>
         <jacoco.version>0.8.16</jacoco.version>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
@@ -66,6 +67,17 @@
         <dependency>
             <groupId>org.thymeleaf.extras</groupId>
             <artifactId>thymeleaf-extras-springsecurity6</artifactId>
+        </dependency>
+        <!-- Bootstrap 5 servito dall'applicazione stessa (WebJar): nessuna CDN, compatibile con la
+             Content-Security-Policy "default-src 'self'". Lo script (menu a scomparsa) e' un file esterno della stessa origine: nessuno script in linea. -->
+        <dependency>
+            <groupId>org.webjars</groupId>
+            <artifactId>bootstrap</artifactId>
+            <version>${bootstrap.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.webjars</groupId>
+            <artifactId>webjars-locator-lite</artifactId>
         </dependency>
         <!-- Persistenza JPA (Hibernate) -->
         <dependency>

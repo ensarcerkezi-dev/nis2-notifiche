@@ -2,3 +2,5 @@
 app:
   security:
     demo-users: true
+  embedded-postgres:
+    port: ${NIS2_EMBEDDED_PG_PORT:54329}

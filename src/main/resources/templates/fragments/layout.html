@@ -4,28 +4,42 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title th:text="${title} + ' - NIS2 Notifiche'">NIS2 Notifiche</title>
+  <link rel="stylesheet" th:href="@{/webjars/bootstrap/css/bootstrap.min.css}"/>
   <link rel="stylesheet" th:href="@{/css/app.css}"/>
 </head>
 <body>
-<header th:fragment="header">
-  <span class="brand">NIS2 Notifiche &middot; CSIRT Italia</span>
-  <nav>
-    <a th:href="@{/}">Incidenti</a>
-    <a th:href="@{/incidenti/nuovo}">Registra evento</a>
-    <a th:href="@{/regole}">Criteri di significativit&agrave;</a>
-    <a th:href="@{/tassonomia}">Tassonomia ACN</a>
-    <a th:href="@{/matrice}">Matrice campi</a>
-    <a th:href="@{/swagger-ui.html}">API</a>
-  </nav>
-  <span class="user" sec:authorize="isAuthenticated()">
-    <span sec:authentication="name">utente</span>
-    (<span sec:authorize="hasRole('REFERENTE')">referente CSIRT</span><span sec:authorize="!hasRole('REFERENTE')">operatore</span>)
-    <form th:action="@{/logout}" method="post"><button type="submit">Esci</button></form>
-  </span>
+<!-- Barra con menu a scomparsa sotto la soglia "lg". Lo script di Bootstrap e' un file esterno servito
+     dall'applicazione (nessuno script in linea) ed e' caricato solo dalle pagine autenticate. -->
+<th:block th:fragment="header(active)">
+<header class="navbar navbar-expand-lg navbar-dark app-navbar shadow-sm mb-4">
+  <div class="container-xxl">
+    <a class="navbar-brand fw-semibold" th:href="@{/}">NIS2 Notifiche <span class="fw-normal opacity-75 d-none d-sm-inline">&middot; CSIRT Italia</span></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Apri o chiudi il menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" th:classappend="${active == 'incidenti'} ? 'active'" th:href="@{/}">Incidenti</a></li>
+        <li class="nav-item"><a class="nav-link" th:classappend="${active == 'nuovo'} ? 'active'" th:href="@{/incidenti/nuovo}">Registra evento</a></li>
+        <li class="nav-item"><a class="nav-link" th:classappend="${active == 'regole'} ? 'active'" th:href="@{/regole}">Criteri di significativit&agrave;</a></li>
+        <li class="nav-item"><a class="nav-link" th:classappend="${active == 'tassonomia'} ? 'active'" th:href="@{/tassonomia}">Tassonomia ACN</a></li>
+        <li class="nav-item"><a class="nav-link" th:classappend="${active == 'matrice'} ? 'active'" th:href="@{/matrice}">Matrice campi</a></li>
+        <li class="nav-item"><a class="nav-link" th:href="@{/swagger-ui.html}">API</a></li>
+      </ul>
+      <div class="d-flex align-items-center gap-2 text-white small py-2 py-lg-0" sec:authorize="isAuthenticated()">
+        <span sec:authentication="name">utente</span>
+        <span class="badge text-bg-light" sec:authorize="hasRole('REFERENTE')">referente CSIRT</span>
+        <span class="badge text-bg-light" sec:authorize="!hasRole('REFERENTE')">operatore</span>
+        <form th:action="@{/logout}" method="post"><button class="btn btn-outline-light btn-sm" type="submit">Esci</button></form>
+      </div>
+    </div>
+  </div>
 </header>
+<script th:src="@{/webjars/bootstrap/js/bootstrap.min.js}" defer="defer"></script>
+</th:block>
 <div th:fragment="messages">
-  <div class="msg ok" th:if="${message}" th:text="${message}">ok</div>
-  <div class="msg err" th:if="${error}" th:text="${error}">errore</div>
+  <div class="alert alert-success" role="status" th:if="${message}" th:text="${message}">ok</div>
+  <div class="alert alert-danger" role="alert" th:if="${error}" th:text="${error}">errore</div>
 </div>
 </body>
 </html>

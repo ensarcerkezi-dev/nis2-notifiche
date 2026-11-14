@@ -2,17 +2,23 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Accesso')}"></head>
 <body>
-<main class="login card">
-  <h1>NIS2 Notifiche</h1>
-  <p class="hint">Gestione delle notifiche di incidente significativo al CSIRT Italia (D.Lgs. 138/2024).</p>
-  <div class="msg err" th:if="${param.error}">Credenziali non valide.</div>
-  <div class="msg ok" th:if="${param.logout}">Disconnessione effettuata.</div>
-  <form th:action="@{/login}" method="post">
-    <label for="username">Utente</label><input type="text" id="username" name="username" autofocus="autofocus"/>
-    <label for="password">Password</label><input type="password" id="password" name="password" style="width:100%;padding:7px 9px;border:1px solid #b9c4ce;border-radius:5px"/>
-    <div class="actions"><button class="btn" type="submit">Accedi</button></div>
-  </form>
-  <p class="hint" th:if="${demoUsers}">Utenti dimostrativi: <b>operatore</b>/operatore (compila) e <b>referente</b>/referente (classifica e trasmette).</p>
+<main class="login container">
+  <div class="card shadow-sm">
+    <div class="card-body p-4">
+      <h1>NIS2 Notifiche</h1>
+      <p class="text-secondary small">Gestione delle notifiche di incidente significativo al CSIRT Italia (D.Lgs. 138/2024).</p>
+      <div class="alert alert-danger" role="alert" th:if="${param.error}">Credenziali non valide.</div>
+      <div class="alert alert-success" role="status" th:if="${param.logout}">Disconnessione effettuata.</div>
+      <form th:action="@{/login}" method="post">
+        <div class="mb-3"><label class="form-label fw-semibold" for="username">Utente</label>
+          <input class="form-control" type="text" id="username" name="username" autocomplete="username" required="required" autofocus="autofocus"/></div>
+        <div class="mb-3"><label class="form-label fw-semibold" for="password">Password</label>
+          <input class="form-control" type="password" id="password" name="password" autocomplete="current-password" required="required"/></div>
+        <button class="btn btn-primary w-100" type="submit">Accedi</button>
+      </form>
+      <p class="text-secondary small mt-3 mb-0" th:if="${demoUsers}">Utenti dimostrativi: <b>operatore</b>/operatore (compila) e <b>referente</b>/referente (classifica e trasmette).</p>
+    </div>
+  </div>
 </main>
 </body>
 </html>

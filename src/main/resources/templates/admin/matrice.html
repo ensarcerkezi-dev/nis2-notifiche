@@ -2,20 +2,26 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head th:replace="~{fragments/layout :: head('Matrice campi')}"></head>
 <body>
-<header th:replace="~{fragments/layout :: header}"></header>
-<main>
+<header th:replace="~{fragments/layout :: header('matrice')}"></header>
+<main class="container-xxl pb-5">
   <h1>Matrice campo / adempimento</h1>
-  <p class="hint">Generata a runtime dai vincoli Bean Validation (gruppi PreNotifica, Notifica, RelazioneFinale), dai vincoli condizionali @RichiestoSe e dai requisiti di classificazione. Disponibile anche in <a th:href="@{/api/v1/field-matrix.md}">Markdown</a>.</p>
-  <p>Campi obbligatori: <span th:each="e : ${required}" class="chip" style="margin-right:6px" th:text="${e.key.abbreviation()} + ' = ' + ${e.value}"></span></p>
-  <table>
-    <tr><th>Sezione</th><th>Campo</th><th>Etichetta</th><th>PN 24h</th><th>NT 72h</th><th>RF 1 mese</th><th>Note</th></tr>
-    <tr th:each="r : ${rows}">
-      <td th:text="${r.section()}"></td><td class="mono" th:text="${r.key()}"></td><td th:text="${r.label()}"></td>
-      <td th:each="t : ${T(it.cwbi.nis2.domain.DocumentType).values()}" th:with="c=${r.cells().get(t)}"
-          th:classappend="'cell-' + ${c}" th:text="${c.symbol()}"></td>
-      <td class="hint" th:text="${r.note()}"></td>
-    </tr>
-  </table>
+  <p class="text-secondary small">Generata a runtime dai vincoli Bean Validation (gruppi PreNotifica, Notifica, RelazioneFinale), dai vincoli condizionali @RichiestoSe e dai requisiti di classificazione. Disponibile anche in <a th:href="@{/api/v1/field-matrix.md}">Markdown</a>.</p>
+  <p class="d-flex flex-wrap align-items-center gap-2">Campi obbligatori: <span th:each="e : ${required}" class="badge chip" th:text="${e.key.abbreviation()} + ' = ' + ${e.value}"></span></p>
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-sm table-hover mb-0">
+        <thead><tr><th>Sezione</th><th>Campo</th><th>Etichetta</th><th class="text-center">PN 24h</th><th class="text-center">NT 72h</th><th class="text-center">RF 1 mese</th><th>Note</th></tr></thead>
+        <tbody>
+          <tr th:each="r : ${rows}">
+            <td th:text="${r.section()}"></td><td class="mono" th:text="${r.key()}"></td><td th:text="${r.label()}"></td>
+            <td th:each="t : ${T(it.cwbi.nis2.domain.DocumentType).values()}" th:with="c=${r.cells().get(t)}"
+                th:classappend="'cell-' + ${c}" th:text="${c.symbol()}"></td>
+            <td class="text-secondary small" th:text="${r.note()}"></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
 </main>
 </body>
 </html>

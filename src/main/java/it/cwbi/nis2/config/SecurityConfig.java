@@ -46,9 +46,23 @@ public class SecurityConfig {
     public static final String ROLE_OPERATORE = "OPERATORE";
     public static final String ROLE_REFERENTE = "REFERENTE";
 
-    /** Nessuno script in linea nelle pagine: gli stili in linea dei template sono l'unica deroga. */
-    static final String CONTENT_SECURITY_POLICY = "default-src 'self'; style-src 'self' 'unsafe-inline'; "
-            + "img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+    /**
+     * Solo risorse della stessa origine, senza deroghe: nessuno script e nessuno stile in linea
+     * (i template non usano attributi {@code style}; Bootstrap e' servito dall'applicazione come WebJar).
+     */
+    static final String CONTENT_SECURITY_POLICY = policy("style-src 'self'");
+
+    /**
+     * Deroga limitata alla documentazione interattiva delle API: Swagger UI (componente di terze parti)
+     * applica stili in linea e senza {@code 'unsafe-inline'} non funziona correttamente. Gli script in linea
+     * restano vietati anche qui; in esercizio la documentazione interattiva si disattiva (vedi docs/sicurezza.md).
+     */
+    static final String SWAGGER_UI_CONTENT_SECURITY_POLICY = policy("style-src 'self' 'unsafe-inline'");
+
+    private static String policy(String styleSrc) {
+        return "default-src 'self'; " + styleSrc + "; img-src 'self' data:; object-src 'none'; base-uri 'self'; "
+                + "form-action 'self'; frame-ancestors 'none'";
+    }
 
     @Bean
     @Order(1)
@@ -70,12 +84,14 @@ public class SecurityConfig {
                 // la pagina di errore del contenitore deve poter rispondere anche a chi non e' autenticato:
                 // altrimenti il 401 delle API verrebbe sostituito da un rinvio alla pagina di login
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
-                .requestMatchers("/css/**", "/login", "/error", "/actuator/health").permitAll()
+                .requestMatchers("/css/**", "/webjars/bootstrap/**", "/login", "/error", "/actuator/health").permitAll()
                 .anyRequest().hasRole(ROLE_OPERATORE))
             .formLogin(form -> form.loginPage("/login").defaultSuccessUrl("/", true).permitAll())
             .logout(Customizer.withDefaults())
             .headers(headers -> headers
-                .contentSecurityPolicy(csp -> csp.policyDirectives(CONTENT_SECURITY_POLICY))
+                .addHeaderWriter((request, response) -> response.setHeader("Content-Security-Policy",
+                        request.getRequestURI().startsWith(request.getContextPath() + "/swagger-ui/")
+                                ? SWAGGER_UI_CONTENT_SECURITY_POLICY : CONTENT_SECURITY_POLICY))
                 .referrerPolicy(referrer -> referrer.policy(ReferrerPolicy.SAME_ORIGIN)));
         return http.build();
     }

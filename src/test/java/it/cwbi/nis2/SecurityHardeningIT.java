@@ -107,9 +107,35 @@ class SecurityHardeningIT {
                 .andExpect(status().isOk())
                 .andExpect(header().string("Content-Security-Policy", containsString("default-src 'self'")))
                 .andExpect(header().string("Content-Security-Policy", containsString("frame-ancestors 'none'")))
+                .andExpect(header().string("Content-Security-Policy", not(containsString("unsafe-inline"))))
                 .andExpect(header().string("X-Content-Type-Options", "nosniff"))
                 .andExpect(header().string("Referrer-Policy", "same-origin"))
                 .andExpect(content().string(not(containsString("<script"))));
+    }
+
+    /**
+     * La policy non ammette deroghe ({@code 'unsafe-inline'}): le pagine devono quindi restare prive di stili e
+     * script in linea. L'unico script e' quello di Bootstrap (menu a scomparsa), file esterno della stessa origine.
+     */
+    @Test
+    void authenticatedPagesHaveNoInlineStylesOrScripts() throws Exception {
+        MockHttpSession session = loginAs("referente");
+        NotificationDocument pn = completeClassifiedPreNotification("Pagine senza stili in linea");
+        long incidentId = pn.getIncident().getId();
+        for (String url : List.of("/", "/incidenti/nuovo", "/regole", "/tassonomia", "/matrice", "/incidenti/" + incidentId,
+                "/incidenti/" + incidentId + "/classificazione", "/documenti/" + pn.getId())) {
+            String html = mvc.perform(get(url).session(session)).andExpect(status().isOk())
+                    .andReturn().getResponse().getContentAsString();
+            assertThat(html).as(url).doesNotContain(" style=").doesNotContain("<style").doesNotContain("<script>")
+                    .doesNotContainPattern("\\son[a-z]+=\"");
+            assertThat(html.split("<script", -1)).as(url + ": un solo script, esterno").hasSize(2);
+            assertThat(html).as(url).containsPattern("<script src=\"/webjars/bootstrap/[^\"]*js/bootstrap\\.min\\.js\"");
+        }
+        mvc.perform(get("/webjars/bootstrap/js/bootstrap.min.js")).andExpect(status().isOk());
+        // la deroga per gli stili in linea vale solo per Swagger UI, e mai per gli script
+        mvc.perform(get("/swagger-ui/index.html").session(session)).andExpect(status().isOk())
+                .andExpect(header().string("Content-Security-Policy", containsString("style-src 'self' 'unsafe-inline'")))
+                .andExpect(header().string("Content-Security-Policy", not(containsString("script-src"))));
     }
 
     @Test

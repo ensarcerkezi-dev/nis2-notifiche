@@ -1,4 +1,4 @@
-INC-2026-0023
+INC-2026-0024
 R01_INDISP_TOTALE: non soddisfatta [INDISPONIBILITA_TOTALE = 0 = 1 -> falso; DURATA_MINUTI = 15 > 30 -> falso]
 R02_DISP_LIMITATA_PCT: non soddisfatta [PERC_UTENTI_IMPATTATI = 0 > 5 -> falso; DURATA_MINUTI = 15 > 60 -> falso]
 R03_DISP_LIMITATA_ABS: non soddisfatta [UTENTI_IMPATTATI = 0 > 1000000 -> falso; DURATA_MINUTI = 15 > 60 -> falso]

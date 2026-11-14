@@ -29,7 +29,8 @@ Su Windows usare `mvnw.cmd` al posto di `./mvnw` (in PowerShell: `.\mvnw.cmd`).
 ```bash
 ./mvnw spring-boot:run -Dspring-boot.run.profiles=demo,seed
 ```
-Il profilo `demo` avvia un PostgreSQL incorporato (porta 54329), `seed` carica tre scenari dimostrativi.
+Il profilo `demo` avvia un PostgreSQL incorporato (porta 54329, modificabile con `NIS2_EMBEDDED_PG_PORT`), `seed` carica tre scenari dimostrativi.
+Per una seconda istanza sulla stessa macchina: `PORT=8081 NIS2_EMBEDDED_PG_PORT=54330 ./mvnw spring-boot:run -Dspring-boot.run.profiles=demo,seed`.
 Aprire http://localhost:8080 - utenti dimostrativi: `operatore`/`operatore`, `referente`/`referente`.
 API: http://localhost:8080/swagger-ui.html (pulsante *Authorize*, HTTP Basic).
 
@@ -59,10 +60,11 @@ predefinite. Le password sono cifrate con BCrypt all'avvio.
 | `NIS2_COOKIE_SECURE` | cookie di sessione solo su HTTPS | `false` (impostare `true` in esercizio) |
 | `NIS2_TAXONOMY_DIR` | cartella esterna con nuove versioni della tassonomia | vuoto |
 | `PORT` | porta HTTP | `8080` |
+| `NIS2_EMBEDDED_PG_PORT` | porta del PostgreSQL incorporato (solo profilo `demo`) | `54329` |
 
 ## Build e test
 ```bash
-./mvnw clean verify                  # 58 test su PostgreSQL reale (incorporato) + rapporto di copertura
+./mvnw clean verify                  # 59 test su PostgreSQL reale (incorporato) + rapporto di copertura
 java scripts/RapportoBuild.java      # rapporto della build in docs/rapporto-build.md
 NIS2_TEST_JDBC_URL=jdbc:postgresql://localhost:5432/nis2test ./mvnw clean verify   # PostgreSQL esterno
 ```

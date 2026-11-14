@@ -2,56 +2,63 @@
 <html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head th:replace="~{fragments/layout :: head(${doc.documentUid})}"></head>
 <body>
-<header th:replace="~{fragments/layout :: header}"></header>
-<main>
+<header th:replace="~{fragments/layout :: header('incidenti')}"></header>
+<main class="container-xxl pb-5">
   <div th:replace="~{fragments/layout :: messages}"></div>
-  <h1><span th:text="${type.label()}">Pre-notifica</span> &middot; <span class="mono" th:text="${doc.documentUid}"></span>
-    <span class="chip" th:classappend="'doc-' + ${doc.status}" th:text="${doc.status}"></span></h1>
-  <p class="hint"><span th:text="'D.Lgs. 138/2024, ' + ${type.legalReference()}"></span> &middot; termine <b th:text="${@fmt.dt(doc.deadlineAt)}"></b>
+  <nav aria-label="breadcrumb"><ol class="breadcrumb small mb-2">
+    <li class="breadcrumb-item"><a th:href="@{/}">Incidenti</a></li>
+    <li class="breadcrumb-item"><a class="mono" th:href="@{/incidenti/{id}(id=${doc.incident.id})}" th:text="${doc.incident.code}">INC</a></li>
+    <li class="breadcrumb-item active" aria-current="page" th:text="${type.label()}">Pre-notifica</li></ol></nav>
+  <h1><span th:text="${type.label()}">Pre-notifica</span> &middot; <span class="mono fs-5" th:text="${doc.documentUid}"></span>
+    <span class="badge rounded-pill fs-6 align-middle" th:classappend="'doc-' + ${doc.status}" th:text="${doc.status.label()}"></span></h1>
+  <p class="text-secondary small"><span th:text="'D.Lgs. 138/2024, ' + ${type.legalReference()}"></span> &middot; termine <b th:text="${@fmt.dt(doc.deadlineAt)}"></b>
     &middot; incidente <a class="mono" th:href="@{/incidenti/{id}(id=${doc.incident.id})}" th:text="${doc.incident.code}"></a>
     &middot; classificazione <span th:text="${doc.classification != null} ? 'rev. ' + ${doc.classification.revision} + ' (' + ${doc.classification.summary()} + ')' : 'assente'"></span></p>
-  <div class="msg ok" th:if="${doc.status.name() == 'TRASMESSO'}">Documento trasmesso il <span th:text="${@fmt.dt(doc.transmittedAt)}"></span> da <span th:text="${doc.transmittedBy}"></span>: &egrave; immutabile. SHA-256 JSON <span class="mono" th:text="${doc.jsonSha256}"></span></div>
+  <div class="alert alert-success" role="status" th:if="${doc.status.name() == 'TRASMESSO'}">Documento trasmesso il <span th:text="${@fmt.dt(doc.transmittedAt)}"></span> da <span th:text="${doc.transmittedBy}"></span>: &egrave; immutabile. SHA-256 JSON <span class="mono text-break" th:text="${doc.jsonSha256}"></span></div>
 
-  <div class="msg err" th:if="${violations != null and !violations.isEmpty()}">
+  <div class="alert alert-danger" role="alert" th:if="${violations != null and !violations.isEmpty()}">
     <b>Campi da completare o correggere:</b>
-    <ul><li th:each="v : ${violations}"><b th:text="${v.label()}"></b>: <span th:text="${v.message()}"></span></li></ul>
+    <ul class="mb-0"><li th:each="v : ${violations}"><b th:text="${v.label()}"></b>: <span th:text="${v.message()}"></span></li></ul>
   </div>
 
   <form th:action="@{/documenti/{id}(id=${doc.id})}" th:object="${payload}" method="post">
-    <div class="card" th:each="s : ${sections}">
-      <h2 style="margin-top:0" th:text="${s.key}">Sezione</h2>
-      <div class="grid">
-        <div th:each="f : ${s.value}" th:classappend="${violatedFields.contains(f.name())} ? 'err-field'"
-             th:style="${f.inputType().name() == 'TEXTAREA'} ? 'grid-column: 1 / -1' : ''">
-          <label th:for="${f.name()}" th:text="${f.label()}"
-                 th:classappend="${f.requiredIn(type)} ? 'req' : (${f.conditionalIn(type)} ? 'cond' : '')">Campo</label>
-          <th:block th:with="ro=${(lockFields and f.lockedAfterSend()) or doc.status.name() != 'BOZZA'}">
-            <input th:if="${ro and f.inputType().name() != 'TEXTAREA'}" type="text" th:field="*{__${f.name()}__}" readonly="readonly"/>
-            <textarea th:if="${f.inputType().name() == 'TEXTAREA'}" th:field="*{__${f.name()}__}" th:readonly="${ro}"></textarea>
-            <input th:if="${!ro and f.inputType().name() == 'TEXT'}" type="text" th:field="*{__${f.name()}__}"/>
-            <input th:if="${!ro and f.inputType().name() == 'NUMBER'}" type="number" min="0" th:field="*{__${f.name()}__}"/>
-            <input th:if="${!ro and f.inputType().name() == 'DATETIME'}" type="datetime-local" th:field="*{__${f.name()}__}"/>
-            <select th:if="${!ro and f.inputType().name() == 'SELECT'}" th:field="*{__${f.name()}__}">
-              <option value="">--</option>
-              <option th:each="o : ${f.options()}" th:value="${o}" th:text="${o}"></option>
-            </select>
-          </th:block>
-          <div class="hint" th:if="${f.conditionalIn(type)}" th:text="'Obbligatorio ' + ${f.condition()}"></div>
-          <div class="hint" th:if="${lockFields and f.lockedAfterSend()}">Dato riusato dall'invio precedente e bloccato per coerenza.</div>
-          <div class="hint" th:if="${!f.source().isEmpty()}" th:text="${f.source()}"></div>
+    <section class="card mb-3" th:each="s : ${sections}">
+      <div class="card-header" th:text="${s.key}">Sezione</div>
+      <div class="card-body">
+        <div class="row g-3">
+          <div th:each="f : ${s.value}" th:class="${f.inputType().name() == 'TEXTAREA'} ? 'col-12' : 'col-md-6 col-xl-4'"
+               th:with="inv=${violatedFields.contains(f.name())} ? 'is-invalid' : ''">
+            <label class="form-label fw-semibold" th:for="${f.name()}" th:text="${f.label()}"
+                   th:classappend="${f.requiredIn(type)} ? 'req' : (${f.conditionalIn(type)} ? 'cond' : '')">Campo</label>
+            <th:block th:with="ro=${(lockFields and f.lockedAfterSend()) or doc.status.name() != 'BOZZA'}">
+              <input th:if="${ro and f.inputType().name() != 'TEXTAREA'}" class="form-control" th:classappend="${inv}" type="text" th:field="*{__${f.name()}__}" readonly="readonly"/>
+              <textarea th:if="${f.inputType().name() == 'TEXTAREA'}" class="form-control" th:classappend="${inv}" rows="3" th:field="*{__${f.name()}__}" th:readonly="${ro}"></textarea>
+              <input th:if="${!ro and f.inputType().name() == 'TEXT'}" class="form-control" th:classappend="${inv}" type="text" th:field="*{__${f.name()}__}"/>
+              <input th:if="${!ro and f.inputType().name() == 'NUMBER'}" class="form-control" th:classappend="${inv}" type="number" min="0" th:field="*{__${f.name()}__}"/>
+              <input th:if="${!ro and f.inputType().name() == 'DATETIME'}" class="form-control" th:classappend="${inv}" type="datetime-local" th:field="*{__${f.name()}__}"/>
+              <select th:if="${!ro and f.inputType().name() == 'SELECT'}" class="form-select" th:classappend="${inv}" th:field="*{__${f.name()}__}">
+                <option value="">--</option>
+                <option th:each="o : ${f.options()}" th:value="${o}" th:text="${o}"></option>
+              </select>
+            </th:block>
+            <div class="invalid-feedback d-block" th:each="v : ${violations}" th:if="${v.field() == f.name()}" th:text="${v.message()}">messaggio</div>
+            <div class="form-text" th:if="${f.conditionalIn(type)}" th:text="'Obbligatorio ' + ${f.condition()}"></div>
+            <div class="form-text" th:if="${lockFields and f.lockedAfterSend()}">Dato riusato dall'invio precedente e bloccato per coerenza.</div>
+            <div class="form-text" th:if="${!f.source().isEmpty()}" th:text="${f.source()}"></div>
+          </div>
         </div>
       </div>
+    </section>
+    <div class="d-flex flex-wrap gap-2" th:if="${doc.status.name() == 'BOZZA'}">
+      <button class="btn btn-outline-primary" type="submit" name="action" value="salva">Salva bozza</button>
+      <button class="btn btn-outline-primary" type="submit" name="action" value="valida">Verifica completezza</button>
+      <button class="btn btn-primary" type="submit" name="action" value="trasmetti" sec:authorize="hasRole('REFERENTE')">Trasmetti al CSIRT Italia</button>
+      <a class="btn btn-outline-secondary ms-md-auto" th:href="@{/documenti/{id}/pdf(id=${doc.id})}">Anteprima PDF</a>
     </div>
-    <div class="actions" th:if="${doc.status.name() == 'BOZZA'}">
-      <button class="btn secondary" type="submit" name="action" value="salva">Salva bozza</button>
-      <button class="btn secondary" type="submit" name="action" value="valida">Verifica completezza</button>
-      <button class="btn" type="submit" name="action" value="trasmetti" sec:authorize="hasRole('REFERENTE')">Trasmetti al CSIRT Italia</button>
-      <a class="btn secondary" th:href="@{/documenti/{id}/pdf(id=${doc.id})}">Anteprima PDF</a>
-    </div>
-    <div class="actions" th:unless="${doc.status.name() == 'BOZZA'}">
-      <a class="btn" th:href="@{/documenti/{id}/pdf(id=${doc.id})}">PDF</a>
-      <a class="btn secondary" th:href="@{/documenti/{id}/json(id=${doc.id})}">JSON</a>
-      <a class="btn secondary" th:href="@{/documenti/{id}/integrita(id=${doc.id})}" th:if="${doc.status.name() == 'TRASMESSO'}">Verifica integrit&agrave;</a>
+    <div class="d-flex flex-wrap gap-2" th:unless="${doc.status.name() == 'BOZZA'}">
+      <a class="btn btn-primary" th:href="@{/documenti/{id}/pdf(id=${doc.id})}">PDF</a>
+      <a class="btn btn-outline-secondary" th:href="@{/documenti/{id}/json(id=${doc.id})}">JSON</a>
+      <a class="btn btn-outline-secondary" th:href="@{/documenti/{id}/integrita(id=${doc.id})}" th:if="${doc.status.name() == 'TRASMESSO'}">Verifica integrit&agrave;</a>
     </div>
   </form>
 </main>

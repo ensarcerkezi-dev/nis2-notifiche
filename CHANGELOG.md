@@ -1,5 +1,21 @@
 # Registro delle modifiche
 
+## Non rilasciato
+
+### Interfaccia
+- **Bootstrap 5.3** come base grafica di tutte le pagine (barra di navigazione con menu a scomparsa, card, tabelle responsive, form, avvisi, badge di stato, percorso di navigazione). CSS e script sono serviti dall'applicazione stessa come WebJar (`/webjars/bootstrap/**`), senza CDN.
+- `app.css` ridotto alle sole personalizzazioni (colori istituzionali, stati di dominio, matrice, albero della tassonomia).
+- **Etichette leggibili per gli stati** ("Trasmesso in termine" al posto di `TRASMESSO_IN_TERMINE`): solo nell'interfaccia, i dati (DB, JSON, API) non cambiano.
+- **Messaggio di errore accanto al campo** nella compilazione dei documenti, oltre al riepilogo in alto; campi non modificabili con sfondo grigio.
+- Schermate in `docs/screenshots/` rigenerate.
+
+### Sicurezza
+- **Content-Security-Policy senza deroghe**: eliminati tutti gli attributi `style` dai template e tolto `'unsafe-inline'` da `style-src`. La deroga resta solo per Swagger UI (`/swagger-ui/**`), componente di terze parti che applica stili in linea; un nuovo test verifica che le pagine non contengano stili ne' script in linea.
+- Le pagine autenticate caricano un solo script, quello di Bootstrap per il menu a scomparsa (file esterno della stessa origine); la pagina di accesso resta senza script.
+
+### Configurazione
+- Porta del PostgreSQL incorporato configurabile con `NIS2_EMBEDDED_PG_PORT` (profilo `demo`): si possono avviare piu' istanze dimostrative sulla stessa macchina.
+
 ## 1.1.0 - revisione dell'11 novembre 2026
 
 Revisione completa del progetto rispetto alla traccia PW 29 e ai criteri di valutazione.
