@@ -44,7 +44,10 @@ Formato: contesto, decisione, alternative valutate e **scartate** con motivazion
 - **Scartate**: *H2 in modalita' PostgreSQL* - non esegue i trigger PL/pgSQL ne' gli indici parziali, proprio i meccanismi da dimostrare; *Testcontainers* - richiede Docker sulla macchina di valutazione.
 
 ## ADR-09 - PDF con OpenHTMLtoPDF da template XHTML
+- **Contesto**: i tre adempimenti vanno prodotti in formato stampabile (PDF) e strutturato (JSON) dallo stesso contenuto; alla trasmissione il PDF viene congelato con la relativa impronta SHA-256, quindi la resa deve essere stabile e riproducibile su ogni piattaforma.
+- **Decisione**: generazione del PDF con OpenHTMLtoPDF a partire da un template XHTML processato con Thymeleaf (lo stesso motore dell'interfaccia), font incorporati (DejaVu) e fogli di stile dedicati alla stampa.
 - **Scartate**: *JasperReports* - designer dedicato e template binari poco leggibili in revisione; *iText 7* - licenza AGPL incompatibile con un prodotto consegnato a un cliente.
+- **Conseguenze**: un unico linguaggio di template per interfaccia e PDF, template revisionabile come testo; OpenHTMLtoPDF non supporta alcune funzioni CSS avanzate, non necessarie per i moduli richiesti.
 
 ## ADR-10 - Spring Boot 4.1 (Java 21): migrazione dalla linea 3.5
 - **Contesto**: la prima versione usava Spring Boot 3.5.16, scelta come "linea matura". La revisione del progetto ha rilevato che il supporto open source della linea 3.5 e' terminato il 30 giugno 2026 (3.5.16 e' l'ultimo rilascio gratuito): da quella data le vulnerabilita' non vengono piu' corrette. Per un'applicazione che gestisce incidenti di sicurezza e che viene consegnata nel febbraio 2027 non e' una base accettabile.

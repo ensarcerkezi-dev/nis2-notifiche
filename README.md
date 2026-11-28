@@ -37,6 +37,15 @@ API: http://localhost:8080/swagger-ui.html (pulsante *Authorize*, HTTP Basic).
 > Il PostgreSQL incorporato non puo' essere eseguito come utente root (vincolo di `initdb`) ed e' disponibile
 > solo con `spring-boot:run` e nei test: non fa parte del jar eseguibile.
 
+## Tour guidato (5 minuti)
+Dopo l'avvio con il profilo `demo,seed` ci sono gia' tre scenari dimostrativi. Percorso tipo:
+1. Accedi come `operatore`/`operatore` e apri **Registra evento**: compila le grandezze di impatto e salva; se l'evento supera una soglia, il flusso di notifica si attiva da solo (dashboard).
+2. Esci e accedi come `referente`/`referente`: apri l'incidente e **classifica** l'evento con la tassonomia ACN (fattispecie IS + valori TC-ACN).
+3. Torna come operatore: compila e salva la **pre-notifica** (bozza), poi il referente la trasmette; lo stesso per **notifica** e **relazione finale**, con i campi gia' precompilati dal documento precedente.
+4. Prova la **riclassificazione** dopo un invio: i documenti trasmessi restano immutati (verifica l'impronta SHA-256 nella pagina del documento), le bozze vengono sostituite da nuove versioni e la relazione finale espone precedente/nuova/momento/motivazione.
+5. Scarica **PDF e JSON** dei documenti e consulta **Matrice campi**, **Regole** e **Tassonomia** nel menu di amministrazione.
+Le schermate di riferimento sono in `docs/screenshots/` (numerazione 01-10).
+
 ## Avvio con Docker
 ```bash
 docker compose up --build

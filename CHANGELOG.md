@@ -2,6 +2,13 @@
 
 ## Non rilasciato
 
+### Correzioni dopo la 1.1.0 (28/11/2026)
+- **Immutabilita' delle bozze sostituite**: il trigger di V2 lasciava cancellare con SQL diretto una bozza SOSTITUITA (il ramo DELETE precedeva il controllo); correzione con la migrazione V6 e nuovo test (`ImmutabilityDeleteIT`).
+- **Termine della relazione finale ricalcolato alla trasmissione**: se l'incidente si conclude oltre "notifica + 1 mese", la bozza conservava il termine originario e una trasmissione legalmente in termine risultava "oltre il termine" (art. 25 c. 5 lett. e); ora il termine viene ricalcolato alla trasmissione e la risoluzione dichiarata nella relazione finale deve coincidere con quella registrata sull'incidente (nuovi test `FinalReportDeadlineIT`).
+- **Dedup della classificazione indipendente dall'ordine**: ri-inviare le stesse fattispecie IS in ordine diverso creava una revisione spuria; le fattispecie sono ora ordinate in modo canonico (nuovo test in `LifecycleRulesIT`).
+- **Data dictionary**: rimosso lo stato inesistente REGISTRATO dal commento di `incident.status` (migrazione V6).
+- Test automatici: quattro nuovi test (il totale aggiornato e' nel rapporto di build).
+
 ### Interfaccia
 - **Bootstrap 5.3** come base grafica di tutte le pagine (barra di navigazione con menu a scomparsa, card, tabelle responsive, form, avvisi, badge di stato, percorso di navigazione). CSS e script sono serviti dall'applicazione stessa come WebJar (`/webjars/bootstrap/**`), senza CDN.
 - `app.css` ridotto alle sole personalizzazioni (colori istituzionali, stati di dominio, matrice, albero della tassonomia).
@@ -37,7 +44,7 @@ Revisione completa del progetto rispetto alla traccia PW 29 e ai criteri di valu
 - Jar eseguibile da 153 MB a 71 MB (PostgreSQL incorporato opzionale); PDFBox 2.0.37.
 - **Maven Wrapper**, `.gitattributes`, integrazione continua con **GitHub Actions**, copertura dei test con **JaCoCo**, rapporto di build senza dipendenze esterne (`java scripts/RapportoBuild.java`).
 - Terminologia allineata alle determinazioni ACN: chi notifica e' il *referente CSIRT*, designato dal punto di contatto (migrazione V5).
-- Test automatici da 38 a **58**.
+- Test automatici da 38 a **58** (59 con il controllo della CSP aggiunto dalla nuova interfaccia, vedi sopra).
 
 ## 1.0.0 - 28 ottobre 2026
 Prima versione completa: flusso dei tre adempimenti, regole di significativita' a dati, tassonomia versionata,
