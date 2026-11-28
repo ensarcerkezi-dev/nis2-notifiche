@@ -151,7 +151,7 @@ class LifecycleRulesIT {
         scenario.classify(i.getId(), List.of("IS-3", "IS-1"), BASE, "Classificazione iniziale con due fattispecie");
         assertThatThrownBy(() -> scenario.classify(i.getId(), List.of("IS-1", "IS-3"), BASE,
                 "Riclassificazione con le fattispecie invertite"))
-                .isInstanceOf(DocumentIncompleteException.class)
-                .hasMessageContaining("nessuna differenza");
+                .isInstanceOfSatisfying(DocumentIncompleteException.class, e ->
+                        assertThat(e.getViolations()).anyMatch(v -> v.message().contains("nessuna differenza")));
     }
 }

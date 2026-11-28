@@ -92,7 +92,7 @@ class FinalReportDeadlineIT {
         scenario.save(rf, p);
 
         assertThatThrownBy(() -> scenario.transmit(rf))
-                .isInstanceOf(DocumentIncompleteException.class)
-                .hasMessageContaining("valore diverso da quello registrato");
+                .isInstanceOfSatisfying(DocumentIncompleteException.class, e ->
+                        assertThat(e.getViolations()).anyMatch(v -> v.message().contains("valore diverso da quello registrato")));
     }
 }
