@@ -21,6 +21,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
+import java.util.TreeSet;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
@@ -87,7 +88,9 @@ public class ClassificationService {
         List<Violation> violations = new ArrayList<>();
 
         // fattispecie IS-ACN
-        Set<String> isCodes = new LinkedHashSet<>(cmd.getIsCategories());
+        // TreeSet: ordine canonico delle fattispecie, cosi' il confronto con la revisione
+        // corrente (e la stringa is_category salvata) non dipende dall'ordine di invio del client
+        Set<String> isCodes = new TreeSet<>(cmd.getIsCategories());
         Set<String> knownIs = taxonomy.activeNodes(TaxonomyService.IS_ACN).stream()
                 .filter(n -> n.getLevel() == TaxonomyLevel.VALUE).map(TaxonomyNode::getCode).collect(Collectors.toSet());
         if (isCodes.isEmpty()) {

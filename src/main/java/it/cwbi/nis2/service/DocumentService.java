@@ -243,6 +243,21 @@ public class DocumentService {
         }
         IncidentClassification current = classifications.findByIncidentIdAndValidToIsNull(incident.getId()).orElseThrow();
         Instant now = clock.instant();
+        // Coerenza fra la risoluzione dichiarata nella relazione finale e quella registrata sull'incidente:
+        // se divergono, il documento trasmesso contraddirebbe il record (e il termine ricalcolato sotto).
+        if (doc.getType() == DocumentType.RELAZIONE_FINALE && payload.getDataOraRisoluzione() != null) {
+            Instant declared = payload.getDataOraRisoluzione().atZone(zone).toInstant();
+            if (incident.getResolvedAt() == null) {
+                incident.setResolvedAt(declared);
+            } else if (!incident.getResolvedAt().equals(declared)) {
+                throw new DocumentIncompleteException(doc.getDocumentUid(), List.of(new Violation("dataOraRisoluzione",
+                        "Data/ora di risoluzione", "valore diverso da quello registrato sull'incidente")));
+            }
+        }
+        // Il termine viene ricalcolato alla trasmissione: per la relazione finale puo' essersi esteso
+        // dopo la creazione della bozza (incidente risolto oltre "notifica + 1 mese", art. 25 c. 5 lett. e):
+        // senza il ricalcolo una trasmissione legalmente in termine risulterebbe "oltre il termine".
+        doc.setDeadlineAt(deadlines.deadline(incident, doc.getType(), all));
         boolean late = now.isAfter(doc.getDeadlineAt());
         String previousUid = doc.getType().previous() == null ? null
                 : DeadlineService.lastTransmitted(all, doc.getType().previous()).map(NotificationDocument::getDocumentUid).orElse(null);
@@ -259,10 +274,6 @@ public class DocumentService {
 
         if (incident.getStatus().ordinal() < doc.getType().statusAfterTransmission().ordinal()) {
             incident.setStatus(doc.getType().statusAfterTransmission());
-        }
-        if (doc.getType() == DocumentType.RELAZIONE_FINALE && incident.getResolvedAt() == null
-                && payload.getDataOraRisoluzione() != null) {
-            incident.setResolvedAt(payload.getDataOraRisoluzione().atZone(zone).toInstant());
         }
         incident.touch(now);
         audit.log(incident, actor, "TRASMISSIONE", doc.getDocumentUid() + " trasmesso"

@@ -15,6 +15,7 @@ import it.cwbi.nis2.domain.NotificationDocument;
 import it.cwbi.nis2.dto.NotificationPayload;
 import it.cwbi.nis2.repository.AuditEventRepository;
 import it.cwbi.nis2.service.BusinessRuleException;
+import it.cwbi.nis2.service.DocumentIncompleteException;
 import it.cwbi.nis2.service.ClassificationService;
 import it.cwbi.nis2.service.DocumentService;
 import it.cwbi.nis2.service.IncidentService;
@@ -140,5 +141,17 @@ class LifecycleRulesIT {
         NotificationDocument ntV2 = scenario.openDraft(i.getId(), DocumentType.NOTIFICA);
         assertThat(ntV2.getVersionNo()).isEqualTo(2);
         assertThat(documents.payloadOf(ntV2).getPossibileImpattoTransfrontaliero()).isEqualTo(Valutazione.SI);
+    }
+
+    // ------------------------------------------------------------------ dedup della classificazione
+
+    @Test
+    void resubmittingTheSameClassificationWithFactorsInADifferentOrderIsRejected() {
+        Incident i = significant("Dedup: stesse fattispecie in ordine diverso");
+        scenario.classify(i.getId(), List.of("IS-3", "IS-1"), BASE, "Classificazione iniziale con due fattispecie");
+        assertThatThrownBy(() -> scenario.classify(i.getId(), List.of("IS-1", "IS-3"), BASE,
+                "Riclassificazione con le fattispecie invertite"))
+                .isInstanceOf(DocumentIncompleteException.class)
+                .hasMessageContaining("nessuna differenza");
     }
 }
