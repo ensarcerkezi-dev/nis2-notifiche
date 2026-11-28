@@ -51,7 +51,7 @@ Evento/incidente registrato e relative grandezze di impatto
 | aware_at | timestamptz | no |  | Istante in cui il soggetto e' venuto a conoscenza dell'evento |
 | significant_since | timestamptz | si |  | Istante di conoscenza della significativita (decorrenza dei termini 24h/72h) |
 | resolved_at | timestamptz | si |  | Istante di conclusione della gestione |
-| status | varchar(30) | no |  | Stato del flusso (REGISTRATO, NON_SIGNIFICATIVO, FLUSSO_ATTIVO, PRENOTIFICATO, NOTIFICATO, CHIUSO) |
+| status | varchar(30) | no |  | Stato del flusso (NON_SIGNIFICATIVO, FLUSSO_ATTIVO, PRENOTIFICATO, NOTIFICATO, CHIUSO) |
 | significant | boolean | no |  | Esito corrente della valutazione di significativita |
 | duration_minutes | integer | no |  | Durata dell'interruzione o del degrado (minuti) |
 | total_outage | boolean | no |  | Indisponibilita completa del servizio |

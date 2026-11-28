@@ -41,7 +41,7 @@ Revisione completa del progetto rispetto alla traccia PW 29 e ai criteri di valu
 - Tabella delle discrepanze da 12 a **14 voci**: terza duplicazione TT:IG:SO / TT:SO e omonimie BC:IM:AV, BC:IM:DE, individuate da un controllo automatico sui dati.
 - Nessuna credenziale predefinita fuori dai profili dimostrativi; Content-Security-Policy; cookie `SameSite=Strict`; pagina di errore dedicata.
 - Validazione dei JSON esportati rispetto allo schema pubblicato; formato del JSON indipendente dalla piattaforma.
-- Jar eseguibile da 153 MB a 71 MB (PostgreSQL incorporato opzionale); PDFBox 2.0.37.
+- Jar eseguibile da 153 MB a 73 MB (PostgreSQL incorporato opzionale); PDFBox 2.0.37.
 - **Maven Wrapper**, `.gitattributes`, integrazione continua con **GitHub Actions**, copertura dei test con **JaCoCo**, rapporto di build senza dipendenze esterne (`java scripts/RapportoBuild.java`).
 - Terminologia allineata alle determinazioni ACN: chi notifica e' il *referente CSIRT*, designato dal punto di contatto (migrazione V5).
 - Test automatici da 38 a **58** (59 con il controllo della CSP aggiunto dalla nuova interfaccia, vedi sopra).
