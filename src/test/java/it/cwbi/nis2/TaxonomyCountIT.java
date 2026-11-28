@@ -16,8 +16,8 @@ import org.springframework.jdbc.core.JdbcTemplate;
 
 /**
  * Il numero di categorie (predicati) e sottocategorie (valori) caricate deve coincidere con l'output
- * della query di conteggio e con il documento ufficiale (4 macrocategorie, 22 predicati, 144 valori).
- * L'output della query viene salvato per essere riportato in relazione.
+ * della query di conteggio e con il documento ufficiale vigente (4 macrocategorie, 21 predicati, 219 valori;
+ * TC-ACN v2.0, novembre 2025). L'output della query viene salvato per essere riportato in relazione.
  */
 @IntegrationTest
 class TaxonomyCountIT {
@@ -38,11 +38,11 @@ class TaxonomyCountIT {
         GeneratedDocs.write("conteggio-tassonomia.txt", out.toString());
 
         assertThat(count(rows, "TC-ACN", "MACRO")).isEqualTo(4);
-        assertThat(count(rows, "TC-ACN", "PREDICATE")).isEqualTo(22);
-        assertThat(count(rows, "TC-ACN", "VALUE")).isEqualTo(144);
+        assertThat(count(rows, "TC-ACN", "PREDICATE")).isEqualTo(21);
+        assertThat(count(rows, "TC-ACN", "VALUE")).isEqualTo(219);
         assertThat(count(rows, "IS-ACN", "VALUE")).isEqualTo(4);
         assertThat(jdbc.queryForObject("SELECT count(*) FROM taxonomy_discrepancy d JOIN taxonomy_version v ON v.id = d.version_id "
-                + "WHERE v.scheme = 'TC-ACN' AND v.active", Integer.class)).isEqualTo(14);
+                + "WHERE v.scheme = 'TC-ACN' AND v.active", Integer.class)).isEqualTo(17);
     }
 
     /**
@@ -79,16 +79,17 @@ class TaxonomyCountIT {
                     if (!(Boolean) n.get("multi_value")) singleValue.add(code);
                 }
                 default -> {
-                    assertThat(code).matches("[A-Z]{2}:[A-Z]{2}:[A-Z0-9-]{2}");
+                    assertThat(code).matches("[A-Z]{2}:[A-Z]{2}_[A-Z0-9][A-Z0-9_-]*");
                     assertThat(n.get("parent_level")).isEqualTo("PREDICATE");
-                    assertThat(code).startsWith(parent + ":");
-                    assertThat((Boolean) n.get("requires_note")).as("nota su " + code).isEqualTo(code.endsWith(":OT"));
+                    assertThat(code).startsWith(parent + "_");
+                    assertThat((Boolean) n.get("requires_note")).as("nota su " + code)
+                            .isEqualTo(code.endsWith("_OT") || code.endsWith("_OTH"));
                     if (!(Boolean) n.get("selectable")) notSelectable.add(code);
                 }
             }
             checks++;
         }
-        assertThat(notSelectable).containsExactly("BC:IM:NO", "BC:SE:NO");
+        assertThat(notSelectable).containsExactly("BC:IM_NO", "BC:SE_NO");
         assertThat(singleValue).containsExactly("AC:OU", "BC:SE");
         GeneratedDocs.write("verifica-tassonomia.txt", "Verifica strutturale della TC-ACN attiva (TaxonomyCountIT)\n"
                 + "Nodi controllati: " + checks + "\n"
@@ -101,12 +102,12 @@ class TaxonomyCountIT {
     /**
      * La tabella delle discrepanze non e' solo testo: le voci di tipo DUPLICAZIONE e OMONIMIA devono coincidere
      * con le sovrapposizioni di denominazione fra valori e predicati <b>rilevate automaticamente sui dati</b>.
-     * E' il controllo che ha fatto emergere la terza duplicazione (TT:IG:SO / TT:SO), assente nella prima stesura.
+     * E' il controllo che ha fatto emergere la terza duplicazione (TT:IG_SO / TT:SO), assente nella prima stesura.
      */
     @Test
     void discrepancyTableIsWellFormedAndConsistentWithTheLoadedData() throws Exception {
         List<TaxonomyDiscrepancy> rows = taxonomy.discrepancies(TaxonomyService.TC_ACN);
-        assertThat(rows).hasSize(14);
+        assertThat(rows).hasSize(17);
         for (TaxonomyDiscrepancy d : rows) {
             assertThat(d.getOfficialCode()).isNotBlank();
             assertThat(d.getOfficialLabel()).isNotBlank();

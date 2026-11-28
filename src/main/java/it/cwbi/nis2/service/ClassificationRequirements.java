@@ -22,7 +22,7 @@ public final class ClassificationRequirements {
             }
             return switch (kind) {
                 case IS_CATEGORY -> c.getIsCategory() != null && !c.getIsCategory().isBlank();
-                case PREDICATE -> c.valueCodes().stream().anyMatch(v -> v.startsWith(code + ":"));
+                case PREDICATE -> c.valueCodes().stream().anyMatch(v -> v.startsWith(code + "_"));
                 case MACRO -> c.valueCodes().stream().anyMatch(v -> v.startsWith(code + ":"));
             };
         }

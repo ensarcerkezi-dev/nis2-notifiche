@@ -40,7 +40,7 @@ import org.springframework.test.web.servlet.MockMvc;
 @IntegrationTest
 class LifecycleRulesIT {
 
-    private static final List<String> BASE = List.of("BC:IM:AV", "BC:SE:ME", "BC:RO:MA", "TT:AV:DD");
+    private static final List<String> BASE = List.of("BC:IM_AV", "BC:SE_ME", "BC:RO_MA", "TT:AV_DD");
 
     @Autowired ScenarioSupport scenario;
     @Autowired DocumentService documents;
@@ -70,7 +70,7 @@ class LifecycleRulesIT {
         assertThat(incidents.get(i.getId()).getStatus()).isEqualTo(IncidentStatus.CHIUSO);
         int revisionsBefore = classifications.history(i.getId()).size();
 
-        assertThatThrownBy(() -> scenario.classify(i.getId(), List.of("IS-1", "IS-3"), with("BC:IM:DX"),
+        assertThatThrownBy(() -> scenario.classify(i.getId(), List.of("IS-1", "IS-3"), with("BC:IM_DX"),
                 "Tentativo di riqualificazione successivo alla relazione finale"))
                 .isInstanceOf(BusinessRuleException.class).hasMessageContaining("chiuso");
         assertThatThrownBy(() -> incidents.updateMetrics(i.getId(), ScenarioSupport.metrics(90, true, 10, "50"), "operatore"))
@@ -80,7 +80,7 @@ class LifecycleRulesIT {
         // dalle API: 409 Conflict in formato Problem Details
         mvc.perform(post("/api/v1/incidents/{id}/classifications", i.getId()).with(httpBasic("referente", "referente"))
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"isCategories\":[\"IS-1\"],\"valueCodes\":[\"BC:IM:DX\",\"BC:SE:HI\"],\"reason\":\"Riqualificazione dopo la chiusura\"}"))
+                        .content("{\"isCategories\":[\"IS-1\"],\"valueCodes\":[\"BC:IM_DX\",\"BC:SE_HI\"],\"reason\":\"Riqualificazione dopo la chiusura\"}"))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.type").value("urn:cwbi:nis2:errore:regola-di-processo"));
     }
@@ -93,7 +93,7 @@ class LifecycleRulesIT {
         NotificationDocument pn = scenario.openDraft(i.getId(), DocumentType.PRE_NOTIFICA);
         assertThat(documents.payloadOf(pn).getPossibileImpattoTransfrontaliero()).as("nessun suggerimento prima della classificazione").isNull();
 
-        scenario.classify(i.getId(), List.of("IS-3"), with("BC:VG:IT", "BC:VG:EU"), "Clienti delle banche consorziate anche in altri Stati UE");
+        scenario.classify(i.getId(), List.of("IS-3"), with("BC:VG_IT", "BC:VG_EU"), "Clienti delle banche consorziate anche in altri Stati UE");
 
         NotificationPayload payload = documents.payloadOf(documents.get(pn.getId()));
         assertThat(payload.getPossibileImpattoTransfrontaliero()).isEqualTo(Valutazione.SI);
@@ -108,7 +108,7 @@ class LifecycleRulesIT {
         chosen.setPossibileImpattoTransfrontaliero(Valutazione.NO);
         scenario.save(pn, chosen);
 
-        scenario.classify(i.getId(), List.of("IS-3"), with("BC:VG:GL"), "Classificazione con area geografica globale");
+        scenario.classify(i.getId(), List.of("IS-3"), with("BC:VG_GL"), "Classificazione con area geografica globale");
 
         assertThat(documents.payloadOf(documents.get(pn.getId())).getPossibileImpattoTransfrontaliero()).isEqualTo(Valutazione.NO);
         assertThat(audit.findByIncidentIdOrderByOccurredAtAscIdAsc(i.getId())).extracting(AuditEvent::getEventType).doesNotContain("SUGGERIMENTO");
@@ -118,7 +118,7 @@ class LifecycleRulesIT {
     void aVictimGeographyLimitedToItalySuggestsNothing() {
         Incident i = significant("Transfrontaliero: solo Italia");
         NotificationDocument pn = scenario.openDraft(i.getId(), DocumentType.PRE_NOTIFICA);
-        scenario.classify(i.getId(), List.of("IS-3"), with("BC:VG:IT"), "Classificazione con vittime solo in Italia");
+        scenario.classify(i.getId(), List.of("IS-3"), with("BC:VG_IT"), "Classificazione con vittime solo in Italia");
         assertThat(documents.payloadOf(documents.get(pn.getId())).getPossibileImpattoTransfrontaliero()).isNull();
     }
 
@@ -136,7 +136,7 @@ class LifecycleRulesIT {
         // l'operatore la azzera per rivalutarla; la riclassificazione crea NT v2 con il suggerimento
         inherited.setPossibileImpattoTransfrontaliero(null);
         scenario.save(nt, inherited);
-        scenario.classify(i.getId(), List.of("IS-3"), with("BC:VG:EU"), "Riclassificazione: coinvolti prestatori di altri Stati membri");
+        scenario.classify(i.getId(), List.of("IS-3"), with("BC:VG_EU"), "Riclassificazione: coinvolti prestatori di altri Stati membri");
 
         NotificationDocument ntV2 = scenario.openDraft(i.getId(), DocumentType.NOTIFICA);
         assertThat(ntV2.getVersionNo()).isEqualTo(2);

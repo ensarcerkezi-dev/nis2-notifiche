@@ -30,7 +30,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 @IntegrationTest
 class FinalReportDeadlineIT {
 
-    private static final List<String> BASE = List.of("BC:IM:AV", "BC:SE:ME", "BC:RO:MA", "TT:AV:DD");
+    private static final List<String> BASE = List.of("BC:IM_AV", "BC:SE_ME", "BC:RO_MA", "TT:AV_DD");
 
     @Autowired ScenarioSupport scenario;
     @Autowired DocumentService documents;

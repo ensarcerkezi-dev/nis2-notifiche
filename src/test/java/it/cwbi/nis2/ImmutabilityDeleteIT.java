@@ -25,7 +25,7 @@ import org.springframework.jdbc.core.JdbcTemplate;
 @IntegrationTest
 class ImmutabilityDeleteIT {
 
-    private static final List<String> BASE = List.of("BC:IM:AV", "BC:SE:ME", "BC:RO:MA", "TT:AV:DD");
+    private static final List<String> BASE = List.of("BC:IM_AV", "BC:SE_ME", "BC:RO_MA", "TT:AV_DD");
 
     @Autowired ScenarioSupport scenario;
     @Autowired DocumentService documents;
@@ -45,7 +45,7 @@ class ImmutabilityDeleteIT {
 
         // riclassificazione dopo un invio: la bozza di notifica viene congelata e sostituita
         scenario.classify(i.getId(), List.of("IS-1", "IS-3"),
-                List.of("BC:IM:AV", "BC:IM:DX", "BC:SE:HI", "BC:RO:MA", "TT:AV:DD"),
+                List.of("BC:IM_AV", "BC:IM_DX", "BC:SE_HI", "BC:RO_MA", "TT:AV_DD"),
                 "Riclassificazione dopo la pre-notifica: esfiltrazione di dati");
         assertThat(documents.get(ntId).getStatus()).isEqualTo(DocumentStatus.SOSTITUITO);
 

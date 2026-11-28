@@ -50,8 +50,8 @@ class JsonSchemaValidationIT {
         // bozza non ancora classificata
         check(schema, scenario.openDraft(id, DocumentType.PRE_NOTIFICA), report);
 
-        scenario.classify(id, List.of("IS-3"), List.of("BC:IM:AV", "BC:SE:ME", "BC:RO:MA", "TT:AV:DD", "TT:VU:N-", "BC:IM:OT"),
-                "Classificazione iniziale con un valore residuale annotato", java.util.Map.of("BC:IM:OT", "Ritardi nei pagamenti in uscita"));
+        scenario.classify(id, List.of("IS-3"), List.of("BC:IM_AV", "BC:SE_ME", "BC:RO_MA", "TT:AV_DD", "TT:VU_N-", "BC:IM_OT"),
+                "Classificazione iniziale con un valore residuale annotato", java.util.Map.of("BC:IM_OT", "Ritardi nei pagamenti in uscita"));
         NotificationDocument pn = scenario.openDraft(id, DocumentType.PRE_NOTIFICA);
         scenario.save(pn, scenario.complete(pn));
         check(schema, scenario.transmit(pn), report);
@@ -62,7 +62,7 @@ class JsonSchemaValidationIT {
         check(schema, scenario.transmit(nt), report);
 
         scenario.clock().advance(Duration.ofDays(5));
-        scenario.classify(id, List.of("IS-1", "IS-3"), List.of("BC:IM:AV", "BC:IM:DX", "BC:SE:HI", "BC:RO:MA", "TT:AV:DD", "TT:DE:PD"),
+        scenario.classify(id, List.of("IS-1", "IS-3"), List.of("BC:IM_AV", "BC:IM_DX", "BC:SE_HI", "BC:RO_MA", "TT:AV_DD", "TT:DE_PD"),
                 "Riclassificazione tardiva: accertata l'esfiltrazione di dati personali");
         NotificationDocument rf = scenario.openDraft(id, DocumentType.RELAZIONE_FINALE);
         check(schema, rf, report); // bozza con sezione di riclassificazione

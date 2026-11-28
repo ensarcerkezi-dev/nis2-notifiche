@@ -36,7 +36,7 @@ Formato: contesto, decisione, alternative valutate e **scartate** con motivazion
 
 ## ADR-07 - Tassonomia caricata da file versionati (manifest + CSV)
 - **Decisione**: ogni versione e' una cartella con `manifest.json`, `nodes.csv`, `discrepancies.csv`; l'import verifica i conteggi dichiarati dal documento ufficiale e non altera mai versioni gia' importate.
-- **Scartate**: *INSERT in migrazione Flyway* - un aggiornamento della tassonomia diventerebbe un rilascio applicativo; *import del machine-tag MISP `acn`* - la versione pubblicata nel repository MISP non coincide con il documento ACN (21 predicati invece di 22, 219 valori invece di 144).
+- **Scartate**: *INSERT in migrazione Flyway* - un aggiornamento della tassonomia diventerebbe un rilascio applicativo; *import del machine-tag MISP `acn` come fonte* - utile solo come riscontro indipendente: riflette la v2.0 del documento ACN (21 predicati, 219 valori), mentre la prima trascrizione del progetto era basata sulla v1.0 (novembre 2024, 4/22/144); l'allineamento alla v2.0 del 28/11/2026 ha confermato la corrispondenza fra MISP e documento ufficiale vigente.
 - **Conseguenze**: aggiornabile senza modifiche al codice (cartella esterna `NIS2_TAXONOMY_DIR` + endpoint di reload).
 
 ## ADR-08 - Test su PostgreSQL reale invece di H2

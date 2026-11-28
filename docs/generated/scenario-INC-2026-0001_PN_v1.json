@@ -24,37 +24,37 @@
     "revisione" : 1,
     "tassonomia" : {
       "schema" : "TC-ACN",
-      "versione" : "acq-2026-10-28",
-      "acquisitaIl" : "2026-10-28"
+      "versione" : "acq-2026-11-28",
+      "acquisitaIl" : "2026-11-28"
     },
     "fattispecie" : [ "IS-3" ],
     "valori" : [ {
-      "codice" : "BC:IM:AV",
-      "etichetta" : "availability",
-      "etichettaIt" : "disponibilità"
+      "codice" : "BC:IM_AV",
+      "etichetta" : "Availability",
+      "etichettaIt" : "Disponibilità"
     }, {
-      "codice" : "BC:RO:MA",
-      "etichetta" : "malicious actions",
+      "codice" : "BC:RO_MA",
+      "etichetta" : "Malicious Actions",
       "etichettaIt" : "azione malevola"
     }, {
-      "codice" : "BC:SE:ME",
-      "etichetta" : "medium",
+      "codice" : "BC:SE_ME",
+      "etichetta" : "Medium",
       "etichettaIt" : "media"
     }, {
-      "codice" : "BC:VG:IT",
+      "codice" : "BC:VG_IT",
       "etichetta" : "Italy",
       "etichettaIt" : "Italia"
     }, {
-      "codice" : "TT:AV:DD",
+      "codice" : "TT:AV_DD",
       "etichetta" : "DDoS",
       "etichettaIt" : "DDoS"
     }, {
-      "codice" : "AC:IN:WA",
-      "etichetta" : "web application",
-      "etichettaIt" : "applicazione web"
+      "codice" : "AC:IN_SW-AP_WO",
+      "etichetta" : "Web HTTP HTTPS Server",
+      "etichettaIt" : "server web HTTP/HTTPS"
     }, {
-      "codice" : "AC:OU:IM",
-      "etichetta" : "improving",
+      "codice" : "AC:OU_IM",
+      "etichetta" : "Improving",
       "etichettaIt" : "in miglioramento"
     } ],
     "validaDal" : "2026-11-10T09:00+01:00",

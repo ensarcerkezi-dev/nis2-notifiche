@@ -24,69 +24,69 @@
     "revisione" : 2,
     "tassonomia" : {
       "schema" : "TC-ACN",
-      "versione" : "acq-2026-10-28",
-      "acquisitaIl" : "2026-10-28"
+      "versione" : "acq-2026-11-28",
+      "acquisitaIl" : "2026-11-28"
     },
     "fattispecie" : [ "IS-1", "IS-3", "IS-4" ],
     "valori" : [ {
-      "codice" : "BC:IM:AP",
-      "etichetta" : "application compromise",
+      "codice" : "BC:IM_AP",
+      "etichetta" : "Application Compromise",
       "etichettaIt" : "compromissione di applicazione"
     }, {
-      "codice" : "BC:IM:AV",
-      "etichetta" : "availability",
-      "etichettaIt" : "disponibilità"
+      "codice" : "BC:IM_AV",
+      "etichetta" : "Availability",
+      "etichettaIt" : "Disponibilità"
     }, {
-      "codice" : "BC:IM:DX",
-      "etichetta" : "data exfiltration",
+      "codice" : "BC:IM_DX",
+      "etichetta" : "Data Exfiltration",
       "etichettaIt" : "esfiltrazione di dati"
     }, {
-      "codice" : "BC:RO:MA",
-      "etichetta" : "malicious actions",
+      "codice" : "BC:RO_MA",
+      "etichetta" : "Malicious Actions",
       "etichettaIt" : "azione malevola"
     }, {
-      "codice" : "BC:SE:HI",
-      "etichetta" : "high",
+      "codice" : "BC:SE_HI",
+      "etichetta" : "High",
       "etichettaIt" : "alta"
     }, {
-      "codice" : "BC:VG:IT",
+      "codice" : "BC:VG_IT",
       "etichetta" : "Italy",
       "etichettaIt" : "Italia"
     }, {
-      "codice" : "TT:AV:DD",
+      "codice" : "TT:AV_DD",
       "etichetta" : "DDoS",
       "etichettaIt" : "DDoS"
     }, {
-      "codice" : "TT:DE:FI",
-      "etichetta" : "financial data",
+      "codice" : "TT:DE_FI",
+      "etichetta" : "Financial Data",
       "etichettaIt" : "dati finanziari"
     }, {
-      "codice" : "TT:DE:PD",
-      "etichetta" : "personal data",
+      "codice" : "TT:DE_PD",
+      "etichetta" : "Personal Data",
       "etichettaIt" : "dati personali"
     }, {
-      "codice" : "TT:VU:N-",
-      "etichetta" : "n-day",
+      "codice" : "TT:VU_N-",
+      "etichetta" : "n-Day Vulnerability",
       "etichettaIt" : "n-day"
     }, {
-      "codice" : "TA:AM:PR",
-      "etichetta" : "profit",
+      "codice" : "TA:AM_PR",
+      "etichetta" : "Profit",
       "etichettaIt" : "profitto"
     }, {
-      "codice" : "TA:AD:CR",
-      "etichetta" : "criminal",
+      "codice" : "TA:AD_CR",
+      "etichetta" : "Criminal",
       "etichettaIt" : "criminale"
     }, {
-      "codice" : "AC:IN:WA",
-      "etichetta" : "web application",
-      "etichettaIt" : "applicazione web"
+      "codice" : "AC:IN_SW-AP_WO",
+      "etichetta" : "Web HTTP HTTPS Server",
+      "etichettaIt" : "server web HTTP/HTTPS"
     }, {
-      "codice" : "AC:OU:ST",
-      "etichetta" : "stable",
+      "codice" : "AC:OU_ST",
+      "etichetta" : "Stable",
       "etichettaIt" : "stabile"
     }, {
-      "codice" : "AC:VE:EV",
-      "etichetta" : "exploiting vulnerabilities",
+      "codice" : "AC:VE_EV",
+      "etichetta" : "Exploiting Vulnerabilities",
       "etichettaIt" : "sfruttamento di vulnerabilità"
     } ],
     "validaDal" : "2026-11-19T09:10+01:00",
@@ -94,9 +94,9 @@
   },
   "riclassificazioni" : [ {
     "daRevisione" : 1,
-    "classificazionePrecedente" : "IS-3 | BC:IM:AV, BC:RO:MA, BC:SE:ME, BC:VG:IT, TT:AV:DD, AC:IN:WA, AC:OU:IM",
+    "classificazionePrecedente" : "IS-3 | BC:IM_AV, BC:RO_MA, BC:SE_ME, BC:VG_IT, TT:AV_DD, AC:IN_SW-AP_WO, AC:OU_IM",
     "aRevisione" : 2,
-    "classificazioneNuova" : "IS-1,IS-3,IS-4 | BC:IM:AP, BC:IM:AV, BC:IM:DX, BC:RO:MA, BC:SE:HI, BC:VG:IT, TT:AV:DD, TT:DE:FI, TT:DE:PD, TT:VU:N-, TA:AM:PR, TA:AD:CR, AC:IN:WA, AC:OU:ST, AC:VE:EV",
+    "classificazioneNuova" : "IS-1,IS-3,IS-4 | BC:IM_AP, BC:IM_AV, BC:IM_DX, BC:RO_MA, BC:SE_HI, BC:VG_IT, TT:AV_DD, TT:DE_FI, TT:DE_PD, TT:VU_N-, TA:AM_PR, TA:AD_CR, AC:IN_SW-AP_WO, AC:OU_ST, AC:VE_EV",
     "momento" : "2026-11-19T09:10+01:00",
     "motivazione" : "Analisi forense (giorno 9): il DDoS ha mascherato lo sfruttamento di una vulnerabilita' n-day del componente di matching VOP con esfiltrazione di coppie IBAN-nominativo; riqualificazione in IS-1 e IS-4",
     "autore" : "referente",

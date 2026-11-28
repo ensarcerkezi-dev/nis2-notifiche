@@ -1,6 +1,6 @@
 Verifica strutturale della TC-ACN attiva (TaxonomyCountIT)
-Nodi controllati: 170
+Nodi controllati: 244
 Formato codici, livello e coerenza del padre, etichette EN/IT non vuote: OK
 Valori con nota obbligatoria = valori *:OT: OK
-Valori non selezionabili: [BC:IM:NO, BC:SE:NO] (come da tabella delle discrepanze)
+Valori non selezionabili: [BC:IM_NO, BC:SE_NO] (come da tabella delle discrepanze)
 Predicati a valore singolo: [AC:OU, BC:SE] (come da tabella delle discrepanze)

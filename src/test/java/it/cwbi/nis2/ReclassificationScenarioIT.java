@@ -88,7 +88,7 @@ class ReclassificationScenarioIT {
         // 2. classificazione iniziale
         scenario.clock().advance(Duration.ofMinutes(20));
         scenario.classify(id, List.of("IS-3"),
-                List.of("BC:IM:AV", "BC:SE:ME", "BC:RO:MA", "BC:VG:IT", "TT:AV:DD", "AC:IN:WA", "AC:OU:IM"),
+                List.of("BC:IM_AV", "BC:SE_ME", "BC:RO_MA", "BC:VG_IT", "TT:AV_DD", "AC:IN_SW-AP_WO", "AC:OU_IM"),
                 "Triage SOC: attacco DDoS volumetrico sul front-end del servizio VOP");
         log(id, "Classificazione iniziale rev. 1: IS-3 (DDoS, disponibilita')");
 
@@ -126,8 +126,8 @@ class ReclassificationScenarioIT {
         // 6. riclassificazione tardiva
         scenario.clock().advance(Duration.ofMinutes(30));
         scenario.classify(id, List.of("IS-1", "IS-3", "IS-4"),
-                List.of("BC:IM:AV", "BC:IM:DX", "BC:IM:AP", "BC:SE:HI", "BC:RO:MA", "BC:VG:IT", "TT:AV:DD",
-                        "TT:DE:FI", "TT:DE:PD", "TT:VU:N-", "TA:AM:PR", "TA:AD:CR", "AC:IN:WA", "AC:VE:EV", "AC:OU:ST"),
+                List.of("BC:IM_AV", "BC:IM_DX", "BC:IM_AP", "BC:SE_HI", "BC:RO_MA", "BC:VG_IT", "TT:AV_DD",
+                        "TT:DE_FI", "TT:DE_PD", "TT:VU_N-", "TA:AM_PR", "TA:AD_CR", "AC:IN_SW-AP_WO", "AC:VE_EV", "AC:OU_ST"),
                 "Analisi forense (giorno 9): il DDoS ha mascherato lo sfruttamento di una vulnerabilita' n-day del "
                         + "componente di matching VOP con esfiltrazione di coppie IBAN-nominativo; riqualificazione in IS-1 e IS-4");
         log(id, "RICLASSIFICAZIONE TARDIVA rev. 1 -> rev. 2 (IS-1, IS-3, IS-4): bozza RF v1 sostituita da RF v2");

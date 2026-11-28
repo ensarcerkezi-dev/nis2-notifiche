@@ -16,7 +16,7 @@ realizzato da CWBI. **Tutti i dati sono simulati.**
 - Documenti in formato **stampabile (PDF)** e **strutturato (JSON**, schema in `docs/schema-notifica.json`, verificato da un test), congelati alla trasmissione con impronta SHA-256.
 - **Riclassificazione tardiva**: nuove revisioni append-only, documenti trasmessi immutabili (anche via trigger PostgreSQL), relazione finale con classificazione precedente/nuova, momento e motivazione.
 - Calcolo dei termini e dashboard delle scadenze; registro di audit append-only; ruoli OPERATORE / REFERENTE CSIRT.
-- Tassonomia **versionata e aggiornabile senza modifiche al codice**, con tabella delle discrepanze (14 voci) verificata automaticamente sui dati.
+- Tassonomia **versionata e aggiornabile senza modifiche al codice**, con tabella delle discrepanze (17 voci) verificata automaticamente sui dati.
 - **Sicurezza**: interfaccia con sessione, token CSRF e Content-Security-Policy; API REST senza stato con HTTP Basic; nessuna credenziale predefinita fuori dai profili dimostrativi (vedi `docs/sicurezza.md`).
 
 ## Requisiti
@@ -85,7 +85,7 @@ I test generano in `docs/generated/` gli artefatti allegati alla relazione:
 | File | Contenuto |
 |---|---|
 | `matrice-campi.md` | matrice campo/adempimento generata dal codice (deve coincidere con `docs/matrice-campi.md`) |
-| `conteggio-tassonomia.txt` | output della query di conteggio (4 / 22 / 144) |
+| `conteggio-tassonomia.txt` | output della query di conteggio (4 / 21 / 219) |
 | `verifica-tassonomia.txt` | controlli strutturali della tassonomia caricata |
 | `verifica-discrepanze.txt` | voci DUPLICAZIONE e OMONIMIA della tabella confrontate con le sovrapposizioni rilevate sui dati |
 | `traccia-riclassificazione.md` | traccia dello scenario con stati e identificativi di versione prima/dopo |

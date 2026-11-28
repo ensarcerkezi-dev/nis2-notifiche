@@ -2,6 +2,12 @@
 
 ## Non rilasciato
 
+### Aggiornamento della tassonomia alla v2.0 (28/11/2026)
+- **TC-ACN v2.0 caricata**: la verifica sul portale ACN (fase F10 anticipata) ha rilevato che il documento vigente e' la versione 2.0 (novembre 2025): 4 macrocategorie, 21 predicati, 219 valori (la v1.0, novembre 2024, dichiarava 4/22/144). La nuova versione e' caricata come cartella `src/main/resources/taxonomy/tc-acn-acq-20261128` (manifest, nodes.csv con 244 nodi, discrepancies.csv con 17 voci), senza modifiche al codice; la v1.0 resta per le classificazioni gia' registrate.
+- **Codici ufficiali v2.0**: i codici dei valori usano il separatore underscore (es. `BC:IM_AV`) e i sotto-predicati di Involved Asset sono codificati nel codice (es. `AC:IN_SW-OS_FW`): aggiornati schema JSON, requisiti di classificazione, suggerimento transfrontaliero, scenario e test.
+- **Tabella delle discrepanze**: da 14 a 17 voci (nuove voci RISTRUTTURAZIONE, sotto-predicati AC:IN, VERSIONE); la voce MISP in ADR-07 e' stata corretta: il namespace MISP riflette la v2.0 del documento ufficiale.
+- **PDF ufficiale archiviato**: `docs/tassonomia-acn/ACN_Tassonomia_Cyber_CLEAR_2026-11-28.pdf` con modulo di verifica compilato (`docs/tassonomia-acn/verifica.md`).
+
 ### Correzioni dopo la 1.1.0 (28/11/2026)
 - **Immutabilita' delle bozze sostituite**: il trigger di V2 lasciava cancellare con SQL diretto una bozza SOSTITUITA (il ramo DELETE precedeva il controllo); correzione con la migrazione V6 e nuovo test (`ImmutabilityDeleteIT`).
 - **Termine della relazione finale ricalcolato alla trasmissione**: se l'incidente si conclude oltre "notifica + 1 mese", la bozza conservava il termine originario e una trasmissione legalmente in termine risultava "oltre il termine" (art. 25 c. 5 lett. e); ora il termine viene ricalcolato alla trasmissione e la risoluzione dichiarata nella relazione finale deve coincidere con quella registrata sull'incidente (nuovi test `FinalReportDeadlineIT`).

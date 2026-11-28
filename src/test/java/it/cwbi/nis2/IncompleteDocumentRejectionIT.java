@@ -33,7 +33,7 @@ class IncompleteDocumentRejectionIT {
         scenario.clock().set(TestInfrastructure.T0);
         Incident i = scenario.register("VOP", title, ScenarioSupport.metrics(40, false, 0, "30"));
         scenario.classify(i.getId(), List.of("IS-3"),
-                List.of("BC:IM:AV", "BC:SE:ME", "BC:RO:MA", "TT:AV:DD"), "Classificazione iniziale da triage SOC");
+                List.of("BC:IM_AV", "BC:SE_ME", "BC:RO_MA", "TT:AV_DD"), "Classificazione iniziale da triage SOC");
         return i;
     }
 

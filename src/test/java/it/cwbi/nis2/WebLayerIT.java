@@ -42,7 +42,7 @@ class WebLayerIT {
     void allPagesRender() throws Exception {
         scenario.clock().set(TestInfrastructure.T0);
         Incident i = scenario.register("VOP", "Rendering pagine", ScenarioSupport.metrics(40, false, 1000, "25"));
-        scenario.classify(i.getId(), List.of("IS-3"), List.of("BC:IM:AV", "BC:SE:LO"), "Classificazione per test UI");
+        scenario.classify(i.getId(), List.of("IS-3"), List.of("BC:IM_AV", "BC:SE_LO"), "Classificazione per test UI");
         NotificationDocument pn = scenario.openDraft(i.getId(), DocumentType.PRE_NOTIFICA);
         var referente = user("referente").roles("OPERATORE", "REFERENTE");
         for (String url : List.of("/", "/incidenti/nuovo", "/incidenti/" + i.getId(), "/incidenti/" + i.getId() + "/classificazione",

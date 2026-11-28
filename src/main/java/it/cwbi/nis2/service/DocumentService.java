@@ -37,7 +37,7 @@ public class DocumentService {
 
     /** Predicato TC-ACN "Victim geography" e suo valore "Italy" (suggerimento dell'impatto transfrontaliero). */
     static final String VICTIM_GEOGRAPHY = "BC:VG";
-    static final String VICTIM_GEOGRAPHY_ITALY = "BC:VG:IT";
+    static final String VICTIM_GEOGRAPHY_ITALY = "BC:VG_IT";
 
     private final NotificationDocumentRepository documents;
     private final IncidentRepository incidents;
@@ -140,7 +140,7 @@ public class DocumentService {
             return false;
         }
         boolean outsideItaly = classification.valueCodes().stream()
-                .anyMatch(c -> c.startsWith(VICTIM_GEOGRAPHY + ":") && !c.equals(VICTIM_GEOGRAPHY_ITALY));
+                .anyMatch(c -> c.startsWith(VICTIM_GEOGRAPHY + "_") && !c.equals(VICTIM_GEOGRAPHY_ITALY));
         if (outsideItaly) {
             payload.setPossibileImpattoTransfrontaliero(Valutazione.SI);
         }

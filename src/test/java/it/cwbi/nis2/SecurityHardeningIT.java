@@ -54,7 +54,7 @@ class SecurityHardeningIT {
     private NotificationDocument completeClassifiedPreNotification(String title) {
         scenario.clock().set(TestInfrastructure.T0);
         Incident i = scenario.register("VOP", title, ScenarioSupport.metrics(40, false, 0, "30"));
-        scenario.classify(i.getId(), List.of("IS-3"), List.of("BC:IM:AV", "BC:SE:ME"), "Classificazione per test di sicurezza");
+        scenario.classify(i.getId(), List.of("IS-3"), List.of("BC:IM_AV", "BC:SE_ME"), "Classificazione per test di sicurezza");
         NotificationDocument pn = scenario.openDraft(i.getId(), DocumentType.PRE_NOTIFICA);
         return scenario.save(pn, scenario.complete(pn));
     }

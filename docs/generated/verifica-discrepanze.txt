@@ -1,6 +1,6 @@
 Verifica della tabella delle discrepanze TC-ACN (TaxonomyCountIT)
-Voci: 14
-Valori con la stessa denominazione di un predicato della stessa macrocategoria (rilevati sui dati): {TT:FR:BR=TT:BA, TT:IG:AC=TT:AC, TT:IG:SO=TT:SO}
+Voci: 17
+Valori con la stessa denominazione di un predicato della stessa macrocategoria (rilevati sui dati): {TT:FR_BR=TT:BA, TT:IG_AC=TT:AC, TT:IG_SO=TT:SO}
   = voci DUPLICAZIONE della tabella: OK
-Valori con la stessa denominazione di un predicato di un'altra macrocategoria (rilevati sui dati): {BC:IM:AV=TT:AV, BC:IM:DE=TT:DE}
+Valori con la stessa denominazione di un predicato di un'altra macrocategoria (rilevati sui dati): {BC:IM_AV=TT:AV, BC:IM_DE=TT:DE}
   = voci OMONIMIA della tabella: OK

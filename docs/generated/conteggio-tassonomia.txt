@@ -13,6 +13,6 @@ scheme   | version_label      | level     | total
 ----------------------------------------------------
 IS-ACN   | det-379907-2025    | MACRO     | 1
 IS-ACN   | det-379907-2025    | VALUE     | 4
-TC-ACN   | acq-2026-10-28     | MACRO     | 4
-TC-ACN   | acq-2026-10-28     | PREDICATE | 22
-TC-ACN   | acq-2026-10-28     | VALUE     | 144
+TC-ACN   | acq-2026-11-28     | MACRO     | 4
+TC-ACN   | acq-2026-11-28     | PREDICATE | 21
+TC-ACN   | acq-2026-11-28     | VALUE     | 219

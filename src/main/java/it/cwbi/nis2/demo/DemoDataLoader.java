@@ -71,7 +71,7 @@ public class DemoDataLoader {
                         "Picco anomalo di traffico sul front-end VOP; 38% delle richieste di verifica in timeout per 47 minuti.", m), "operatore");
                 clock.setPointInTime(base.plus(Duration.ofMinutes(20)));
                 classifications.classify(vop.getId(), new ClassificationCommand(List.of("IS-3"),
-                        List.of("BC:IM:AV", "BC:SE:ME", "BC:RO:MA", "BC:VG:IT", "TT:AV:DD", "AC:IN:WA", "AC:OU:IM"), Map.of(),
+                        List.of("BC:IM_AV", "BC:SE_ME", "BC:RO_MA", "BC:VG_IT", "TT:AV_DD", "AC:IN_SW-AP_WO", "AC:OU_IM"), Map.of(),
                         "Triage SOC: attacco DDoS volumetrico sul front-end del servizio VOP"), "referente");
                 clock.setPointInTime(base.plus(Duration.ofHours(5)).plus(Duration.ofMinutes(20)));
                 NotificationDocument pn = documents.ofIncident(vop.getId()).get(0);
@@ -99,8 +99,8 @@ public class DemoDataLoader {
                 incidents.updateMetrics(vop.getId(), f, "operatore");
                 clock.setPointInTime(base.plus(Duration.ofDays(9)).plus(Duration.ofMinutes(30)));
                 classifications.classify(vop.getId(), new ClassificationCommand(List.of("IS-1", "IS-3", "IS-4"),
-                        List.of("BC:IM:AV", "BC:IM:DX", "BC:IM:AP", "BC:SE:HI", "BC:RO:MA", "BC:VG:IT", "TT:AV:DD", "TT:DE:FI",
-                                "TT:DE:PD", "TT:VU:N-", "TA:AM:PR", "TA:AD:CR", "AC:IN:WA", "AC:VE:EV", "AC:OU:ST"), Map.of(),
+                        List.of("BC:IM_AV", "BC:IM_DX", "BC:IM_AP", "BC:SE_HI", "BC:RO_MA", "BC:VG_IT", "TT:AV_DD", "TT:DE_FI",
+                                "TT:DE_PD", "TT:VU_N-", "TA:AM_PR", "TA:AD_CR", "AC:IN_SW-AP_WO", "AC:VE_EV", "AC:OU_ST"), Map.of(),
                         "Analisi forense (giorno 9): il DDoS ha mascherato lo sfruttamento di una vulnerabilita' n-day del "
                                 + "componente di matching VOP con esfiltrazione di coppie IBAN-nominativo; riqualificazione in IS-1 e IS-4"),
                         "referente");
@@ -112,7 +112,7 @@ public class DemoDataLoader {
                         metrics(14, false, 35_000, "9")), "operatore");
                 clock.setPointInTime(now.minus(Duration.ofHours(2)));
                 classifications.classify(sct.getId(), new ClassificationCommand(List.of("IS-3"),
-                        List.of("BC:IM:AV", "BC:SE:LO", "TT:AV:OU"), Map.of(), "Prima qualificazione: guasto di instradamento"),
+                        List.of("BC:IM_AV", "BC:SE_LO", "TT:AV_OU"), Map.of(), "Prima qualificazione: guasto di instradamento"),
                         "referente");
 
                 // --- Scenario 3: home banking sotto soglia

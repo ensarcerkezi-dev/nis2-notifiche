@@ -76,7 +76,7 @@ class HttpContractIT {
     void aRealBrowserSessionCannotTransmitThroughTheApi() throws Exception {
         scenario.clock().set(TestInfrastructure.T0);
         Incident i = scenario.register("VOP", "HTTP reale: sessione verso API", ScenarioSupport.metrics(40, false, 0, "30"));
-        scenario.classify(i.getId(), List.of("IS-3"), List.of("BC:IM:AV", "BC:SE:ME"), "Classificazione per test HTTP");
+        scenario.classify(i.getId(), List.of("IS-3"), List.of("BC:IM_AV", "BC:SE_ME"), "Classificazione per test HTTP");
         NotificationDocument pn = scenario.openDraft(i.getId(), DocumentType.PRE_NOTIFICA);
         scenario.save(pn, scenario.complete(pn));
 
