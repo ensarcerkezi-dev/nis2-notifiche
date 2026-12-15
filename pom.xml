@@ -13,7 +13,7 @@
 
     <groupId>it.cwbi</groupId>
     <artifactId>nis2-notifiche</artifactId>
-    <version>1.1.0</version>
+    <version>1.2.0</version>
     <name>NIS2 Notifiche</name>
     <description>Redazione e gestione delle notifiche di incidente significativo al CSIRT Italia (D.Lgs. 138/2024) secondo la tassonomia ACN</description>
 

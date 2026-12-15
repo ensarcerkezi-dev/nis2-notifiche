@@ -1,6 +1,8 @@
 # Registro delle modifiche
 
-## Non rilasciato
+## 1.2.0 - 15 dicembre 2026
+
+Versione presentata per la prevalutazione: 63 test automatici, migrazioni V1-V6, TC-ACN v2.0 (4/21/219) con 17 discrepanze.
 
 ### Aggiornamento della tassonomia alla v2.0 (28/11/2026)
 - **TC-ACN v2.0 caricata**: la verifica sul portale ACN (fase F10 anticipata) ha rilevato che il documento vigente e' la versione 2.0 (novembre 2025): 4 macrocategorie, 21 predicati, 219 valori (la v1.0, novembre 2024, dichiarava 4/22/144). La nuova versione e' caricata come cartella `src/main/resources/taxonomy/tc-acn-acq-20261128` (manifest, nodes.csv con 244 nodi, discrepancies.csv con 17 voci), senza modifiche al codice; la v1.0 resta per le classificazioni gia' registrate.

@@ -73,7 +73,7 @@ predefinite. Le password sono cifrate con BCrypt all'avvio.
 
 ## Build e test
 ```bash
-./mvnw clean verify                  # 59 test su PostgreSQL reale (incorporato) + rapporto di copertura
+./mvnw clean verify                  # 63 test su PostgreSQL reale (incorporato) + rapporto di copertura
 java scripts/RapportoBuild.java      # rapporto della build in docs/rapporto-build.md
 NIS2_TEST_JDBC_URL=jdbc:postgresql://localhost:5432/nis2test ./mvnw clean verify   # PostgreSQL esterno
 ```
@@ -107,7 +107,8 @@ src/main/java/it/cwbi/nis2
   demo/         dati dimostrativi (profilo seed)
 src/main/resources
   db/migration  Flyway: V1 schema, V2 trigger di immutabilita', V3 contesto CSE e regole,
-                V4 criterio economico (CSE-2026.2), V5 terminologia referente CSIRT
+                V4 criterio economico (CSE-2026.2), V5 terminologia referente CSIRT,
+                V6 immutabilita' delle bozze sostituite
   taxonomy/     tassonomie versionate (manifest + CSV)
 docs/           ADR, sicurezza, schema JSON, architettura, matrice, artefatti generati, screenshot
 .github/        integrazione continua (GitHub Actions)
@@ -117,7 +118,7 @@ docs/           ADR, sicurezza, schema JSON, architettura, matrice, artefatti ge
 - `docs/decisioni-architetturali.md` - registro delle decisioni (14 ADR con le alternative scartate)
 - `docs/sicurezza.md` - modello di sicurezza, minacce considerate e rischi residui
 - `docs/tassonomia-acn/` - copia della tassonomia, stato delle verifiche e modulo di verifica alla consegna
-- `CHANGELOG.md` - modifiche della versione 1.1.0 rispetto alla 1.0.0
+- `CHANGELOG.md` - registro delle modifiche (versioni 1.1.0 e 1.2.0)
 
 ## Aggiornare la tassonomia
 Vedi `taxonomy-updates/README.md`.
